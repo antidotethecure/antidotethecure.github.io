@@ -3,7 +3,7 @@
 import { chromium } from "playwright-core";
 const BASE = process.env.BASE || "http://localhost:8000", OUT = process.env.OUT || "sign.png";
 const b = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true, args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
-const p = await b.newPage({ viewport: { width: 420, height: 800 } }); const errs = []; p.on("pageerror", e => errs.push(String(e).slice(0, 200)));
+const p = await b.newPage({ viewport: { width: +(process.env.VW || 420), height: 800 } }); const errs = []; p.on("pageerror", e => errs.push(String(e).slice(0, 200)));
 let fail = 0; const ok = (n, c, x) => { if (!c) fail++; console.log((c ? "ok   " : "FAIL ") + n + (c ? "" : " " + JSON.stringify(x))); };
 await p.goto(BASE + "/demo/melody-lax/index.html?god=1&season=christmas&lmcam=hollywood" + (process.env.Q || ""), { waitUntil: "domcontentloaded", timeout: 90000 });
 await p.waitForSelector(".gm-ov [data-gm=play]", { state: "attached", timeout: 90000 }); await p.waitForTimeout(3000);

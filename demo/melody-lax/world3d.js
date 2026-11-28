@@ -20,13 +20,14 @@
    makeWorld(THREE, {base, fx}) → { segment(kind, len, seed, o), root, wind, tick(dt, t), debris(...) }. */
 import { makeBeachKit } from "./beach3d.js?v=dx1";
 import { makeVideoBoards } from "../engine3d/billboard.js?v=e3t";
-import { makeFacades } from "../engine3d/facades.js?v=e3t";
+import { makeFacades } from "../engine3d/facades.js?v=e3u";
 import { buildCars } from "../engine3d/carmodels.js?v=e3t";
 /* The storefront name. The real business is "Melody Bar & Grill"; change this one line to rename the awning / blade sign / door
    glass lettering (the gold logo boards use the real artwork, img/logo.png). */
 export const MELODY_SIGN_TEXT = "MELODY BAR & GRILL";
 // seconds of FLIGHT between two review billboards (they alternate right, left, right…); tune here
-export const BB_GAP_S = 50;
+// (2026-11-27, Antidote: "more of my billboard animations of the food review playing from the beginning of the match": 50 → 30 s, and the first is due at take-off)
+export const BB_GAP_S = 30;
 export function makeWorld(THREE, O = {}) {
   const TAU = Math.PI * 2, BASE = O.base || "";
   const rng = (seed) => { let s = (seed * 2654435761) | 0; return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
@@ -189,11 +190,13 @@ export function makeWorld(THREE, O = {}) {
     debrisM.setColorAt(dbi, QC.set(col || (Math.random() < .5 ? "#8b8680" : "#5d5a56"))); } debrisM.instanceColor.needsUpdate = true; }
   // the digital billboards playing Antidote's Melody review (one shared muted, inline, looping video; poster if autoplay is blocked)
   let VB = null; const vboards = () => VB || (VB = makeVideoBoards(THREE, { src: BASE + "img/review/billboard.mp4?v=4k1", poster: BASE + "img/review/billboard.jpg?v=4k1" }));
-  // the review billboard shows up about once per 2 minutes of flight (O.clock = seconds flown); the first one ~1 minute in.
+  // the review billboard shows up every BB_GAP_S of flight (O.clock = seconds flown); the first one on the first strip of each run.
   // The Venice pier board counts toward the same budget. Warm-up strips (o.warm) always get one so its shader is compiled early.
   // Sides alternate (left, right, left…); boards are never back to back (≥ 120 s of flight apart, so two are never on screen together).
-  let bbLast = O.bbFirst != null ? O.bbFirst : -BB_GAP_S * .6, bbSide = 1, WARM = false;
-  const bbDue = (side) => { if (WARM) return side || 1; const t = O.clock ? O.clock() : performance.now() / 1000; if (t - bbLast < (O.bbGap || BB_GAP_S)) return 0;
+  let bbLast = O.bbFirst != null ? O.bbFirst : -1e9, bbRun = null, bbSide = 1, WARM = false;
+  const bbDue = (side) => { if (WARM) return side || 1; const t = O.clock ? O.clock() : performance.now() / 1000;
+    const run = O.zoneKey ? O.zoneKey().split("|")[0] : ""; if (run !== bbRun) { bbRun = run; if (O.bbFirst == null) bbLast = -1e9; }   // a new run: the first strip gets one
+    if (t - bbLast < (O.bbGap || BB_GAP_S)) return 0;
     if (side && side !== bbSide) return 0;   // a fixed-side board (the pier) only when it's that side's turn
     bbLast = t; const s = bbSide; bbSide = -bbSide; return s; };
   const boardsAll = [];
@@ -267,7 +270,7 @@ export function makeWorld(THREE, O = {}) {
     for (let i = BURN.length - 1; i >= 0; i--) { const b = BURN[i]; b.t -= dt; if (b.t <= 0 || b.net.disposed) BURN.splice(i, 1); } }
   // the ground slid sideways under you (lateral roam, melody3d.js): world-space leftovers (debris, toppling tops) slide with it
   function shift(dx) { for (const d of DB) if (d.life > 0) d.p.x += dx; for (const T of TOP) if (T.t >= 0) T.pv.position.x += dx; }
-  const lmCount = {}; let ZK = null;   // landmark census (tests): kind -> how many built this zone visit (ZK = which visit)
+  const lmCount = {}; let ZK = null, HBV = { k: "", n: 0 };   // HBV: Boulevard strips built this Hollywood visit (resets on a new run or district, not on a level change)   // landmark census (tests): kind -> how many built this zone visit (ZK = which visit)
 
   /* ---------- pieces ---------- */
   function cars(seg, R, n, len, lanes) {   // n cars on the given lanes; each lane: [axis "z"|"x", coord, dir]
@@ -502,8 +505,9 @@ export function makeWorld(THREE, O = {}) {
     if (seg.roads) seg.roads.push({ grid: 1, ox, aves: AVE, strs: streetsOf(len), x0: ox - XW / 2, x1: ox + XW / 2 });
     if (seg.blocked && !o.noAuditBlock) blk.forEach(b => seg.blocked.push([b[0] + ox, b[1], b[2], b[3]]));
     // a review billboard beside the flight path on most city strips (in the lot between the 1st and 2nd avenue)
-    let sd0; if (!o.noBillboard && (sd0 = bbDue())) { const sd = sd0, bx = sd * (196 + R() * 26), bz = (R() - .5) * len * .45; clear.push([bx, bz, 90, 60]); billboard(seg.group, bx, bz, -sd * .28); }
     const free = (x, z, w, d) => !clear.some(c => Math.abs(x - c[0]) < (w + c[2]) / 2 && Math.abs(z - c[1]) < (d + c[3]) / 2);
+    let sd0; if (!o.noBillboard && (sd0 = bbDue())) { let sd = sd0, bx = sd * (196 + R() * 26); const bz = (R() - .5) * len * .45; if (!free(bx, bz, 90, 60)) { sd = -sd; bx = -bx; }   // a landmark's lot on that side: the other side
+      if (free(bx, bz, 90, 60)) { clear.push([bx, bz, 90, 60]); billboard(seg.group, bx, bz, -sd * .28); } }
     // the weekly high-score sign: never on a strip that has the review screen, never on a landmark's lot (warm-up strips always get one: texture + shader ready early)
     if (!o.noBillboard && (WARM || (!sd0 && hsDue()))) { const sd = WARM ? -1 : bbSide, bx = sd * (196 + R() * 14), bz = (R() - .5) * len * .45; console.assert(WARM || !sd0, "[world3d] high-score sign on a review-screen strip");
       if (free(bx, bz, 124, 56)) { clear.push([bx, bz, 130, 60]); hiBoard(seg.group, bx, bz, -sd * .4); if (!WARM) hsLast = O.clock ? O.clock() : performance.now() / 1000; } }
@@ -725,7 +729,13 @@ export function makeWorld(THREE, O = {}) {
   /* hills (o.sign: the Hollywood hillside with the white letters · o.mtn: the San Gabriels, big ridges either side of a canyon road).
      The two roads (x = ±160) are real roads: the terrain is flattened under them and the cars stay on them. */
   const SIGN_TEX = {};
-  const letterTex = (ch) => SIGN_TEX[ch] || (SIGN_TEX[ch] = (() => { const c = mkc(96, 128), x = c.getContext("2d"); x.fillStyle = "#fff"; x.font = "900 118px 'Arial Narrow',Arial,sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(ch, 48, 70); return tex(c, false); })());
+  const letterTex = (ch) => SIGN_TEX[ch] || (SIGN_TEX[ch] = (() => { const W = 128, H = 172, c = mkc(W, H), x = c.getContext("2d");   // glyph stretched to fill the panel (was ~2/3 wide, gaps looked huge)
+    x.font = "900 170px 'Helvetica Neue','Arial Narrow',Arial,sans-serif"; x.textBaseline = "middle"; const m = x.measureText(ch).width || W;
+    x.save(); x.translate(W / 2, H / 2 + 8); x.scale((W * .96) / m, 1); x.textAlign = "center"; x.fillStyle = "#fff"; x.fillText(ch, 0, 0); x.restore();
+    x.globalCompositeOperation = "source-atop";   // sheet-metal panel seams + grime at the foot, only on the letter
+    for (let i = 10; i < W; i += 14) { x.fillStyle = "rgba(60,60,55,.16)"; x.fillRect(i, 0, 1.5, H); }
+    const gr = x.createLinearGradient(0, H * .55, 0, H); gr.addColorStop(0, "rgba(140,125,100,0)"); gr.addColorStop(1, "rgba(140,125,100,.32)"); x.fillStyle = gr; x.fillRect(0, 0, W, H);
+    return tex(c, false); })());
   const OBS = [330, -50];   // where the domed observatory stands on the sign strip (x, z)
   function hills(seg, R, len, o = {}) {
     const ss = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -734,11 +744,12 @@ export function makeWorld(THREE, O = {}) {
     const hf = (x, z) => { const e = ss(len / 2, len / 2 - 140, Math.abs(z)); let h = Math.max(0, (Math.sin(x * .007 + seg.seed) * .5 + .5) * (Math.sin(z * .011 + x * .003) * .5 + .5)) * (Math.abs(x) > 200 ? 110 : 55);
       if (o.mtn) { const ax = Math.abs(x); h = ridge(x) + e * (h * .6 + Math.min(430, Math.max(0, ax - 240) * .62) * (.62 + .38 * (Math.sin(z * .006 + x * .004 + seg.seed) * .5 + .5)) + 40 * Math.max(0, Math.sin(x * .02 + z * .013)) - ridge(x)); }
       else h *= e;
-      if (o.sign) h += e * 210 * Math.exp(-(((x + 400) / 250) ** 2) - (((z + 70) / 190) ** 2)); if (o.sign) h += e * 95 * Math.exp(-(((x - OBS[0]) / 150) ** 2) - (((z - OBS[1]) / 150) ** 2));
+      if (o.sign) h += e * 210 * Math.exp(-(((x + 400) / 360) ** 2) - (((z + 70) / 190) ** 2)); if (o.sign) h += e * 95 * Math.exp(-(((x - OBS[0]) / 150) ** 2) - (((z - OBS[1]) / 150) ** 2));
       const d = Math.min(Math.abs(x + 160), Math.abs(x - 160)); return Math.max(0, h) * ss(ROAD / 2 + 6, ROAD / 2 + 70, d); };
     const g = new THREE.PlaneGeometry(XW, len, 80, o.mtn ? 24 : 16).rotateX(-Math.PI / 2), p = g.attributes.position, col = [];
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), h = hf(x, z); p.setY(i, h);
       if (o.mtn) { const u = Math.min(1, h / 380), rock = ss(.55, .9, u); col.push(.27 + u * .12 + rock * .2, .3 + u * .05 + rock * .14, .17 + rock * .2); }   // chaparral → bare granite up high
+      else if (o.sign) { const n = .5 + .5 * Math.sin(x * .05 + z * .037) * Math.sin(z * .06 - x * .021), u = Math.min(1, h / 260); col.push(.16 + n * .07 + u * .04, .36 + n * .1 + u * .05, .12 + n * .04); }   // sign hill: green grass, patchy (11-27, Antidote)
       else { const u = h / 110; col.push(.3 + u * .25, .36 + u * .12, .2 + u * .05); } }
     g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); seg.group.add(mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true })));
     for (const sx of [-160, 160]) roadStrip(seg, sx, ROAD, len, 1);
@@ -757,10 +768,13 @@ export function makeWorld(THREE, O = {}) {
     const red = mesh(new THREE.SphereGeometry(2.6, 6, 4), M.lamp.clone(), mx, hf(mx, 0) + 141, 0); red.material.color.setRGB(2, .1, .1); seg.group.add(red);
     seg.tick.push((t) => { red.visible = (t % 1.4) < .7; });
     if (o.sign) {   // the white letters on the hillside (generic block letters, no logo), each on its own scaffold, facing the valley
-      const word = "HOLLYWOOD", lw = 52, x0 = -420 - (word.length - 1) * lw / 2, zf = 40, legs = [];   // (2026-11-15: letters a third bigger so they read from the plane)
-      for (let k = 0; k < word.length; k++) { const x = x0 + k * lw, y = hf(x, zf), pl = mesh(new THREE.PlaneGeometry(45, 61), new THREE.MeshBasicMaterial({ map: letterTex(word[k]), transparent: true, alphaTest: .4, side: THREE.DoubleSide, color: 0xeeeeea }), x, y + 33, zf);
-        pl.rotation.x = -.32; seg.group.add(pl); legs.push([new THREE.BoxGeometry(.9, 34, .9), T4(x - 12, y + 15, zf - 8)], [new THREE.BoxGeometry(.9, 34, .9), T4(x + 12, y + 15, zf - 8)]); }
-      seg.group.add(mesh(merge(legs), M.dark)); seg.sign = { x: -420, z: zf }; seg.focus = { x: -420, z: zf, y: hf(-420, zf) + 33, d: 330, h: 90 };
+      const word = "HOLLYWOOD", lw = 42, x0 = -420 - (word.length - 1) * lw / 2, zf = 40, legs = [], SR = (k) => Math.sin(k * 12.9898 + 4.1) * .5;   // (11-27: letters fill their slot, ~1/4-letter gaps like the real sign)
+      const sMat = new THREE.MeshLambertMaterial({ transparent: true, alphaTest: .5, side: THREE.DoubleSide, color: 0xf4f3ee, emissive: 0x55544f });   // the real sign reads bright white even at dusk
+      for (let k = 0; k < word.length; k++) { const x = x0 + k * lw, y = hf(x, zf) + SR(k) * 4, mat = sMat.clone(); mat.map = letterTex(word[k]);
+        const pl = mesh(new THREE.PlaneGeometry(39, 52), mat, x, y + 31, zf); pl.rotation.set(-.3, SR(k + 3) * .06, SR(k + 7) * .035); seg.group.add(pl);   // each letter a touch out of line, like the real one
+        for (const lx of [-15, -5, 5, 15]) legs.push([new THREE.BoxGeometry(.8, 40, .8), T4(x + lx, y + 14, zf - 9)]);
+        for (const ly of [8, 26, 44]) legs.push([new THREE.BoxGeometry(34, .7, .7), T4(x, y + ly - 6, zf - 9)]); }
+      seg.group.add(mesh(merge(legs), M.dark)); seg.sign = { x: -420, z: zf }; (seg.cams = seg.cams || {}).sign = { p: [-420, hf(-420, zf) + 120, zf + 560], t: [-420, hf(-420, zf) + 20, zf], fov: 50 }; lmCount.sign = (lmCount.sign || 0) + (WARM ? 0 : 1); seg.focus = { x: -420, z: zf, y: hf(-420, zf) + 33, d: 330, h: 90 };
       LM("observatory", seg.group, OBS[0], OBS[1], 150, -Math.PI / 2, hf(OBS[0], OBS[1]) - 16); (seg.cams = seg.cams || {}).obs = { p: [OBS[0] - 60, hf(OBS[0], OBS[1]) + 110, OBS[1] + 230], t: [OBS[0], hf(OBS[0], OBS[1]) + 20, OBS[1]], fov: 55 }; }
     cars(seg, R, o.mtn ? 8 : 6, len, [["z", -166, 1], ["z", -154, -1], ["z", 154, 1], ["z", 166, -1]]);
   }
@@ -1218,7 +1232,28 @@ export function makeWorld(THREE, O = {}) {
     const gsh = new THREE.Shape([[-4.4, 4.2], [-2.4, 5.6], [1.0, 5.5], [3.0, 4.2]].map(p => new THREE.Vector2(p[0], p[1]))), glass = new THREE.ExtrudeGeometry(gsh, { depth: 6.2, bevelEnabled: false }).rotateY(-Math.PI / 2).translate(3.1, .1, 0);
     EXO = { body, glass, wheel: new THREE.CylinderGeometry(1.45, 1.45, 1.3, 10).rotateZ(Math.PI / 2), wing: new THREE.BoxGeometry(7, .3, 1.4).translate(0, 5.4, -7.4), bm: new THREE.MeshStandardMaterial({ roughness: .22, metalness: .55 }) };
     [EXO.body, EXO.glass, EXO.wheel, EXO.wing].forEach(g => SHARED.add(g)); return EXO; }
-  function hollywoodBlvd(seg, R, len, r, vz) { const ax = HB_X, E = getE(), dens = O.density ? O.density() : 1;
+  /* (2026-11-21, Antidote: "not so many Capitol buildings ... put the Tesla diner") a round retro-futuristic drive-in diner: two glass drums
+     under white saucer roofs with neon rims, a big outdoor screen, two rows of charging stalls. A look-alike drawn in code: no car maker's
+     name or logo anywhere (house rule). 6 draws, about 2.5k triangles, parts built once and shared by every strip that has one. */
+  const DINER_X = 160 - ROAD / 2 - SIDE - 50;   // on the RIGHT of the flight line (the premiere theatre is on the left), on the next avenue over
+  let DINER = null;
+  function dinerParts() { if (DINER) return DINER;
+    const cyl = (r0, r1, h, y, open) => [new THREE.CylinderGeometry(r0, r1, h, 40, 1, !!open), T4(0, y, 0)], ring = (r, y) => [new THREE.TorusGeometry(r, .45, 6, 48), T4(0, y, 0, Math.PI / 2)];
+    const white = [cyl(23, 23, 1.2, .6), cyl(29, 27, 1.8, 9.9), cyl(25, 23, 1.6, 18.3), cyl(9, 12, 2.2, 20.2), [new THREE.BoxGeometry(47, 20, 1), T4(0, 24, -38.7)], [new THREE.BoxGeometry(1.6, 14, 1.6), T4(-16, 7, -39)], [new THREE.BoxGeometry(1.6, 14, 1.6), T4(16, 7, -39)]];
+    const neon = [ring(29, 11), ring(25, 19.3)];
+    for (let k = 0; k < 16; k++) { const t = k / 16 * TAU, cx = Math.cos(t), sz = Math.sin(t); white.push([new THREE.BoxGeometry(.6, 7.8, .6), T4(cx * 22.1, 5.1, sz * 22.1, 0, -t)], [new THREE.BoxGeometry(.5, 7, .5), T4(cx * 19.1, 14.1, sz * 19.1, 0, -t)]); }   // window posts round both drums
+    for (const z of [32, 41]) for (let k = 0; k < 7; k++) { const x = -36 + k * 12; white.push([new THREE.BoxGeometry(.9, 4.6, .6), T4(x, 2.3, z)]); neon.push([new THREE.BoxGeometry(1.1, .7, .8), T4(x, 4.9, z)]); }   // charging posts, lit caps
+    const sc = mkc(256, 104), x = sc.getContext("2d"), gr = x.createLinearGradient(0, 0, 0, 104); gr.addColorStop(0, "#1b1140"); gr.addColorStop(.6, "#c2377a"); gr.addColorStop(1, "#ffb347"); x.fillStyle = gr; x.fillRect(0, 0, 256, 104);
+    x.fillStyle = "#ffe08a"; x.beginPath(); x.arc(128, 80, 36, 0, TAU); x.fill(); x.fillStyle = "#3a1650"; for (let k = 0; k < 4; k++) x.fillRect(88, 66 + k * 9, 80, 2 + k); x.fillRect(0, 94, 256, 10);   // the screen plays a sunset
+    const sg = mkc(512, 128), y = sg.getContext("2d"); y.fillStyle = "#c8242c"; y.fillRect(0, 0, 512, 128); y.fillStyle = "#fff"; y.font = "italic 800 104px Arial, Helvetica, sans-serif"; y.textAlign = "center"; y.textBaseline = "middle"; y.fillText("DINER", 256, 70);
+    const glassM = M.glass.clone(); glassM.emissive.set(0x9fd8ff); glassM.emissiveIntensity = .45;   // lit from inside, day and night
+    DINER = { white: merge(white), glass: merge([cyl(22, 22, 7.8, 5.1, 1), cyl(19, 19, 7, 14.1, 1)]), neon: merge(neon), lot: new THREE.PlaneGeometry(100, 92).rotateX(-Math.PI / 2), sign: new THREE.PlaneGeometry(26, 6.5), scr: new THREE.PlaneGeometry(44, 17.6),
+      glassM, neonM: new THREE.MeshBasicMaterial({ color: 0xbdf3ff, toneMapped: false }), signM: new THREE.MeshBasicMaterial({ map: tex(sg), toneMapped: false }), scrM: new THREE.MeshBasicMaterial({ map: tex(sc), toneMapped: false }) };
+    [DINER.white, DINER.glass, DINER.neon, DINER.lot, DINER.sign, DINER.scr].forEach(g => SHARED.add(g)); return DINER; }
+  function diner(seg, x, z) { const P = dinerParts(), g = new THREE.Group(); g.position.set(x, 0, z); seg.group.add(g); seg.blocked.push([x, z, 100, 92]);
+    g.add(mesh(P.lot, lotMat(), 0, .15, 0), mesh(P.white, M.white), mesh(P.glass, P.glassM), mesh(P.neon, P.neonM), mesh(P.sign, P.signM, 0, 14.2, 28.4), mesh(P.scr, P.scrM, 0, 24, -38.1));
+    (seg.cams = seg.cams || {}).diner = { p: [x - 34, 46, z + 96], t: [x, 12, z - 8], fov: 55 }; lmCount.diner = (lmCount.diner || 0) + (WARM ? 0 : 1); }
+  function hollywoodBlvd(seg, R, len, r, vz, pick) { const ax = HB_X, E = getE(), dens = O.density ? O.density() : 1;
     // the Walk of Fame: both sidewalks of the Boulevard, one star per 9x9 square, broken only where the cross streets meet it
     const quads = [], cuts = [-len / 2].concat(r.ST.slice().sort((a, b) => a - b), [len / 2]);
     for (let k = 0; k < cuts.length - 1; k++) { const a = cuts[k] + (k ? ROAD / 2 + SIDE : 0), b = cuts[k + 1] - (k < cuts.length - 2 ? ROAD / 2 + SIDE : 0); if (b - a < 10) continue;
@@ -1226,8 +1261,10 @@ export function makeWorld(THREE, O = {}) {
     if (quads.length) { const g = new THREE.BufferGeometry(), pos = [], nor = [], uvs = []; quads.forEach(([q, m]) => { const n = q.toNonIndexed().applyMatrix4(m); pos.push(...n.attributes.position.array); nor.push(...n.attributes.normal.array); uvs.push(...n.attributes.uv.array); });
       g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2)); const wm = mesh(g, starMat()); wm.renderOrder = 1; seg.group.add(wm); }
     // the theatre (west side, mid-block): dark facade, a marquee canopy over the sidewalk with chasing bulbs, a blade sign, the red carpet
-    const tx = ax - ROAD / 2 - SIDE - 38, T = new THREE.Group(); T.position.set(tx, 0, vz); seg.group.add(T); seg.blocked.push([tx, vz, 76, 84]);
-    const rx = ax + ROAD / 2 + SIDE + 36; if (LM("records", seg.group, rx, vz, 62, 0)) seg.blocked.push([rx, vz, 66, 66]);   // the round record tower across the Boulevard
+    const tx = ax - ROAD / 2 - SIDE - 38, T = new THREE.Group(); T.position.set(tx, 0, vz); if (pick.thr) { seg.group.add(T); seg.blocked.push([tx, vz, 76, 84]); }   // (the theatre is only put in the scene on its one strip a visit)
+    const rx = ax + ROAD / 2 + SIDE + 36; if (pick.rec && LM("records", seg.group, rx, vz, 62, 0)) { seg.blocked.push([rx, vz, 66, 66]); lmCount.records = (lmCount.records || 0) + (WARM ? 0 : 1); }   // the round record tower across the Boulevard: now only on the strips picked for it
+    if (pick.diner) diner(seg, DINER_X, vz);
+    console.assert(WARM || (lmCount.records || 0) <= 1, "[world3d] the record tower was built twice in one Hollywood visit");
     if (!LM("pagoda", T, 5, 0, 84, Math.PI / 2))
     T.add(mesh(new THREE.BoxGeometry(70, 30, 80).translate(0, 15, 0), new THREE.MeshStandardMaterial({ color: 0x3a1c22, roughness: .7 })), mesh(new THREE.BoxGeometry(72, 2, 82).translate(0, 31, 0), M.dark), mesh(new THREE.BoxGeometry(1.2, 3.2, 82).translate(35.6, 31, 0), M.gold));
     T.add(mesh(new THREE.BoxGeometry(12, 3, 60).translate(38, 16, 0), new THREE.MeshStandardMaterial({ color: 0x1a0e10, roughness: .5, emissive: 0x401010, emissiveIntensity: .5 })));
@@ -1241,7 +1278,8 @@ export function makeWorld(THREE, O = {}) {
     T.add(mesh(new THREE.PlaneGeometry(150, 130).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffc890, opacity: .45, toneMapped: false }), 40, .9, 0));
     // the people: fans behind the far rope + across the street (cheering / waving / filming), photographers by the near rope, guests on the carpet
     const fans = [], snaps = [], walkers = [];
-    if (E) { const C = BEACH.makeCrowdE(E, seg.group), VIBE = ["cheer", "wave", "phone", "cheer", "text", "laugh", "wave"];
+    if (!pick.thr) {}   // no theatre on this strip: no premiere crowd
+    else if (E) { const C = BEACH.makeCrowdE(E, seg.group), VIBE = ["cheer", "wave", "phone", "cheer", "text", "laugh", "wave"];
       for (let i = 0; i < Math.round(16 * dens); i++) { const c = C.add("street", R, { x: tx + 46.3 + R() * .6, z: vz - 34 + R() * 68, ry: -Math.PI / 2, pose: "stand" }); c.idle = VIBE[(R() * VIBE.length) | 0]; fans.push(c); }
       for (let i = 0; i < Math.round(12 * dens); i++) { const c = C.add("street", R, { x: ax + ROAD / 2 + 3 + R() * 5, z: vz - 50 + R() * 100, ry: -Math.PI / 2, pose: "stand" }); c.idle = VIBE[(R() * VIBE.length) | 0]; fans.push(c); }
       for (let i = 0; i < 6; i++) { const c = C.add("street", R, { x: tx + 44.6, z: vz - 28 + i * 11, ry: -Math.PI / 2, pose: "stand" }); c.idle = "phone"; snaps.push(c); }
@@ -1250,7 +1288,7 @@ export function makeWorld(THREE, O = {}) {
     else { const sp = []; for (let i = 0; i < 20; i++) sp.push([tx + 46.3 + R() * .6, vz - 34 + R() * 68, -Math.PI / 2, -1]); for (let i = 0; i < 6; i++) sp.push([tx + 44.6, vz - 28 + i * 11, -Math.PI / 2, -1]); people(seg, R, sp, true); }
     // searchlights: six beams from the theatre's roof + the far sidewalk, sweeping (they fade in with the dusk, like Melody's)
     if (!BEAM_G) { BEAM_G = new THREE.CylinderGeometry(10, 1.6, 340, 12, 1, true).translate(0, 170, 0); SHARED.add(BEAM_G); }
-    const beams = [[tx - 20, 32, vz - 30], [tx - 20, 32, vz + 30], [tx + 10, 32, vz], [ax + 40, 0, vz - 120], [ax + 40, 0, vz + 120], [ax - 60, 0, vz + 200]].map(p => { const b = mesh(BEAM_G, M.beam, p[0], p[1], p[2]); seg.group.add(b); return b; });
+    const beams = (pick.thr ? [[tx - 20, 32, vz - 30], [tx - 20, 32, vz + 30], [tx + 10, 32, vz]] : []).concat([[ax + 40, 0, vz - 120], [ax + 40, 0, vz + 120], [ax - 60, 0, vz + 200]]).map(p => { const b = mesh(BEAM_G, M.beam, p[0], p[1], p[2]); seg.group.add(b); return b; });
     const SLB = inst(new THREE.CylinderGeometry(3, 3.6, 4, 10).translate(0, 2, 0), M.dark, beams.length); beams.forEach((b, i) => set(SLB, i, b.position.x, b.position.y, b.position.z, 0)); seg.group.add(SLB);
     // bulb strings strung across the Boulevard every half block
     const sb = []; for (let z = -len / 2 + 40; z < len / 2; z += 70) { if (r.ST.some(q => Math.abs(q - z) < ROAD)) continue; for (let k = 0; k <= 14; k++) { const u = k / 14; sb.push([ax - ROAD / 2 - 4 + u * (ROAD + 8), 24 - Math.sin(u * Math.PI) * 5, z]); } }
@@ -1270,7 +1308,7 @@ export function makeWorld(THREE, O = {}) {
       const ch = (t * 8 | 0) % 4; for (let i = 0; i < mb.length; i++) { const on = (i + ch) % 4 ? 1.9 : .35; mq.instanceColor.setXYZ(i, on, on * .85, on * .55); } mq.instanceColor.needsUpdate = true;
       if (near && FX && FX.glow) { for (const c of snaps) if (Math.random() < dt * 1.6) FX.glow(SMP.set(seg.group.position.x + c.x, 7.5, seg.group.position.z + c.z), 16, [1, 1, 1], 1);
         for (let k = 0; k < 2; k++) if (Math.random() < dt * 3 && fans.length) { const c = fans[(Math.random() * fans.length) | 0]; FX.glow(SMP.set(seg.group.position.x + c.x, 8, seg.group.position.z + c.z), 7, [.85, .9, 1], .9); } } });   // camera flashes + phone screens
-    seg.premiere = { x: tx, z: vz }; seg.focus = { x: tx + 40, z: vz, y: 6, d: 200, h: 95 }; lmCount.walkOfFame = (lmCount.walkOfFame || 0) + (WARM ? 0 : 1); }
+    if (pick.thr) { seg.premiere = { x: tx, z: vz }; seg.focus = { x: tx + 40, z: vz, y: 6, d: 200, h: 95 }; } lmCount.walkOfFame = (lmCount.walkOfFame || 0) + (WARM ? 0 : 1); }
 
   /* THE 105 (2026-10-19, Antidote's route part 2): the Glenn Anderson Freeway down the middle of the flight lane. Four lanes each way
      with traffic both directions, the Metro C Line (Green Line) tracks + catenary + a train in the median, concrete median barriers,
@@ -1435,7 +1473,11 @@ export function makeWorld(THREE, O = {}) {
     else if (kind === "f105") freeway105(seg, R, len);
     else if (kind === "sofi") sofi(seg, R, len, side);
     else if (kind === "inglewood") inglewood(seg, R, len);
-    else if (kind === "hwdblvd") { const vz = midBlock(len).zc, tx = HB_X - ROAD / 2 - SIDE - 38; hollywoodBlvd(seg, R, len, city(seg, R, len, { cars: 26, hmul: .85, reserve: [HB_X], noBillboard: true, clear: [[tx, vz, 90, 96], [HB_X + ROAD / 2 + SIDE + 36, vz, 72, 72]] }), vz); }
+    else if (kind === "hwdblvd") { const vz = midBlock(len).zc, tx = HB_X - ROAD / 2 - SIDE - 38, vk = O.zoneKey ? O.zoneKey().replace(/\|[^|]*\|/, "|") : "", n = WARM ? 0 : (HBV.k === vk ? HBV.n : (HBV.k = vk, HBV.n = 0)); if (!WARM) HBV.n++;
+      // (2026-11-27, Antidote: "nothing repeating continuously ... like the Capitol building in Hollywood") each Boulevard landmark is built ONCE a visit: the premiere theatre on the 2nd strip, the record tower on the 5th, the diner on the 10th (the warm-up strip builds all three)
+      const pick = { thr: WARM || n === 1, rec: WARM || n === 4, diner: WARM || n === 9 }, clear = pick.thr ? [[tx, vz, 90, 96]] : [];
+      if (pick.rec) clear.push([HB_X + ROAD / 2 + SIDE + 36, vz, 72, 72]); if (pick.diner) clear.push([DINER_X, vz, 104, 96]);
+      hollywoodBlvd(seg, R, len, city(seg, R, len, { cars: 26, hmul: .85, reserve: [HB_X], clear }), vz, pick); }
     else if (kind === "irvine") city(seg, R, len, { style: "oc", cars: 26, hmul: .5, hmin: 18, palmGap: 64, bstyle: (R2) => R2() < .55 ? 1 : R2() < .6 ? 3 : 0, tints: { 0: ["#f3eee4", "#efe6d6", "#e8dcc6"], 1: ["#b9c9d6", "#9fb4c4", "#cfd9e0"], 3: ["#e9e5dc", "#ddd7cc"] } });
     else if (kind === "dtla") { const mb = midBlock(len); city(seg, R, len, { tall: 2, hmul: 1.6, cars: 32, clear: [[side * 640, mb.zc, 110, 110], [-side * 650, mb.zc, 100, 80]], bstyle: (R2, h) => h > 90 ? (R2() < .7 ? 1 : 3) : FAC.pick(R2, h) }); dtlaIcons(seg, side, mb.zc); }
     else if (kind === "valley") { city(seg, R, len, { res: true, mixed: true, style: "res", cars: 26, hmul: .4, palmGap: 60, bstyle: (R2) => R2() < .7 ? 0 : 3, tints: { 0: ["#e9dcc3", "#d9c7a7", "#efe6d6", "#cdb998"] } }); ridges(seg, R, len, 1); }

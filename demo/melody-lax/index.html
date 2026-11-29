@@ -337,25 +337,26 @@ a.btn[href="#seat"],h2#seat,h2#seat+p.sub,h2#seat+p.sub+.seat,#obar,#sheet,.add,
 <div id="fly" aria-hidden="true"></div>
 <div class="wrap">
 
+<nav id="mtabs" aria-label="Sections"><div class="mt-row">
+  <a href="#sec-members" data-tab="members">⭐ My code</a><a href="#sec-referral" data-tab="referral">🤝 Referral</a><a href="#sec-games" data-tab="games">✈️ Game</a><a href="#sec-menu" data-tab="menu">🍽️ Menu</a><a href="#sec-insta" data-tab="insta">📸 Instagram</a><a href="#sec-sports" data-tab="sports">📺 Sports</a><a href="#sec-trivia" data-tab="trivia">🎤 Trivia</a><a href="#sec-landed" data-tab="landed">🛬 Just Landed</a>
+</div><div class="mt-hint" aria-hidden="true">Swipe the tabs or tap one to jump there ›</div></nav>
+
 <header class="hero">
   <img class="logo" src="img/logo.png" alt="Melody Bar &amp; Grill" width="305" height="145">
   <div class="tag" id="greet">The closest bar to LAX</div>
   <p>9132 S Sepulveda Blvd · Westchester · since 1952</p>
 </header>
 
-<section id="press" aria-label="Featured in the Los Angeles Times">
-  <i class="tape" aria-hidden="true"></i>
-  <a class="clip" href="https://www.latimes.com/food/newsletter/2026-10-21/lax-culinary-cultural-orbit-omnivore-daniel-hernandez-melody-bar" target="_blank" rel="noopener">
-    <div class="mast"><b>Los Angeles Times</b><span>Oct. 21, 2026</span></div>
-    <div class="kick">As featured in · Food</div>
-    <h3>How I fell in love with the culinary and cultural orbit of LAX</h3>
-    <div class="by">By Daniel Hernandez, Staff Writer</div>
-    <blockquote>&ldquo;It&rsquo;s our version of &lsquo;Cheers.&rsquo;&rdquo;<small>LaMonica Chatman, Melody regular since she was a kid</small></blockquote>
-    <div class="more"><em style="font-style:normal">Melody, the anchor of the LAX food scene</em><span>Read the story &rarr;</span></div>
-    <div class="stamp" aria-hidden="true"><div><i>&#9733;</i>Featured<br>in the<br>L.A. Times</div></div>
-  </a>
+<section class="msec" id="sec-members" data-tab="members">
+<h2 id="rewards"><small>Melody Rewards · sign in or join free</small>Your gold card &amp; rewards code</h2>
+<p class="sub">Join in 10 seconds: earn points on every check and from the games, and carry your gold Melody Rewards card on your phone.</p>
+<div id="rwhost"></div>
+<div id="lbhost"></div>
+
+
 </section>
 
+<div class="msec" id="sec-referral" data-tab="referral">
 <section id="refcard" aria-label="Refer a friend">
   <h3>🤝 Refer a friend, get <b><span data-rf="referral">100</span> points</b></h3>
   <ol>
@@ -369,15 +370,7 @@ a.btn[href="#seat"],h2#seat,h2#seat+p.sub,h2#seat+p.sub+.seat,#obar,#sheet,.add,
 <script>(function(){ var R=window.SSAI_REWARDS||{}; [].forEach.call(document.querySelectorAll("#refcard [data-rf]"),function(n){ var v=R[n.getAttribute("data-rf")]; if(v) n.textContent=v; });
   /* members land on their "Invite friends" box (Text a friend / Copy link); everyone else lands on the join form */
   document.getElementById("refgo").addEventListener("click",function(e){ var b=document.getElementById("crm-ref"); if(b){ e.preventDefault(); b.scrollIntoView({behavior:"smooth",block:"center"}); } }); })();</script>
-
-<nav id="mtabs" aria-label="Sections"><div class="mt-row">
-  <a href="#sec-sports" data-tab="sports">📺 Sports</a><a href="#sec-games" data-tab="games">✈️ Games</a><a href="#sec-trivia" data-tab="trivia">🎤 Trivia</a><a href="#sec-landed" data-tab="landed">🛬 Just Landed</a><a href="#sec-members" data-tab="members">⭐ Members</a><a href="#sec-menu" data-tab="menu">🍽️ Menu</a>
-</div></nav>
-
-<section class="msec" id="sec-sports" data-tab="sports">
-<h2 id="sports"><small>Live · LA &amp; California teams</small>Today's games</h2>
-<div id="spcar" aria-live="polite"></div>
-</section>
+</div>
 
 <section class="msec" id="sec-games" data-tab="games">
 <h2 id="play"><small>Play &amp; earn points</small>Fly the Melody approach</h2>
@@ -424,33 +417,6 @@ a.btn[href="#seat"],h2#seat,h2#seat+p.sub,h2#seat+p.sub+.seat,#obar,#sheet,.add,
 
 </section>
 
-<section class="msec" id="sec-trivia" data-tab="trivia">
-<h2 id="games"><small>Trivia &amp; table games</small>Melody Games</h2>
-<p class="sub">Live LA scores, trivia, sports trivia, Truth or Dare and the daily Melody Word. Play solo or pass the phone around the table.</p>
-<div id="gameshost"></div>
-
-</section>
-
-<section class="msec" id="sec-landed" data-tab="landed">
-<h2 id="landed"><small>Melody's "Just Landed" deal</small>Just got off a flight? ✈️</h2>
-<p class="sub">Melody is 5 minutes from LAX. One simple offer for everyone who just flew in.</p>
-<div class="seat" id="landbox">
-  <div style="text-align:center;padding:4px 0 2px"><div style="font-size:30px">✈️</div><b id="landoffer" style="display:block;color:var(--gold2);font-family:var(--punch);font-size:26px;letter-spacing:.02em">Just Landed</b>
-    <div class="now" id="landnote" style="margin:4px 0 10px"></div>
-    <button type="button" class="btn hot" id="landgo" style="justify-content:center">🛬 I just landed</button></div>
-  <div class="now" id="landout"></div>
-</div>
-</section>
-
-<section class="msec" id="sec-members" data-tab="members">
-<h2 id="rewards"><small>Melody Rewards · free to join</small>Become a member, get your gold card</h2>
-<p class="sub">Join in 10 seconds: earn points on every check and from the games, and carry your gold Melody Rewards card on your phone.</p>
-<div id="rwhost"></div>
-<div id="lbhost"></div>
-
-
-</section>
-
 <section class="msec" id="sec-menu" data-tab="menu">
 <h2 id="seat"><small>Order from your phone</small>Where are you sitting?</h2>
 <p class="sub">Pick your spot and your order goes to the right place. Scanned a table code? It's already picked.</p>
@@ -477,6 +443,42 @@ a.btn[href="#seat"],h2#seat,h2#seat+p.sub,h2#seat+p.sub+.seat,#obar,#sheet,.add,
 
 </section>
 
+<section class="msec" id="sec-sports" data-tab="sports">
+<h2 id="sports"><small>Live · LA &amp; California teams</small>Today's games</h2>
+<div id="spcar" aria-live="polite"></div>
+</section>
+
+<section class="msec" id="sec-trivia" data-tab="trivia">
+<h2 id="games"><small>Trivia &amp; table games</small>Melody Games</h2>
+<p class="sub">Live LA scores, trivia, sports trivia, Truth or Dare and the daily Melody Word. Play solo or pass the phone around the table.</p>
+<div id="gameshost"></div>
+
+</section>
+
+<section class="msec" id="sec-landed" data-tab="landed">
+<h2 id="landed"><small>Melody's "Just Landed" deal</small>Just got off a flight? ✈️</h2>
+<p class="sub">Melody is 5 minutes from LAX. One simple offer for everyone who just flew in.</p>
+<div class="seat" id="landbox">
+  <div style="text-align:center;padding:4px 0 2px"><div style="font-size:30px">✈️</div><b id="landoffer" style="display:block;color:var(--gold2);font-family:var(--punch);font-size:26px;letter-spacing:.02em">Just Landed</b>
+    <div class="now" id="landnote" style="margin:4px 0 10px"></div>
+    <button type="button" class="btn hot" id="landgo" style="justify-content:center">🛬 I just landed</button></div>
+  <div class="now" id="landout"></div>
+</div>
+</section>
+
+<section id="press" aria-label="Featured in the Los Angeles Times">
+  <i class="tape" aria-hidden="true"></i>
+  <a class="clip" href="https://www.latimes.com/food/newsletter/2026-10-21/lax-culinary-cultural-orbit-omnivore-daniel-hernandez-melody-bar" target="_blank" rel="noopener">
+    <div class="mast"><b>Los Angeles Times</b><span>Oct. 21, 2026</span></div>
+    <div class="kick">As featured in · Food</div>
+    <h3>How I fell in love with the culinary and cultural orbit of LAX</h3>
+    <div class="by">By Daniel Hernandez, Staff Writer</div>
+    <blockquote>&ldquo;It&rsquo;s our version of &lsquo;Cheers.&rsquo;&rdquo;<small>LaMonica Chatman, Melody regular since she was a kid</small></blockquote>
+    <div class="more"><em style="font-style:normal">Melody, the anchor of the LAX food scene</em><span>Read the story &rarr;</span></div>
+    <div class="stamp" aria-hidden="true"><div><i>&#9733;</i>Featured<br>in the<br>L.A. Times</div></div>
+  </a>
+</section>
+
 <h2 id="visit"><small>Come through</small>Visit Melody</h2>
 <div class="info">
   <div class="card"><b>Address</b>9132 S Sepulveda Blvd<br>Los Angeles, CA 90045<div class="btns" style="justify-content:flex-start"><a class="btn hot" href="https://www.google.com/maps/dir/?api=1&amp;destination=9132+S+Sepulveda+Blvd+Los+Angeles+CA+90045" target="_blank" rel="noopener">📍 Directions</a><a class="btn" href="tel:+13106701994">📞 Call</a></div></div>
@@ -484,10 +486,11 @@ a.btn[href="#seat"],h2#seat,h2#seat+p.sub,h2#seat+p.sub+.seat,#obar,#sheet,.add,
   <div class="card"><b>Every week</b>Karaoke · live bands · DJs · trivia · every game on the TVs</div>
 </div>
 
-
+<section class="msec" id="sec-insta" data-tab="insta">
 <div id="instafeed"></div>
 <script>window.INSTA_FEED={"handle":"melodylax","posts":["https://www.instagram.com/reel/DeSEiI5Rrlj/","https://www.instagram.com/reel/DeKcmQAPukY/","https://www.instagram.com/reel/DeIXlEsP8-s/","https://www.instagram.com/reel/DeBGSrkE4qe/","https://www.instagram.com/reel/Dd_2K6FA-t2/","https://www.instagram.com/reel/Dd-c43QT44B/"],"theme":{"card":"var(--panel)","ink":"var(--ink)","accent":"var(--wine2)","edge":"var(--edge)"}}; /* posts = snapshot 2026-10-10; live:{provider:"behold",id:"..."} turns on auto-updating, see ../instafeed.js */</script>
 <script src="../instafeed.js" defer></script>
+</section>
 <footer><a href="rules.html">Rewards &amp; game rules (draft)</a><br>Food prices from Melody's menu · drink prices and menu photos are previews until Melody signs off</footer>
 </div>
 
@@ -3044,7 +3047,7 @@ window.SPORTS_CFG={client:"melody-lax",name:"Melody",title:"LA Scoreboard",regio
     award:function(n,label){ var GP=window.SSAI_GAMEPTS; return GP.award(n*GP.cfg.perScore,label); },
     offNote:"🧪 BETA: pick points switch on when Melody turns game rewards on. Picks are just for fun until then."}
 };</script>
-<script src="../sports/teams.js?v=sb1"></script><script src="../sports/sports.js?v=gd1"></script><script src="../sports/squares.js?v=sq2"></script><script src="layout.js?v=gd1"></script><script src="../interim.js?v=pc1"></script><script src="../stampcard.js?v=sc1"></script><script src="../earlybird.js?v=op1"></script><script src="../loyaltycard.js?v=lc1"></script><script src="../locbonus.js?v=lb1"></script>
+<script src="../sports/teams.js?v=sb1"></script><script src="../sports/sports.js?v=gd1"></script><script src="../sports/squares.js?v=sq2"></script><script src="layout.js?v=tb1"></script><script src="../interim.js?v=pc1"></script><script src="../stampcard.js?v=sc1"></script><script src="../earlybird.js?v=op1"></script><script src="../loyaltycard.js?v=lc1"></script><script src="../locbonus.js?v=lb1"></script>
 <script>/* VENUE VERSUS (demo/versus.js): live battles against everyone at Melody. The server (Cloudflare Durable Object behind
    /api/versus on the scores site) owns the clock, seed, start, end and results. Nightly 9:00 PM high-score battle + quick battles,
    "Who wins?" picks, Sky Duel and the Menu Dash race. Prizes stay bragging rights until Christian sets a menu perk (owner admin). */

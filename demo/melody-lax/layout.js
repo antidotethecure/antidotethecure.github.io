@@ -15,9 +15,11 @@
   /* ---------------- styles (Melody theme only) ---------------- */
   var css = document.createElement("style");
   css.textContent =
-    "#mtabs{position:sticky;top:0;z-index:25;margin:10px -16px 0;padding:8px 16px;padding-top:max(8px,env(safe-area-inset-top));background:color-mix(in srgb,var(--sky) 86%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--edge)}#mtabs .mt-row{margin-right:84px}" +
+    "#mtabs{position:sticky;top:0;z-index:25;margin:0 -16px 0;padding:8px 16px;padding-top:max(8px,env(safe-area-inset-top));background:color-mix(in srgb,var(--sky) 86%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--edge)}#mtabs .mt-row{margin-right:84px}" +
     ".mt-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.mt-row::-webkit-scrollbar{display:none}" +
     ".mt-row a{flex:none;padding:8px 13px;border-radius:999px;border:1px solid var(--edge);background:var(--panel);color:var(--ink);font:800 14px/1 var(--body);text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}" +
+    "#mtabs .mt-hint{margin:6px 84px 0 0;font:700 11.5px/1.2 var(--body);color:var(--dim);letter-spacing:.02em;transition:opacity .4s}#mtabs.seen .mt-hint{opacity:0;height:0;margin-top:0;overflow:hidden}" +
+    "#mtabs .mt-row{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}#mtabs.end .mt-row{-webkit-mask-image:none;mask-image:none}" +
     ".mt-row a.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1405;border-color:var(--gold)}" +
     ".msec{scroll-margin-top:62px}.msec>h2:first-child{margin-top:28px}" +
     /* plane transition */
@@ -123,7 +125,21 @@
     }, { rootMargin: "-" + Math.round(navH() + 8) + "px 0px -58% 0px", threshold: 0 });
     secs.forEach(function (s) { io.observe(s); });
   }
-  if (tabs[0]) setActive("sports", false);
+  if (tabs[0]) setActive(tabs[0].getAttribute("data-tab"), false);
+  // show that the tab bar swipes: fade the right edge until the end is reached, nudge it once on open,
+  // and hide the "Swipe the tabs" hint after the first swipe or tap
+  if (row) {
+    var edge = function () { nav.classList.toggle("end", row.scrollLeft + row.clientWidth >= row.scrollWidth - 4); };
+    var nudging = 0, seen = function () { nav.classList.add("seen"); };
+    row.addEventListener("scroll", function () { edge(); if (row.scrollLeft > 20 && !nudging) seen(); }, { passive: true });
+    tabs.forEach(function (a) { a.addEventListener("click", seen); });
+    edge();
+    if (!REDUCE && row.scrollWidth > row.clientWidth + 20) setTimeout(function () {
+      if (row.scrollLeft > 0) return;
+      nudging = 1; setTimeout(function () { nudging = 0; }, 1500);
+      try { row.scrollTo({ left: 70, behavior: "smooth" }); setTimeout(function () { row.scrollTo({ left: 0, behavior: "smooth" }); }, 650); } catch (e) {}
+    }, 1400);
+  }
 
   /* ---------------- bottom sheet with a back stack ---------------- */
   var sh = null, stack = [], prevOv = "";

@@ -3,146 +3,101 @@
  "phone": "(310) 437-0060",
  "facts": [
   "Nalu Vida is at 1 Washington Blvd, Venice, CA 90292, at the foot of the Venice Pier.",
-  "Phone: (310) 437-0060. Email: info@naluvida.com. Instagram: @naluvidavenice.",
+  "Phone: (310) 437-0060.",
+  "Heated patio steps from the sand.",
   "Hours: Mon–Thu 11 AM–12 AM, Fri 10 AM–2 AM, Sat 9 AM–2 AM, Sun 9 AM–12 AM.",
   "Brunch is served daily until 4 PM, with $24 bottomless mimosas (60 min).",
   "Happy hour is Mon–Fri 3–6 PM and 10 PM–close, dine-in only.",
-  "Heated patio steps from the sand.",
   "Parking: public beach lot next to the pier, plus street parking.",
-  "Reservations are on Resy.",
+  "Book tables on Resy. A 20% gratuity is added for parties of 6 or more.",
   "Private events: parties of 10 to 100. The tour is free and so is your drink.",
-  "20% gratuity is added for parties of 6 or more.",
-  "Nalu Vida Rewards is free to join, one account per person.",
-  "10 points per $1 on eligible purchases, before tip.",
-  "Join bonus +100 points. Birthday bonus +250 once a year. Referral +100 per friend who joins with your code and makes a first visit.",
-  "Game points: every 100 score = 1 point, up to 50 game points a day.",
-  "Rewards: 250 pts mocktail, soft drink or Jungle Fries. 500 pts free shareable. 1,000 pts $20 off your check. 1,500 pts free entrée up to $33.",
-  "Use a reward by tapping Use reward and showing the live pass to your server. It works once and expires after 10 minutes.",
-  "One reward per visit, one prize per day, no stacking. Never free alcohol.",
-  "Ride the Nalu is a free surf game with 5 levels. No sign-up needed to play.",
+  "Joining Nalu Vida Rewards is free. One account per person.",
+  "You earn 10 points per $1 on eligible purchases, before tip.",
+  "Join bonus: +100 points. Birthday bonus: +250 once a year.",
+  "Referral: +100 points per friend who joins with your code and makes a first visit.",
+  "Ride the Nalu: every 100 score = 1 rewards point, up to 50 game points a day.",
+  "You can play Ride the Nalu without signing up.",
+  "Rewards: 250 pts, 500 pts, 1,000 pts and 1,500 pts.",
+  "One reward per day. A reward pass works once and expires 10 minutes after it opens.",
+  "Rewards never include free alcohol.",
   "The weekly game board is for bragging rights only and resets every Monday.",
-  "Order from your phone by picking Patio, Bar, Dining room or Rooftop, or by scanning your table code.",
+  "Order from your phone: pick Patio, Bar, Dining room or Rooftop.",
   "Taco Tuesday: 50% off signature tacos all day.",
-  "Burger Mondays: $9 burgers and a $5 draft beer special, 5 PM to close.",
-  "Wednesday: $2 oysters (min 6), while supplies last.",
-  "Sunday: every NFL game on the TVs plus bottomless mimosas.",
-  "Trivia Mondays 7–9 PM, Acoustic Tuesday 8–11 PM, live jazz Thursday 6–9 PM, karaoke Friday 9 PM–close.",
-  "The app has a language menu with 12 languages, including Español, Korean, Japanese and Thai.",
-  "Sister spot: Melody Bar & Grill near LAX, with its own separate points balance."
+  "Wednesday: $2 oysters (min 6) while supplies last.",
+  "Burger Mondays: $9 burgers plus a $5 draft beer special, 5 PM to close.",
+  "Nalu Vida points are separate from Melody Bar & Grill points.",
+  "Email: info@naluvida.com. Instagram: @naluvidavenice."
  ],
  "suggested": [
   "What are your hours?",
-  "When is happy hour?",
   "How do I earn points?",
-  "What rewards can I get?",
+  "What do rewards cost?",
+  "What's happy hour?",
   "How do I play Ride the Nalu?",
-  "How do I order from my table?"
+  "Where do I park?"
  ],
  "qa": [
   {
    "q": "What are your hours?",
-   "a": "Mon–Thu 11 AM–12 AM, Fri 10 AM–2 AM, Sat 9 AM–2 AM, and Sun 9 AM–12 AM. Brunch runs daily until 4 PM.",
+   "a": "Mon–Thu 11 AM–12 AM, Fri 10 AM–2 AM, Sat 9 AM–2 AM, Sun 9 AM–12 AM. Brunch runs daily until 4 PM.",
    "tags": [
     "hours",
     "open",
     "close",
     "time",
-    "when"
+    "when",
+    "schedule"
    ]
   },
   {
    "q": "Are you open right now?",
-   "a": "The top of the app shows 'Open now' or when we open next. Our hours are Mon–Thu 11 AM–12 AM, Fri 10 AM–2 AM, Sat 9 AM–2 AM, Sun 9 AM–12 AM.",
+   "a": "The app shows 'Open now' or when we open next at the top of the page. You can also call (310) 437-0060.",
    "tags": [
     "open now",
-    "hours",
     "open",
-    "today",
+    "closed",
+    "hours",
+    "today"
+   ]
+  },
+  {
+   "q": "When do you close on weekends?",
+   "a": "Fri and Sat we're open until 2 AM. Sunday closes at 12 AM (midnight).",
+   "tags": [
+    "close",
+    "late",
+    "weekend",
+    "friday",
+    "saturday",
+    "sunday",
+    "hours"
+   ]
+  },
+  {
+   "q": "What time do you open on Sunday?",
+   "a": "Sundays we open at 9 AM and close at 12 AM.",
+   "tags": [
+    "sunday",
+    "open",
+    "hours",
     "time"
    ]
   },
   {
    "q": "What time do you open on weekdays?",
-   "a": "Monday through Thursday we open at 11 AM and close at midnight. Friday we open at 10 AM.",
+   "a": "Mon–Thu we open at 11 AM. Friday opens at 10 AM.",
    "tags": [
-    "hours",
-    "open",
     "weekday",
+    "open",
     "monday",
-    "thursday",
-    "time"
-   ]
-  },
-  {
-   "q": "What are your Friday hours?",
-   "a": "Fridays we're open 10 AM to 2 AM.",
-   "tags": [
     "friday",
     "hours",
-    "open",
-    "close",
-    "late"
-   ]
-  },
-  {
-   "q": "What are your Saturday hours?",
-   "a": "Saturdays we're open 9 AM to 2 AM.",
-   "tags": [
-    "saturday",
-    "hours",
-    "open",
-    "close",
-    "weekend"
-   ]
-  },
-  {
-   "q": "What are your Sunday hours?",
-   "a": "Sundays we're open 9 AM to 12 AM (midnight).",
-   "tags": [
-    "sunday",
-    "hours",
-    "open",
-    "close",
-    "weekend"
-   ]
-  },
-  {
-   "q": "How late are you open?",
-   "a": "We close at midnight Sun–Thu and at 2 AM on Friday and Saturday.",
-   "tags": [
-    "late",
-    "close",
-    "closing",
-    "hours",
-    "night"
-   ]
-  },
-  {
-   "q": "When is brunch?",
-   "a": "Brunch is served daily until 4 PM.",
-   "tags": [
-    "brunch",
-    "hours",
-    "morning",
-    "daily",
     "time"
-   ]
-  },
-  {
-   "q": "Do you have bottomless mimosas?",
-   "a": "Yes! Bottomless mimosas are $24 for 60 minutes, served with brunch daily until 4 PM. You must be 21+ with ID.",
-   "tags": [
-    "bottomless",
-    "mimosa",
-    "brunch",
-    "drinks",
-    "price",
-    "21"
    ]
   },
   {
    "q": "Are you open on holidays?",
-   "a": "I don't have holiday hours. Please call (310) 437-0060 or ask staff.",
+   "a": "I don't have holiday hours. Please call (310) 437-0060 to check.",
    "tags": [
     "holiday",
     "hours",
@@ -152,289 +107,19 @@
    ]
   },
   {
-   "q": "When is happy hour?",
-   "a": "Happy hour is Monday–Friday 3–6 PM and again 10 PM until close. It's dine-in only.",
-   "tags": [
-    "happy hour",
-    "hours",
-    "time",
-    "specials",
-    "drinks",
-    "deals"
-   ]
-  },
-  {
-   "q": "What is on the happy hour menu?",
-   "a": "Drinks: $10 house margarita, wells, house red & white and Prosecco, plus $2 off drafts. Food: Smash-N-Stack $15, Vegan Burger $16, Spicy Tuna Crispy Rice $16, Tostadas $14, Hula Wings (6) $14, South American Caesar $15, Buffalo Chicken Strips $10, Fries $5, Sweet Potato Fries $6.",
-   "tags": [
-    "happy hour",
-    "menu",
-    "prices",
-    "drinks",
-    "food",
-    "deals"
-   ]
-  },
-  {
-   "q": "Is there happy hour on weekends?",
-   "a": "No, happy hour is Monday through Friday only.",
-   "tags": [
-    "happy hour",
-    "weekend",
-    "saturday",
-    "sunday",
-    "hours"
-   ]
-  },
-  {
-   "q": "Is happy hour dine-in only?",
-   "a": "Yes, happy hour is dine-in only.",
-   "tags": [
-    "happy hour",
-    "dine-in",
-    "takeout",
-    "to go"
-   ]
-  },
-  {
-   "q": "Is there a late-night happy hour?",
-   "a": "Yes. On weekdays happy hour comes back at 10 PM and runs until close.",
-   "tags": [
-    "happy hour",
-    "late",
-    "10 pm",
-    "night",
-    "hours"
-   ]
-  },
-  {
-   "q": "How much are drinks at happy hour?",
-   "a": "House margarita, wells, house red & white and Prosecco are $10, and drafts are $2 off.",
-   "tags": [
-    "happy hour",
-    "margarita",
-    "drinks",
-    "price",
-    "wine",
-    "beer"
-   ]
-  },
-  {
-   "q": "What is today's special?",
-   "a": "The home screen shows today's special. Mon Burger Mondays, Tue Taco Tuesday, Wed Shuckin' Good oysters, Sun NFL Sunday. Brunch with $24 bottomless mimosas runs daily until 4 PM.",
-   "tags": [
-    "special",
-    "today",
-    "daily",
-    "deals",
-    "specials"
-   ]
-  },
-  {
-   "q": "What are your weekly specials?",
-   "a": "Mon: $9 burgers + $5 draft beer special (5 PM to close). Tue: 50% off signature tacos all day and $10 house margaritas. Wed: $2 oysters (min 6). Sun: every NFL game on the TVs and bottomless mimosas.",
-   "tags": [
-    "specials",
-    "weekly",
-    "deals",
-    "monday",
-    "tuesday",
-    "wednesday",
-    "sunday"
-   ]
-  },
-  {
-   "q": "What is Taco Tuesday?",
-   "a": "Every Tuesday signature tacos are 50% off all day, and house margaritas are $10.",
-   "tags": [
-    "taco tuesday",
-    "tacos",
-    "tuesday",
-    "deal",
-    "margarita",
-    "half off"
-   ]
-  },
-  {
-   "q": "What are Burger Mondays?",
-   "a": "Mondays from 5 PM to close: $9 burgers plus a $5 draft beer special.",
-   "tags": [
-    "burger monday",
-    "monday",
-    "burger",
-    "deal",
-    "special",
-    "beer"
-   ]
-  },
-  {
-   "q": "When are the $2 oysters?",
-   "a": "Wednesdays: $2 oysters with a 6-oyster minimum, while supplies last.",
-   "tags": [
-    "oysters",
-    "wednesday",
-    "$2",
-    "deal",
-    "special",
-    "shuckin"
-   ]
-  },
-  {
-   "q": "What happens on NFL Sunday?",
-   "a": "Every NFL game is on the TVs, and bottomless mimosas are available.",
-   "tags": [
-    "nfl",
-    "sunday",
-    "football",
-    "tv",
-    "games",
-    "mimosa"
-   ]
-  },
-  {
-   "q": "What is on Thursday nights?",
-   "a": "Live jazz 6–9 PM and Thursday Night Football on the TVs.",
-   "tags": [
-    "thursday",
-    "jazz",
-    "football",
-    "music",
-    "events"
-   ]
-  },
-  {
-   "q": "What is on Friday nights?",
-   "a": "Karaoke from 9 PM to close.",
-   "tags": [
-    "friday",
-    "karaoke",
-    "night",
-    "events"
-   ]
-  },
-  {
-   "q": "What events do you have this week?",
-   "a": "See 'Events this week' in the app. Our regular lineup is trivia Mon 7–9 PM, Acoustic Tuesday 8–11 PM, live jazz Thu 6–9 PM, karaoke Fri 9 PM–close, and NFL Sunday.",
-   "tags": [
-    "events",
-    "this week",
-    "music",
-    "trivia",
-    "entertainment",
-    "schedule"
-   ]
-  },
-  {
-   "q": "Do you have trivia night?",
-   "a": "Yes, trivia is Mondays 7–9 PM, with Monday Night Football on the TVs.",
-   "tags": [
-    "trivia",
-    "monday",
-    "night",
-    "events",
-    "7 pm"
-   ]
-  },
-  {
-   "q": "Do you have live music?",
-   "a": "Yes: Acoustic Tuesday 8–11 PM, live jazz Thursday 6–9 PM, and live blues on the 4th Saturday 3–6 PM.",
-   "tags": [
-    "live music",
-    "jazz",
-    "acoustic",
-    "blues",
-    "events"
-   ]
-  },
-  {
-   "q": "When is the block party?",
-   "a": "The Block Party is on the 2nd Saturday of the month. The live blues afternoon is the 4th Saturday, 3–6 PM.",
-   "tags": [
-    "block party",
-    "saturday",
-    "events",
-    "blues",
-    "monthly"
-   ]
-  },
-  {
-   "q": "Do you have karaoke?",
-   "a": "Yes, karaoke is Fridays from 9 PM to close.",
-   "tags": [
-    "karaoke",
-    "friday",
-    "sing",
-    "events"
-   ]
-  },
-  {
-   "q": "Do you have salsa nights?",
-   "a": "Salsa is part of our events. Check 'Events this week' in the app for the date, or call (310) 437-0060.",
-   "tags": [
-    "salsa",
-    "dance",
-    "events",
-    "wednesday"
-   ]
-  },
-  {
-   "q": "Can I watch the game at Nalu Vida?",
-   "a": "Yes, every game is on the TVs, at the foot of the Venice Pier. Monday and Thursday Night Football and NFL Sunday are regular nights.",
-   "tags": [
-    "sports",
-    "game",
-    "tv",
-    "watch",
-    "football",
-    "nfl"
-   ]
-  },
-  {
-   "q": "What is your address?",
-   "a": "1 Washington Blvd, Venice, CA 90292, at the foot of the Venice Pier.",
+   "q": "Where are you located?",
+   "a": "1 Washington Blvd, Venice, CA 90292, at the foot of the Venice Pier. Tap 'Directions' in the app for a map.",
    "tags": [
     "address",
-    "location",
     "where",
+    "location",
+    "directions",
     "venice",
     "pier"
    ]
   },
   {
-   "q": "How do I get directions?",
-   "a": "Tap the Directions button in the Visit section of the app to open the map.",
-   "tags": [
-    "directions",
-    "map",
-    "navigate",
-    "location",
-    "where"
-   ]
-  },
-  {
-   "q": "Where do I park?",
-   "a": "There's a public beach lot right next to the pier, plus street parking.",
-   "tags": [
-    "parking",
-    "park",
-    "lot",
-    "street",
-    "car"
-   ]
-  },
-  {
-   "q": "Is parking free?",
-   "a": "I don't have parking prices. The public beach lot is next to the pier, and there's also street parking. Ask staff or call (310) 437-0060.",
-   "tags": [
-    "parking",
-    "free",
-    "cost",
-    "price",
-    "lot"
-   ]
-  },
-  {
-   "q": "What is your phone number?",
+   "q": "What's your phone number?",
    "a": "Call us at (310) 437-0060.",
    "tags": [
     "phone",
@@ -444,29 +129,50 @@
    ]
   },
   {
-   "q": "How can I email or find you on social media?",
-   "a": "Email info@naluvida.com or find us on Instagram @naluvidavenice.",
+   "q": "Where can I park?",
+   "a": "There's a public beach lot right next to the pier, plus street parking.",
    "tags": [
-    "email",
-    "instagram",
-    "contact",
-    "social"
+    "parking",
+    "park",
+    "lot",
+    "car",
+    "street"
    ]
   },
   {
-   "q": "Do you have a patio?",
-   "a": "Yes, a heated patio steps from the sand. You can also sit at the bar, the dining room or the rooftop.",
+   "q": "Is parking free?",
+   "a": "I don't have parking prices. Check the sign at the beach lot, or call (310) 437-0060.",
+   "tags": [
+    "parking",
+    "free",
+    "cost",
+    "price",
+    "lot"
+   ]
+  },
+  {
+   "q": "Do you have outdoor seating?",
+   "a": "Yes. We have a heated patio steps from the sand. You can also pick the Rooftop, Bar or Dining room when you order.",
    "tags": [
     "patio",
     "outdoor",
+    "seating",
     "heated",
+    "rooftop"
+   ]
+  },
+  {
+   "q": "Do you have a rooftop?",
+   "a": "Yes. Rooftop is one of the seating spots you can choose when ordering in the app.",
+   "tags": [
     "rooftop",
-    "seating"
+    "seating",
+    "roof"
    ]
   },
   {
    "q": "Can I make a reservation?",
-   "a": "Yes, tap 'Book on Resy' in the app to book your table.",
+   "a": "Yes, book your table on Resy using the 'Book on Resy' button in the app.",
    "tags": [
     "reservation",
     "book",
@@ -476,78 +182,353 @@
    ]
   },
   {
-   "q": "Do you host private events?",
-   "a": "Yes, for parties of 10 to 100 people. Come see the space: the tour is free and so is your drink. Tap 'Plan an event' or email info@naluvida.com.",
+   "q": "Do you take walk-ins?",
+   "a": "I don't have a walk-in policy. Call (310) 437-0060 or book on Resy to be safe.",
    "tags": [
-    "private event",
-    "party",
-    "book",
-    "tour",
-    "group",
-    "events"
+    "walk-in",
+    "wait",
+    "reservation",
+    "seat"
    ]
   },
   {
-   "q": "Is gratuity added to large parties?",
-   "a": "Yes, 20% gratuity is added for parties of 6 or more.",
+   "q": "Is there a gratuity for big groups?",
+   "a": "Yes, a 20% gratuity is added for parties of 6 or more.",
    "tags": [
     "gratuity",
     "tip",
     "large party",
+    "group",
     "6",
-    "group"
+    "service charge"
+   ]
+  },
+  {
+   "q": "Can I host a private event?",
+   "a": "Yes. We host parties of 10 to 100 people. Come see the space: the tour is free and so is your drink. Tap 'Plan an event' or email info@naluvida.com.",
+   "tags": [
+    "private event",
+    "party",
+    "events",
+    "group",
+    "book",
+    "tour"
+   ]
+  },
+  {
+   "q": "How do I contact you by email?",
+   "a": "Email info@naluvida.com.",
+   "tags": [
+    "email",
+    "contact",
+    "message"
+   ]
+  },
+  {
+   "q": "Are you on Instagram?",
+   "a": "Yes, follow @naluvidavenice on Instagram. Posts also show in the app.",
+   "tags": [
+    "instagram",
+    "social",
+    "follow",
+    "ig"
+   ]
+  },
+  {
+   "q": "When is happy hour?",
+   "a": "Mon–Fri 3–6 PM and 10 PM–close. It's dine-in only.",
+   "tags": [
+    "happy hour",
+    "deals",
+    "drinks",
+    "specials",
+    "time",
+    "discount"
+   ]
+  },
+  {
+   "q": "Is there happy hour on weekends?",
+   "a": "No. Happy hour is Monday through Friday only.",
+   "tags": [
+    "happy hour",
+    "weekend",
+    "saturday",
+    "sunday"
+   ]
+  },
+  {
+   "q": "What's on the happy hour menu?",
+   "a": "$10 house margarita, wells, house red & white and Prosecco; $2 off drafts. Food: Smash-N-Stack $15, Vegan Burger $16, Spicy Tuna Crispy Rice $16, Tostadas $14, Hula Wings (6) $14, South American Caesar $15, Buffalo Chicken Strips $10, Fries $5, Sweet Potato Fries $6.",
+   "tags": [
+    "happy hour",
+    "menu",
+    "prices",
+    "margarita",
+    "drafts",
+    "deals"
+   ]
+  },
+  {
+   "q": "Can I get happy hour to-go?",
+   "a": "No, happy hour is dine-in only.",
+   "tags": [
+    "happy hour",
+    "dine-in",
+    "to-go",
+    "takeout"
+   ]
+  },
+  {
+   "q": "Is happy hour on right now?",
+   "a": "The app shows a happy hour banner that tells you if it's on or when it starts next.",
+   "tags": [
+    "happy hour",
+    "now",
+    "status",
+    "today"
+   ]
+  },
+  {
+   "q": "What are today's specials?",
+   "a": "The app shows today's special at the top. Mon: Burger Mondays. Tue: Taco Tuesday. Wed: $2 oysters. Sun: NFL Sunday and bottomless mimosas. Brunch runs daily until 4 PM.",
+   "tags": [
+    "specials",
+    "today",
+    "deals",
+    "daily",
+    "weekly"
+   ]
+  },
+  {
+   "q": "What is Burger Monday?",
+   "a": "Mondays: $9 burgers plus a $5 draft beer special, 5 PM to close.",
+   "tags": [
+    "monday",
+    "burger",
+    "special",
+    "draft",
+    "beer",
+    "deal"
+   ]
+  },
+  {
+   "q": "What is Taco Tuesday?",
+   "a": "Tuesdays: 50% off signature tacos all day, plus $10 house margaritas.",
+   "tags": [
+    "tuesday",
+    "taco",
+    "special",
+    "margarita",
+    "50%",
+    "deal"
+   ]
+  },
+  {
+   "q": "Do you have oyster specials?",
+   "a": "Yes, Wednesdays are Shuckin' Good Wednesday: $2 oysters (minimum 6) while supplies last.",
+   "tags": [
+    "wednesday",
+    "oysters",
+    "special",
+    "$2",
+    "deal"
+   ]
+  },
+  {
+   "q": "What's the deal on Sundays?",
+   "a": "NFL Sunday: every NFL game on the TVs, plus bottomless mimosas.",
+   "tags": [
+    "sunday",
+    "nfl",
+    "football",
+    "mimosa",
+    "special"
+   ]
+  },
+  {
+   "q": "Do you have bottomless mimosas?",
+   "a": "Yes. Brunch is served daily until 4 PM with $24 bottomless mimosas (60 minutes).",
+   "tags": [
+    "mimosa",
+    "bottomless",
+    "brunch",
+    "drinks",
+    "$24"
+   ]
+  },
+  {
+   "q": "How long are bottomless mimosas?",
+   "a": "60 minutes. They're $24 and available during brunch, until 4 PM daily.",
+   "tags": [
+    "bottomless",
+    "mimosa",
+    "60 minutes",
+    "brunch"
+   ]
+  },
+  {
+   "q": "Do you serve brunch?",
+   "a": "Yes, daily until 4 PM. Items include Huevos con Gallo Pinto, Avocado Toast, French Toast, Breakfast Burrito, Steak & Eggs and Breakfast Burger.",
+   "tags": [
+    "brunch",
+    "breakfast",
+    "morning",
+    "until 4",
+    "menu"
+   ]
+  },
+  {
+   "q": "What events do you have?",
+   "a": "Mon trivia 7–9 PM and Monday Night Football; Tue Acoustic Tuesday 8–11 PM; Thu live jazz 6–9 PM and Thursday Night Football; Fri karaoke 9 PM–close; Sat block party (2nd Sat) and live blues 3–6 PM (4th Sat); Sun NFL games. Salsa nights are on 2nd and 4th Wednesdays.",
+   "tags": [
+    "events",
+    "music",
+    "live",
+    "trivia",
+    "karaoke",
+    "jazz",
+    "salsa",
+    "this week"
+   ]
+  },
+  {
+   "q": "When is trivia?",
+   "a": "Mondays, 7–9 PM.",
+   "tags": [
+    "trivia",
+    "monday",
+    "night",
+    "quiz",
+    "7"
+   ]
+  },
+  {
+   "q": "When is karaoke?",
+   "a": "Fridays from 9 PM to close.",
+   "tags": [
+    "karaoke",
+    "friday",
+    "sing",
+    "night"
+   ]
+  },
+  {
+   "q": "When is live music?",
+   "a": "Acoustic Tuesday 8–11 PM, live jazz Thursday 6–9 PM, and live blues 3–6 PM on the 4th Saturday.",
+   "tags": [
+    "live music",
+    "jazz",
+    "acoustic",
+    "blues",
+    "band"
+   ]
+  },
+  {
+   "q": "Do you have salsa night?",
+   "a": "Yes, on the 2nd and 4th Wednesdays. I don't have the start time, so call (310) 437-0060.",
+   "tags": [
+    "salsa",
+    "dance",
+    "wednesday",
+    "night"
+   ]
+  },
+  {
+   "q": "What is the block party?",
+   "a": "A block party is held on the 2nd Saturday of the month. I don't have more details, so ask staff or call (310) 437-0060.",
+   "tags": [
+    "block party",
+    "saturday",
+    "event",
+    "2nd saturday"
+   ]
+  },
+  {
+   "q": "Can I watch sports here?",
+   "a": "Yes. Every game is on the TVs. The app also has a live scores tab, 'Game Day at the Pier'.",
+   "tags": [
+    "sports",
+    "tv",
+    "game",
+    "watch",
+    "football",
+    "live scores"
+   ]
+  },
+  {
+   "q": "Do you show NFL games?",
+   "a": "Yes. NFL Sunday shows every NFL game, and we show Monday and Thursday Night Football.",
+   "tags": [
+    "nfl",
+    "football",
+    "sunday",
+    "monday night",
+    "thursday night"
+   ]
+  },
+  {
+   "q": "What does the live scores tab show?",
+   "a": "Live scores for NFL, college football, NBA, MLB, NHL, MLS, WNBA, college hoops and UFC, with an LA teams tab.",
+   "tags": [
+    "scores",
+    "live",
+    "teams",
+    "leagues",
+    "sports",
+    "ufc",
+    "nba"
+   ]
+  },
+  {
+   "q": "Can I make picks on games?",
+   "a": "Yes, the sports section has pick-the-winner. It doesn't give you points.",
+   "tags": [
+    "picks",
+    "predict",
+    "winner",
+    "sports",
+    "points"
    ]
   },
   {
    "q": "How do I join Nalu Vida Rewards?",
-   "a": "Joining is free. Open the Rewards section in the app and sign up, one account per person.",
+   "a": "Joining is free. Use the rewards section in the app. One account per person, and you get +100 points when you join.",
    "tags": [
     "join",
     "sign up",
     "rewards",
+    "member",
     "account",
-    "free",
-    "register"
+    "free"
    ]
   },
   {
    "q": "Does it cost anything to join?",
    "a": "No, joining Nalu Vida Rewards is free.",
    "tags": [
-    "join",
     "free",
-    "cost",
-    "rewards",
-    "sign up"
-   ]
-  },
-  {
-   "q": "Do I get a bonus for joining?",
-   "a": "Yes, +100 points once when you join.",
-   "tags": [
-    "welcome",
     "join",
-    "bonus",
-    "100",
-    "points"
+    "cost",
+    "membership",
+    "rewards"
    ]
   },
   {
    "q": "How do points work?",
-   "a": "You earn 10 points per $1 on eligible purchases (before tip). You can also earn a join bonus, a birthday bonus, referral points and game points.",
+   "a": "You earn 10 points per $1 on eligible purchases (before tip). You also get bonuses: +100 for joining, +250 on your birthday, +100 per referred friend, and up to +50 a day from the game.",
    "tags": [
     "points",
+    "pts",
     "ratio",
     "per dollar",
-    "how many points",
     "earn",
-    "pts",
+    "how many",
     "stars"
    ]
   },
   {
-   "q": "How many points per dollar?",
-   "a": "10 points for every $1 you spend on eligible purchases, before tip.",
+   "q": "How many points do I get per dollar?",
+   "a": "10 points for every $1 on eligible purchases, before tip.",
    "tags": [
     "ratio",
     "per dollar",
@@ -563,43 +544,87 @@
    "tags": [
     "tip",
     "points",
-    "before tip",
-    "earn"
+    "earn",
+    "gratuity"
    ]
   },
   {
-   "q": "How do I get points for my visit?",
-   "a": "Tap 'Add my visit' in the app and snap your receipt or type the check number, total and date (today or yesterday).",
+   "q": "What isn't eligible for points?",
+   "a": "I don't have a list of ineligible items. Ask staff or call (310) 437-0060.",
+   "tags": [
+    "eligible",
+    "points",
+    "exclude",
+    "alcohol",
+    "tax",
+    "gift card"
+   ]
+  },
+  {
+   "q": "How do I add my visit to earn points?",
+   "a": "Tap 'Add my visit' in the app and snap your receipt or type the check number, total and date (today or yesterday). Once the system is connected to our register this will be automatic.",
    "tags": [
     "add my visit",
     "receipt",
-    "points",
-    "earn",
     "check number",
+    "earn points",
+    "claim",
+    "visit"
+   ]
+  },
+  {
+   "q": "Is there a limit on receipts?",
+   "a": "One receipt per member per day, each check only once, up to $150 per check. Claims are checked against our sales report.",
+   "tags": [
+    "receipt",
+    "limit",
+    "claim",
+    "$150",
+    "one per day",
+    "check"
+   ]
+  },
+  {
+   "q": "Can I claim an old receipt?",
+   "a": "You can claim a check from today or yesterday.",
+   "tags": [
+    "receipt",
+    "old",
+    "yesterday",
+    "date",
     "claim"
    ]
   },
   {
-   "q": "Are there limits on adding a visit?",
-   "a": "One receipt per member per day, each check only once, up to $150 per check. Points from made-up checks are removed.",
+   "q": "Do my points carry over?",
+   "a": "Yes. When automatic tracking turns on, your points carry over. Points you've earned stay in your balance.",
    "tags": [
-    "receipt",
-    "limit",
-    "$150",
-    "add my visit",
-    "rules",
-    "one per day"
+    "carry over",
+    "points",
+    "balance",
+    "automatic",
+    "expire"
    ]
   },
   {
-   "q": "Will points be automatic?",
-   "a": "Once our Toast system is connected, adding visits will be automatic and your points carry over.",
+   "q": "Do points expire?",
+   "a": "I don't have an expiration rule. Ask staff or call (310) 437-0060.",
    "tags": [
-    "toast",
-    "automatic",
+    "expire",
     "points",
-    "receipt",
-    "visit"
+    "expiration",
+    "balance"
+   ]
+  },
+  {
+   "q": "Can I use points at Melody Bar & Grill?",
+   "a": "No. Nalu Vida has its own points balance, and points don't move between restaurants.",
+   "tags": [
+    "melody",
+    "transfer",
+    "points",
+    "sister",
+    "balance"
    ]
   },
   {
@@ -610,140 +635,142 @@
     "prizes",
     "free",
     "cost",
+    "tiers",
     "points",
-    "menu",
+    "ladder",
     "redeem"
    ]
   },
   {
-   "q": "What can I get for 250 points?",
+   "q": "What does 250 points get me?",
    "a": "A free mocktail, soft drink or Jungle Fries.",
    "tags": [
     "250",
     "reward",
     "free",
     "mocktail",
-    "jungle fries",
-    "soft drink"
+    "soft drink",
+    "jungle fries"
    ]
   },
   {
-   "q": "What can I get for 500 points?",
+   "q": "What does 500 points get me?",
    "a": "A free shareable: Chips Salsa & Guac, Calamari, Wings or Sticky Tiki Ribs.",
    "tags": [
     "500",
     "reward",
-    "free",
     "shareable",
-    "appetizer",
-    "wings"
+    "calamari",
+    "wings",
+    "ribs",
+    "guac"
    ]
   },
   {
-   "q": "What can I get for 1,000 points?",
+   "q": "What does 1,000 points get me?",
    "a": "$20 off your check.",
    "tags": [
     "1000",
     "reward",
     "$20 off",
-    "discount",
-    "check"
+    "check",
+    "discount"
    ]
   },
   {
-   "q": "What can I get for 1,500 points?",
-   "a": "A free meal: any entrée up to $33, like Steak & Fries, Tiki Ribs, Blackened Salmon, Seared Ahi, Chicken Milanese, Scampi Skewers, Adobo Chicken or Fish N' Chips.",
+   "q": "What does 1,500 points get me?",
+   "a": "A free entrée up to $33: Steak & Fries, Tiki Ribs, Blackened Salmon, Seared Ahi, Chicken Milanese, Scampi Skewers, Adobo Chicken or Fish N' Chips.",
    "tags": [
     "1500",
     "reward",
-    "free entree",
-    "meal",
+    "entree",
+    "free meal",
     "steak",
     "salmon"
    ]
   },
   {
    "q": "How do I redeem a reward?",
-   "a": "Tap 'Use reward' on the reward you want and show the live pass to your server, who applies it. The points come off when you open the pass.",
+   "a": "Tap 'Use reward' in the app, then show the live pass to your server, who applies it. Points come off when you open the pass.",
    "tags": [
     "redeem",
     "use reward",
     "pass",
     "server",
-    "how to",
-    "free"
+    "how",
+    "claim"
    ]
   },
   {
    "q": "How long does a reward pass last?",
-   "a": "A pass works once and expires 10 minutes after it opens. A used or expired code never works again.",
+   "a": "A pass works once and expires 10 minutes after it opens. Open it when you're with your server.",
    "tags": [
     "pass",
     "expire",
     "10 minutes",
-    "code",
-    "redeem"
+    "one time",
+    "code"
    ]
   },
   {
-   "q": "Can I use more than one reward in a day?",
-   "a": "No. It's one reward per visit and one prize per day, with no stacking. A second one that day shows 'Come back tomorrow'.",
+   "q": "Can I use more than one reward a day?",
+   "a": "No. It's one reward and one prize per member per day. A second one shows 'Come back tomorrow'.",
    "tags": [
-    "limit",
     "one per day",
-    "stack",
-    "multiple",
+    "limit",
     "reward",
-    "tomorrow"
+    "prize",
+    "tomorrow",
+    "stack"
    ]
   },
   {
-   "q": "Can I get free alcohol with points?",
+   "q": "Can I combine rewards?",
+   "a": "No. It's one reward per visit and they don't stack.",
+   "tags": [
+    "stack",
+    "combine",
+    "reward",
+    "visit",
+    "limit"
+   ]
+  },
+  {
+   "q": "Can I get a free alcoholic drink with points?",
    "a": "No. Rewards are never free alcohol.",
    "tags": [
     "alcohol",
     "free drink",
     "reward",
     "cocktail",
-    "beer",
-    "wine"
+    "beer"
    ]
   },
   {
-   "q": "Do points expire?",
-   "a": "Points you've earned stay in your balance unless the program ends. We may change the program or rewards with notice in the app.",
-   "tags": [
-    "expire",
-    "points",
-    "balance",
-    "keep"
-   ]
-  },
-  {
-   "q": "Can I transfer my points or cash out rewards?",
+   "q": "Can I transfer or cash out rewards?",
    "a": "No. Rewards have no cash value and can't be transferred.",
    "tags": [
     "transfer",
     "cash",
-    "points",
-    "give",
-    "share"
+    "value",
+    "gift",
+    "reward"
    ]
   },
   {
-   "q": "Are there levels or tiers?",
-   "a": "No levels or tiers. It's one simple points balance and one rewards ladder.",
+   "q": "Does the rewards program have levels or tiers?",
+   "a": "No levels. It's one simple points balance, and you spend points on the reward ladder.",
    "tags": [
     "levels",
     "tiers",
     "vip",
     "status",
-    "rewards"
+    "member"
    ]
   },
   {
    "q": "Is there a birthday reward?",
-   "a": "Yes, +250 points once a year on your birthday.",
+   "a": "Yes, you get +250 points once a year on your birthday when you've joined and added your birthday.",
    "tags": [
     "birthday",
     "bonus",
@@ -753,7 +780,7 @@
    ]
   },
   {
-   "q": "How do referrals work?",
+   "q": "How does the referral program work?",
    "a": "Share your code. You get +100 points for each friend who joins with it and makes a first visit.",
    "tags": [
     "referral",
@@ -761,573 +788,432 @@
     "friend",
     "share",
     "code",
-    "100",
-    "invite"
+    "100"
    ]
   },
   {
-   "q": "How do I enter a friend's referral code?",
-   "a": "Enter it once when you join. It can't be changed later, and you can't use your own.",
+   "q": "Can I enter a friend's referral code later?",
+   "a": "No. You enter one friend's code once when you join. It can't be changed or swapped later, and you can't use your own.",
    "tags": [
     "referral",
     "code",
-    "friend",
     "enter",
-    "join"
+    "friend",
+    "change"
    ]
   },
   {
-   "q": "Is there an early-bird or location bonus?",
-   "a": "I don't have details on an early-bird or location bonus right now. Ask staff or call (310) 437-0060.",
+   "q": "Is there a welcome bonus?",
+   "a": "Yes, +100 points once when you join.",
+   "tags": [
+    "welcome",
+    "join",
+    "bonus",
+    "100",
+    "new member"
+   ]
+  },
+  {
+   "q": "Is there an early-bird bonus?",
+   "a": "If an early-bird or founding-member gift is available to you, it will show in the app. I don't have details, so ask staff.",
    "tags": [
     "early bird",
-    "bonus",
-    "location",
-    "check in",
-    "founding"
+    "founding member",
+    "gift",
+    "bonus"
    ]
   },
   {
-   "q": "Do my points work at Melody Bar & Grill?",
-   "a": "No. Melody is our sister spot near LAX with its own separate points balance.",
-   "tags": [
-    "melody",
-    "sister",
-    "points",
-    "balance",
-    "lax"
-   ]
-  },
-  {
-   "q": "Tell me about Melody Bar & Grill.",
-   "a": "It's our sister spot in Westchester by LAX at 9132 S Sepulveda Blvd, phone (310) 670-1994. It has its own app and rewards.",
-   "tags": [
-    "melody",
-    "sister",
-    "lax",
-    "westchester",
-    "address"
-   ]
-  },
-  {
-   "q": "What is the rewards card?",
-   "a": "Tap 'My Rewards Card' to see your name, card ID, points, a QR code and your next reward.",
+   "q": "What is the digital rewards card?",
+   "a": "A 'My Rewards Card' in the app shows your name, card ID, points and a QR code.",
    "tags": [
     "card",
     "rewards card",
     "qr",
     "id",
     "wallet",
-    "points"
+    "digital"
    ]
   },
   {
    "q": "Can I add the card to Apple or Google Wallet?",
-   "a": "Not yet. For now, add the app to your Home Screen to open your card quickly.",
+   "a": "Wallet buttons aren't available right now. You can use the rewards card in the app.",
    "tags": [
-    "wallet",
     "apple wallet",
     "google wallet",
     "card",
-    "home screen"
+    "wallet"
    ]
   },
   {
-   "q": "How do I add the app to my phone?",
-   "a": "Use 'Add to Home Screen'. On iPhone tap Share then 'Add to Home Screen'. On Android tap the menu and 'Add to Home screen' or 'Install'.",
-   "tags": [
-    "install",
-    "home screen",
-    "add to home screen",
-    "app",
-    "iphone",
-    "android"
-   ]
-  },
-  {
-   "q": "I have a membership already. How do I sign back in?",
-   "a": "If your phone number is already a member, the app will offer to sign you back in on this phone. You get one account per person.",
-   "tags": [
-    "sign in",
-    "restore",
-    "account",
-    "new phone",
-    "member"
-   ]
-  },
-  {
-   "q": "Can I get texts about deals?",
-   "a": "When you join there's an optional, unchecked 'Text me deals' box. It's your choice, and you can reply STOP to opt out.",
-   "tags": [
-    "text",
-    "sms",
-    "deals",
-    "consent",
-    "stop",
-    "marketing"
-   ]
-  },
-  {
-   "q": "What is Ride the Nalu?",
-   "a": "A free surf game with 5 levels on the Venice Pier loop: paddle out, grab food rafts, then ride the wave home. You earn Rewards points from your score.",
+   "q": "Is there a game?",
+   "a": "Yes, Ride the Nalu, a surf game in the app. You can play free with or without an account and earn rewards points.",
    "tags": [
     "game",
+    "play",
     "ride the nalu",
     "surf",
-    "play",
-    "points"
-   ]
-  },
-  {
-   "q": "Do I need an account to play?",
-   "a": "No. It's free to play with or without an account, and no purchase is necessary.",
-   "tags": [
-    "game",
-    "account",
-    "free",
-    "sign up",
-    "play"
+    "arcade"
    ]
   },
   {
    "q": "How do I play Ride the Nalu?",
-   "a": "Drag left and right to steer. Paddling out, tap DUCK DIVE under each breaking wave. Riding in, stay off the white foam, tap JUMP to launch off the lip, then do a trick and land it.",
+   "a": "Pick your surfer and drag left and right to steer. Paddle out past the break, then ride the wave back in. There are 5 levels.",
    "tags": [
-    "game",
+    "ride the nalu",
     "how to play",
-    "controls",
-    "steer",
-    "jump",
-    "duck dive"
-   ]
-  },
-  {
-   "q": "What are the controls?",
-   "a": "Drag to steer, tap DUCK DIVE (JUMP) for waves, tap JUMP or swipe up to launch, then TRICK or swipe in the air: sideways is a 360, down is a grab, up is a flip.",
-   "tags": [
-    "controls",
-    "swipe",
-    "tap",
-    "trick",
-    "jump",
-    "game"
-   ]
-  },
-  {
-   "q": "How do I paddle out?",
-   "a": "Steer past stingrays and a fisherman's stray harpoons, and tap DUCK DIVE as each breaking wave reaches you. Duck-diving under a wave scores +100.",
-   "tags": [
-    "paddle out",
-    "duck dive",
-    "wave",
     "game",
-    "stingray"
+    "surf",
+    "controls",
+    "steer"
    ]
   },
   {
-   "q": "How do I ride the wave in?",
-   "a": "Stay on the clean face and out of the white foam. Tap JUMP to ride up the lip and launch, then do a trick and land it for NICE!",
+   "q": "Do I need an account to play?",
+   "a": "No. Playing is free, no sign-up needed. Join the same day to save the points you earned.",
    "tags": [
-    "ride",
-    "wave",
-    "foam",
-    "pocket",
-    "lip",
-    "game"
+    "play",
+    "account",
+    "sign up",
+    "free",
+    "game",
+    "points"
    ]
   },
   {
-   "q": "How does scoring work?",
-   "a": "Food rafts score +100 to +150 (Island Tacos +100, Mimosa and Jungle Fries +120, Smash-N-Stack and Coconut Shrimp +150). Duck-dives give +100, barrel exits +200, and you also score for time in the pocket.",
+   "q": "How do game points work?",
+   "a": "Every 100 score is 1 Nalu Vida Rewards point, up to 50 game points a day (LA date).",
+   "tags": [
+    "game points",
+    "ratio",
+    "score",
+    "100",
+    "50",
+    "daily cap",
+    "points"
+   ]
+  },
+  {
+   "q": "What if I play before joining?",
+   "a": "Your points from today are held on your phone. Join the same day to save them.",
+   "tags": [
+    "held",
+    "points",
+    "join",
+    "guest",
+    "save"
+   ]
+  },
+  {
+   "q": "What are the game controls?",
+   "a": "Drag to steer. Paddling out, tap DUCK DIVE (or the screen) as each breaking wave arrives. Riding in, tap JUMP (or swipe up) to launch off the lip, then tap TRICK or swipe in the air.",
+   "tags": [
+    "controls",
+    "duck dive",
+    "jump",
+    "trick",
+    "swipe",
+    "steer",
+    "how to"
+   ]
+  },
+  {
+   "q": "How do I do tricks?",
+   "a": "Launch off the lip with JUMP, then tap TRICK or swipe in the air: sideways is a 360, down is a grab, up is a flip. Land it for NICE!",
+   "tags": [
+    "trick",
+    "360",
+    "flip",
+    "grab",
+    "jump",
+    "air"
+   ]
+  },
+  {
+   "q": "What hurts me in the game?",
+   "a": "You have 5 hearts, lost in halves. Paddling out, stingrays and a fisherman's stray harpoons cost a heart, and getting caught by a wave is a wipeout. Riding in, the white foam costs −½ heart and −100.",
+   "tags": [
+    "hearts",
+    "foam",
+    "harpoon",
+    "stingray",
+    "wipeout",
+    "lives",
+    "hurt"
+   ]
+  },
+  {
+   "q": "How do I score big in the game?",
+   "a": "Grab food rafts (+100 to +150), duck-dive waves (+100), stay in the pocket, ride out of the barrel (+200) and dodge harpoons (+150). Streaks of 4 in a row give ×2, and 8 gives ×3.",
    "tags": [
     "score",
-    "scoring",
     "points",
-    "rafts",
+    "raft",
+    "streak",
+    "multiplier",
+    "barrel",
+    "bonus"
+   ]
+  },
+  {
+   "q": "What food rafts are in the game?",
+   "a": "Island Tacos +100, Mimosa +120, Jungle Fries +120, Smash-N-Stack +150, Coconut Shrimp +150.",
+   "tags": [
+    "raft",
+    "food",
+    "pickup",
+    "tacos",
+    "fries",
+    "shrimp",
+    "points"
+   ]
+  },
+  {
+   "q": "How long is a game?",
+   "a": "Level 1 takes about 2 minutes. Later levels have a shorter paddle-out. Finish all 5 levels for a big finish bonus.",
+   "tags": [
+    "length",
+    "time",
+    "levels",
+    "duration",
     "game",
     "bonus"
    ]
   },
   {
-   "q": "What are the streak multipliers?",
-   "a": "Grab 4 in a row for x2, 8 in a row for x3, and so on. A hit resets your streak.",
+   "q": "How often can I play?",
+   "a": "As often as you like, and it's free. Only the first 50 game points each day count toward rewards.",
    "tags": [
-    "streak",
-    "multiplier",
-    "combo",
-    "score",
-    "game"
-   ]
-  },
-  {
-   "q": "What hurts me in the game?",
-   "a": "You have 5 hearts, lost in halves. White foam, stingrays and bumping into sea life cost you, and landing mid-trick is a small bail (-150). It's a mild splash wipeout, never anything scary.",
-   "tags": [
-    "hearts",
-    "hurt",
-    "foam",
-    "wipeout",
-    "game",
-    "lives"
-   ]
-  },
-  {
-   "q": "How long is a level?",
-   "a": "Level 1 is about 2 minutes (30 s paddle-out, 90 s ride). Later levels have shorter paddle-outs. Finish all 5 for a big finish bonus.",
-   "tags": [
-    "level",
-    "time",
-    "length",
-    "5 levels",
-    "game"
-   ]
-  },
-  {
-   "q": "How many game points can I earn?",
-   "a": "Every 100 score is 1 Nalu Vida Rewards point, up to 50 game points a day (Los Angeles date).",
-   "tags": [
-    "game points",
-    "ratio",
-    "100 score",
-    "daily cap",
-    "50",
-    "points"
-   ]
-  },
-  {
-   "q": "Can I play as much as I want?",
-   "a": "Yes, games are free to play for fun and score. Only game points are capped at 50 a day.",
-   "tags": [
-    "play",
-    "how often",
+    "often",
     "limit",
     "daily",
-    "game",
+    "play",
+    "cap",
     "unlimited"
    ]
   },
   {
-   "q": "I'm not a member. Do I lose my game points?",
-   "a": "No. Your points from today are held on your phone. Join the same day to save them.",
-   "tags": [
-    "guest",
-    "save points",
-    "join",
-    "game",
-    "not a member"
-   ]
-  },
-  {
-   "q": "How does the weekly leaderboard work?",
-   "a": "The weekly board is for bragging rights only and resets every Monday. Last week's top 3 show on the champions card in the app.",
+   "q": "Is there a weekly leaderboard?",
+   "a": "Yes. The weekly board is for bragging rights only and resets every Monday. The app shows last week's champion.",
    "tags": [
     "leaderboard",
     "weekly",
     "champion",
     "board",
-    "reset",
-    "monday"
+    "top",
+    "reset"
    ]
   },
   {
-   "q": "Who is the weekly champion and what do they win?",
-   "a": "Last week's top 3 are shown on the champions card with a countdown to when this week's board closes (Sunday 11 PM). The game itself gives no prizes, codes or discounts.",
+   "q": "Do I win a prize for topping the leaderboard?",
+   "a": "No. The game gives no prizes, codes or discounts, and the board is for bragging rights only. Game points go to your rewards balance.",
    "tags": [
+    "prize",
     "champion",
-    "weekly",
-    "prize",
     "winner",
-    "board",
-    "top 3"
-   ]
-  },
-  {
-   "q": "Does the game give prizes or discounts?",
-   "a": "No. The game only turns your score into Rewards points, and the weekly board is for bragging rights.",
-   "tags": [
-    "game",
-    "prize",
-    "discount",
-    "win",
-    "free"
-   ]
-  },
-  {
-   "q": "When are weekly prizes picked?",
-   "a": "The game has no weekly prizes. The board closes Sunday 11 PM and resets Monday, just for bragging rights.",
-   "tags": [
-    "prize",
-    "weekly",
-    "picked",
-    "winner",
+    "leaderboard",
     "contest",
-    "sunday"
+    "pick"
    ]
   },
   {
-   "q": "Is there a hidden bonus in the game?",
-   "a": "Yes! A billboard buoy floats by the pier once a run. Ride through it for a +500 bonus and a link to Antidote's food review of Nalu Vida.",
+   "q": "When does the weekly contest end?",
+   "a": "The champion card says the board closes Sunday 11 PM, and the board resets every Monday.",
    "tags": [
-    "bonus",
-    "buoy",
-    "review",
-    "antidote",
-    "hidden",
-    "500"
+    "weekly",
+    "contest",
+    "end",
+    "sunday",
+    "monday",
+    "reset"
    ]
   },
   {
-   "q": "Why did a video play between levels?",
-   "a": "That's a short halftime break with Antidote The Foodie's review of Nalu Vida. You can skip it or watch the full review.",
-   "tags": [
-    "halftime",
-    "video",
-    "review",
-    "antidote",
-    "skip"
-   ]
-  },
-  {
-   "q": "Can I change the music or graphics?",
-   "a": "Yes, in game settings. You can pick the song (Cheat Code or Xtreme Rich Person), Graphics, Weather and Time of day, and turn the 3D graphics (beta) on or off.",
-   "tags": [
-    "music",
-    "settings",
-    "graphics",
-    "weather",
-    "song",
-    "3d",
-    "mute"
-   ]
-  },
-  {
-   "q": "Can I use a game controller?",
-   "a": "Yes, controllers work in most browsers. Pair one, press any button, and use the stick or D-pad to steer. Select opens the controller help.",
-   "tags": [
-    "controller",
-    "gamepad",
-    "xbox",
-    "playstation",
-    "tesla"
-   ]
-  },
-  {
-   "q": "Do cheats or bots count?",
+   "q": "Does cheating count in the game?",
    "a": "No. Scores made with cheats, scripts, bots or multiple accounts don't count.",
    "tags": [
     "cheat",
-    "bot",
+    "bots",
     "rules",
     "fair",
     "score"
    ]
   },
   {
-   "q": "Do you show live scores?",
-   "a": "Yes, tap 'Live scores' for Game Day at the Pier with LA-area teams across NFL, college football, NBA, MLB, NHL, MLS, WNBA, college hoops and UFC.",
+   "q": "Can I change the music or graphics?",
+   "a": "Yes, in game settings. Choose a song (Cheat Code, Xtreme Rich Person or Energy), graphics quality, weather and time of day. Those only change the look.",
    "tags": [
-    "live scores",
-    "sports",
-    "scores",
-    "teams",
-    "nfl",
-    "nba",
-    "ufc"
+    "music",
+    "settings",
+    "graphics",
+    "weather",
+    "song",
+    "sound"
    ]
   },
   {
-   "q": "Can I pick winners in the app?",
-   "a": "Yes, there's a pick-the-winner feature in Game Day. It doesn't earn points.",
+   "q": "Can I play with a game controller?",
+   "a": "The app has controller support, and the in-game menu has a controller help link. It depends on your device and browser.",
    "tags": [
-    "picks",
-    "pick winner",
-    "sports",
-    "predict",
-    "points"
+    "controller",
+    "gamepad",
+    "xbox",
+    "playstation"
    ]
   },
   {
-   "q": "Can I order from my table?",
-   "a": "Yes. In the app pick where you're sitting (Patio, Bar, Dining room or Rooftop), add items, and tap 'Send my order'.",
+   "q": "Is there a kid mode?",
+   "a": "I don't have kid-mode details. Ask staff or call (310) 437-0060.",
+   "tags": [
+    "kid",
+    "kids",
+    "child",
+    "family",
+    "mode"
+   ]
+  },
+  {
+   "q": "How do I order from my table?",
+   "a": "Pick where you're sitting (Patio, Bar, Dining room or Rooftop). Add items from the menu, review your order and tap 'Send my order'. If you scanned a table code, your seat is already picked.",
    "tags": [
     "order",
     "table",
-    "phone",
     "qr",
-    "send order",
-    "how to"
+    "scan",
+    "send",
+    "phone",
+    "how"
    ]
   },
   {
-   "q": "What if I scanned a table QR code?",
-   "a": "Then your spot is already picked and your order goes to the right place.",
+   "q": "Do I need to scan a QR code to order?",
+   "a": "No. You can pick your spot yourself. A table code just picks it for you.",
    "tags": [
     "qr",
-    "table code",
     "scan",
+    "table code",
     "order",
     "seat"
    ]
   },
   {
-   "q": "Which table numbers can I pick?",
-   "a": "Tables 1 to 20, for the Patio, Dining room or Rooftop. At the Bar there's no table number, and your bartender gets your order.",
-   "tags": [
-    "table",
-    "number",
-    "seat",
-    "bar",
-    "order"
-   ]
-  },
-  {
    "q": "How do I pay?",
-   "a": "Pay your server or bartender like normal. The app order shows subtotal, tax and total before you send it.",
+   "a": "Pay your server or bartender like normal. The app doesn't take payment.",
    "tags": [
     "pay",
     "payment",
-    "bill",
     "check",
-    "tax",
-    "order"
+    "bill",
+    "server"
    ]
   },
   {
    "q": "Do I earn points when I order in the app?",
-   "a": "Members earn 10 points per $1 on app orders too. Join Nalu Vida Rewards to save them.",
+   "a": "Members earn 10 points per $1 on eligible purchases. After a visit, use 'Add my visit' with your receipt if needed.",
    "tags": [
-    "order",
     "points",
+    "order",
     "earn",
-    "member",
-    "app"
+    "app",
+    "member"
    ]
   },
   {
-   "q": "What does MP mean on the menu?",
-   "a": "MP means market price. Your server will confirm it. Oysters on the Half Shell are marked MP.",
+   "q": "What does 'MP' mean on the menu?",
+   "a": "MP is market price. Ask your server for today's price. It applies to the Oysters on the Half Shell.",
    "tags": [
     "mp",
     "market price",
     "oysters",
-    "price",
-    "menu"
-   ]
-  },
-  {
-   "q": "What is on the menu?",
-   "a": "Shareables, Signature Island Tacos, Breakwater Bites (burgers and more), Entrées, Pizza & Flatbreads, Pasta, Soup & Salad, Brunch (until 4 PM), plus Cocktails, Mocktails, Beer, Coffee and Bottomless Mimosas.",
-   "tags": [
-    "menu",
-    "food",
-    "drinks",
-    "categories",
-    "what to eat"
+    "price"
    ]
   },
   {
    "q": "What shareables do you have?",
-   "a": "Oysters (MP), Spicy Tuna Crispy Rice $22, Coconut Shrimp $21, Bang Bang Shrimp $18, Jungle Fries $12, Chips Salsa & Guac $14, Wings $17, Tostadas $18, 12-Hr Smoked Pork Sliders $19, Calamari $15, Sticky Tiki Ribs $18.",
+   "a": "Oysters on the Half Shell (MP), Spicy Tuna Crispy Rice $22, Coconut Shrimp $21, Bang Bang Shrimp $18, Jungle Fries $12, Chips Salsa & Guac $14, Wings $17, Tostadas de la Tierra $18, 12-Hr Smoked Pork Sliders $19, Calamari $15, Sticky Tiki Ribs $18.",
    "tags": [
     "shareables",
     "appetizers",
     "starters",
     "menu",
+    "prices",
     "wings",
-    "calamari",
-    "prices"
+    "calamari"
    ]
   },
   {
    "q": "What tacos do you have?",
-   "a": "Tamarind Glazed Gulf Shrimp $18, Blackened Salmon $21, Vegan Chorizo $19, Baja Blaze Chicken $17 and Beer Battered Fish $20.",
+   "a": "Signature Island Tacos: Tamarind Glazed Gulf Shrimp $18, Blackened Salmon $21, Vegan Chorizo $19, Baja Blaze Chicken $17, Beer Battered Fish $20.",
    "tags": [
     "tacos",
     "menu",
-    "shrimp",
+    "prices",
+    "signature",
+    "island",
     "fish",
-    "chicken",
-    "vegan",
-    "prices"
+    "shrimp"
    ]
   },
   {
    "q": "What burgers and sandwiches do you have?",
-   "a": "Smash-N-Stack Burger $18, Vegan Burger $22, BBQ Smoke Wave $22, Chipotle Chicken Sandwich $20, Cheesesteak $16, Veggie Burrito $19 and Poke Bowl $24.",
+   "a": "Breakwater Bites: Smash-N-Stack Burger $18, Vegan Burger $22, BBQ Smoke Wave $22, Chipotle Chicken Sandwich $20, Cheesesteak $16, Poke Bowl $24, Veggie Burrito $19.",
    "tags": [
     "burger",
     "sandwich",
-    "menu",
     "breakwater bites",
+    "menu",
+    "prices",
     "poke",
-    "prices"
+    "cheesesteak"
    ]
   },
   {
    "q": "What entrées do you have?",
-   "a": "Blackened Salmon $32, Shrimp Scampi Skewers $31, Sesame Seared Ahi $32, Adobo Grilled Chicken $29, Crispy Chicken Milanese $30, Steak & Fries $33, Fish N' Chips $24, Tiki Ribs $31.",
+   "a": "Blackened Salmon $32, Shrimp Scampi Skewers $31, Chili-Kissed Sesame Seared Ahi $32, Adobo Grilled Chicken $29, Crispy Chicken Milanese $30, Steak & Fries $33, Fish N' Chips $24, Tiki Ribs $31.",
    "tags": [
     "entree",
     "dinner",
+    "main",
     "menu",
+    "prices",
     "steak",
-    "salmon",
-    "prices"
+    "salmon"
    ]
   },
   {
-   "q": "Do you have pizza?",
-   "a": "Yes, flatbreads: Margherita $15, Pepperoni $16, Elote $17, In-N-Out Style $17 and BBQ Chicken $17.",
+   "q": "Do you have pizza or flatbreads?",
+   "a": "Yes: Margherita $15, Pepperoni $16, Elote $17, In-N-Out Style $17, BBQ Chicken $17.",
    "tags": [
     "pizza",
     "flatbread",
     "menu",
+    "prices",
     "margherita",
     "pepperoni"
    ]
   },
   {
-   "q": "Do you have pasta?",
-   "a": "Yes, Build-Your-Own Pasta for $18, shown as rigatoni in creamy alfredo with grilled shrimp and parmesan.",
+   "q": "Do you have pasta or salads?",
+   "a": "Build-Your-Own Pasta $18. Salads: Citrus Bomb $15, South American Caesar $18, Sesame Chicken Salad $21.",
    "tags": [
     "pasta",
-    "menu",
-    "alfredo",
-    "rigatoni"
-   ]
-  },
-  {
-   "q": "Do you have salads?",
-   "a": "Yes: Citrus Bomb Salad $15, South American Caesar $18 and Sesame Chicken Salad $21.",
-   "tags": [
     "salad",
     "menu",
+    "prices",
     "caesar",
-    "citrus",
-    "healthy"
+    "alfredo"
    ]
   },
   {
-   "q": "What is on the brunch menu?",
+   "q": "What's on the brunch menu?",
    "a": "Served until 4 PM: Huevos con Gallo Pinto $19, Avocado Toast $14, French Toast $18, Breakfast Burrito $18, Steak & Eggs $29, Breakfast Burger $15.",
    "tags": [
     "brunch",
-    "menu",
     "breakfast",
-    "eggs",
-    "french toast",
-    "prices"
-   ]
-  },
-  {
-   "q": "Do you have vegan options?",
-   "a": "Yes, the app lists a Vegan Burger, BBQ Smoke Wave (vegan jackfruit sandwich) and Vegan Chorizo Tacos. Ask your server about other dishes.",
-   "tags": [
-    "vegan",
-    "vegetarian",
-    "plant-based",
     "menu",
-    "diet"
+    "prices",
+    "eggs",
+    "toast"
    ]
   },
   {
@@ -1337,157 +1223,170 @@
     "cocktails",
     "drinks",
     "menu",
-    "margarita",
     "prices",
-    "21"
+    "margarita",
+    "bar",
+    "tiki"
    ]
   },
   {
    "q": "Do you have non-alcoholic drinks?",
-   "a": "Yes, mocktails: Wish You Were Here $15 and Put the Lime in the Coconut $15. There's also Coco Cold Brew coffee $11.",
+   "a": "Yes. Mocktails: Wish You Were Here $15 and Put the Lime in the Coconut $15. There's also Coco Cold Brew $11.",
    "tags": [
     "mocktail",
     "non-alcoholic",
-    "coffee",
     "drinks",
-    "menu"
+    "coffee",
+    "menu",
+    "prices"
    ]
   },
   {
    "q": "What beer do you have?",
-   "a": "The app lists Nalu Vida Blonde Ale at $9.50, and drafts are $2 off at happy hour.",
+   "a": "The app lists the Nalu Vida Blonde Ale at $9.50. Draft specials run during happy hour. Ask your server for other beers.",
    "tags": [
     "beer",
     "draft",
     "blonde ale",
-    "drinks",
+    "menu",
     "price"
    ]
   },
   {
-   "q": "Do you have a kids menu?",
-   "a": "I don't see a kids menu in the app. Please ask your server or call (310) 437-0060.",
+   "q": "Do you have vegan options?",
+   "a": "Yes. The app lists the Vegan Burger, BBQ Smoke Wave (vegan jackfruit BBQ sandwich) and Vegan Chorizo Tacos.",
    "tags": [
-    "kids",
-    "children",
+    "vegan",
+    "vegetarian",
+    "plant-based",
     "menu",
-    "family"
+    "burger"
    ]
   },
   {
-   "q": "What if I have a food allergy?",
-   "a": "Please tell your server before ordering. The app doesn't list allergen info.",
+   "q": "Do you have gluten-free options or allergen info?",
+   "a": "I don't have allergen or gluten-free details. Please tell your server about allergies or call (310) 437-0060.",
    "tags": [
-    "allergy",
     "gluten",
+    "allergy",
+    "allergen",
     "dietary",
-    "nuts",
     "menu"
    ]
   },
   {
-   "q": "Are the alcohol items 21+?",
-   "a": "Yes, cocktails, beer and bottomless mimosas are marked 21+ and need ID.",
+   "q": "How much is the Smash-N-Stack?",
+   "a": "$18 on the regular menu, or $15 during happy hour.",
    "tags": [
-    "21",
-    "age",
-    "id",
-    "alcohol",
-    "drinks"
+    "smash-n-stack",
+    "burger",
+    "price",
+    "happy hour"
    ]
   },
   {
    "q": "What languages does the app support?",
-   "a": "Tap the 🌐 language menu for English, Español, 简体中文, 繁體中文, 한국어, Tagalog, Tiếng Việt, Հայերեն, فارسی, 日本語, ไทย and Русский.",
+   "a": "Tap the 🌐 pill to pick English, Español, 简体中文, 繁體中文, 한국어, Tagalog, Tiếng Việt, Հայերեն, فارسی, 日本語, ไทย or Русский. Names like Nalu Vida stay in English.",
    "tags": [
     "language",
-    "translate",
     "spanish",
+    "translate",
     "español",
     "korean",
-    "chinese",
-    "thai"
+    "chinese"
    ]
   },
   {
-   "q": "Is there a kid mode?",
-   "a": "I don't have kid-mode details. The game is family-friendly: wipeouts are a mild splash, with no weapons or boss fights.",
+   "q": "How do I add the app to my phone?",
+   "a": "On iPhone Safari: tap Share, then 'Add to Home Screen', then Add. On Android Chrome: tap the ⋮ menu, then 'Add to Home screen' or 'Install app'.",
    "tags": [
-    "kid",
-    "kids",
-    "children",
-    "family",
-    "safe",
-    "game"
+    "install",
+    "home screen",
+    "add",
+    "app",
+    "iphone",
+    "android"
    ]
   },
   {
-   "q": "How do I get help from staff?",
-   "a": "Wave down your server or bartender, or call (310) 437-0060.",
+   "q": "Do I need to download an app?",
+   "a": "No download needed. It runs in your phone's browser, and you can add it to your Home Screen.",
+   "tags": [
+    "download",
+    "app store",
+    "install",
+    "browser"
+   ]
+  },
+  {
+   "q": "How can I get help from staff?",
+   "a": "Ask your server or bartender, or call (310) 437-0060.",
    "tags": [
     "help",
     "staff",
     "server",
     "support",
-    "call"
+    "question"
    ]
   },
   {
-   "q": "What do you record when I open the app?",
-   "a": "The time, a short device summary, a random phone ID, and your member ID if you joined. Approximate location is only recorded if you already turned location on for this app.",
+   "q": "Is there a sister restaurant?",
+   "a": "Yes, Melody Bar & Grill by LAX (9132 S Sepulveda Blvd, Los Angeles, CA 90045, (310) 670-1994). It has its own app and points balance.",
+   "tags": [
+    "melody",
+    "sister",
+    "lax",
+    "restaurant",
+    "other location"
+   ]
+  },
+  {
+   "q": "What does the app record about me?",
+   "a": "Each time you open it (at most once every 10 minutes) it records the time, a short device summary, whether you opened it from your Home Screen, a random phone ID and your member ID if you joined. Approximate location is recorded only if you already turned location on for this app.",
    "tags": [
     "privacy",
     "data",
     "location",
     "tracking",
-    "app"
+    "visit log"
    ]
   },
   {
-   "q": "Is my information sold?",
-   "a": "No. It's only seen by the restaurant's owner and SousShift AI, never sold and not used for ads. It's used for rewards limits, fraud prevention and visit stats.",
+   "q": "Do you sell my information?",
+   "a": "No. The visit log is seen only by the restaurant's owner and SousShift AI, never sold and not used for ads.",
    "tags": [
     "privacy",
-    "sold",
-    "ads",
+    "sell",
     "data",
-    "safe"
+    "ads",
+    "information"
    ]
   },
   {
    "q": "How do I turn off location?",
-   "a": "Turn location off for this site or app in your phone's Settings. The app never asks for location just for this, and nothing runs in the background.",
+   "a": "Turn location off for this site/app in your phone's Settings. The app never asks for location just for the visit log.",
    "tags": [
     "location",
     "privacy",
-    "turn off",
+    "off",
     "settings",
     "gps"
    ]
   },
   {
-   "q": "Do you have seasonal or holiday specials?",
-   "a": "Holiday and seasonal specials may appear in the app. Ask staff for what's on right now.",
+   "q": "Is Antidote's review in the app?",
+   "a": "Yes, a hidden billboard buoy floats by the pier once per game run. Ride through it for a bonus (+500) and a link to the review.",
    "tags": [
-    "seasonal",
-    "holiday",
-    "special",
-    "halloween",
-    "christmas"
-   ]
-  },
-  {
-   "q": "Can I see your Instagram posts in the app?",
-   "a": "Yes, there's an Instagram section near the bottom, or follow @naluvidavenice.",
-   "tags": [
-    "instagram",
-    "social",
-    "posts",
-    "photos"
+    "review",
+    "antidote",
+    "buoy",
+    "bonus",
+    "egg",
+    "game"
    ]
   }
  ],
- "updated": "2026-11-11T04:49:23+00:00",
- "source_commit": "cb32805",
+ "updated": "2026-11-29T07:17:27+00:00",
+ "source_commit": "b7385b4",
  "app": "nalu-vida"
 }

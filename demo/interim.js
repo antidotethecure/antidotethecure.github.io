@@ -216,7 +216,7 @@
       return;
     }
     var opts = ""; for (var b = 0; b <= I.claimDaysBack; b++) opts += '<option value="' + dayBack(b) + '">' + (b === 0 ? "Today" : b === 1 ? "Yesterday" : b + " days ago") + ' (' + new Date(dayBack(b) + "T12:00").toLocaleDateString([], { month: "short", day: "numeric" }) + ')</option>';
-    var photo = "", fp = "", ov = sheet('<h3>🧾 Add my visit</h3><p>' + PER + ' points for every $1 before tip. Use the receipt from ' + e(NAME) + '.</p>' +
+    var photo = "", fp = "", ov = sheet('<h3>🧾 Add my visit</h3><p>' + PER + ' points for every $1 before tip' + (R.dailyCap ? ', up to ' + R.dailyCap + ' points a day' : '') + '. Use the receipt from ' + e(NAME) + '.</p>' +
       '<label>Receipt photo (optional, helps us confirm it)</label><div class="ir-photo"><label class="ir-pick" style="margin:0">📷 Snap the receipt<input type="file" accept="image/*" capture="environment" data-ir="file" style="display:none"></label><img data-ir="thumb" alt="" style="display:none"></div>' +
       '<label>Check number (top of the Toast receipt)</label><input data-ir="check" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="e.g. 142">' +
       '<div class="ir-two"><div><label>Total before tip ($)</label><input data-ir="total" inputmode="decimal" maxlength="8" placeholder="48.50"></div><div><label>Date</label><select data-ir="date">' + opts + '</select></div></div>' +
@@ -244,9 +244,9 @@
         var l2 = load(); rec.synced = !!r; rec.photo = photo;
         if (!r) queue(l2, { type: "interim_claim", id: rec.id, eid: rec.id, dev: devId(), fp: fp, check: chk, date: dt, total: tot, pts: pts, ts: now, member: m.id, memberName: m.name });   // photo stays on the phone
         l2.claims.unshift(rec); store(l2);
-        m = CRM.member(); CRM.add(m, pts, "🧾 Visit · check #" + chk + " · $" + base.toFixed(2) + (capped ? " (capped)" : "") + " · pending review", "interim_claim");
+        m = CRM.member(); var got = CRM.add(m, pts, "🧾 Visit · check #" + chk + " · $" + base.toFixed(2) + (capped ? " (capped)" : "") + " · pending review", "interim_claim");
         m.visits = (m.visits || 0) + 1; m.last = now; CRM.save(m);
-        ov.remove(); CRM.toast("+" + pts.toLocaleString() + " points added · check #" + chk); drawLog();
+        ov.remove(); CRM.toast((got < pts ? "+" + (got || 0).toLocaleString() + " points (today's " + R.dailyCap + "-point limit)" : "+" + pts.toLocaleString() + " points added") + " · check #" + chk); drawLog();
       });
     };
   }
@@ -254,7 +254,7 @@
   // ================= guest copy: "Until Toast is connected" (rewards card, How-to-earn sheet, game end screens) =================
   function explainerHTML(dark) {
     return '<div class="ir-card"' + (dark ? ' style="text-align:left;margin:10px auto 0;max-width:420px"' : '') + '><b>⏳ Until Toast is connected</b><ol>' +
-      '<li><b>Earn:</b> tap <b>\u201cAdd my visit\u201d</b> and snap your receipt. ' + PER + ' points per $1 before tip.</li>' +
+      '<li><b>Earn:</b> tap <b>\u201cAdd my visit\u201d</b> and snap your receipt. ' + PER + ' points per $1 before tip' + (R.dailyCap ? ', up to ' + R.dailyCap + ' points a day' : '') + '.</li>' +
       '<li><b>Redeem:</b> tap <b>\u201cUse reward\u201d</b> and show the live pass; your server taps the reward button in Toast. Works once, lasts ' + I.passMinutes + ' minutes.</li>' +
       '<li><b>One code per visit, one prize per day.</b> Each pass gets a fresh code that works once and expires after ' + I.passMinutes + ' minutes. One receipt per day too.</li></ol>' +
       '<span class="ir-fine">Automatic once Toast is switched on. Your points carry over.</span></div>';
@@ -262,6 +262,7 @@
   // the Toast discount buttons the owner creates (ladder + Melody's Just Landed), same names as kit/toast-interim.html
   function toastButtons() {
     var out = CRM.tiers().map(function (t) { var b = t[2] || {}; return { pts: t[0], reward: t[1], button: b.button || "App Reward", how: b.type === "fixed" ? "$" + Number(b.amount || 0).toFixed(2) + " off the check" : "100% off one item" + (b.max ? " (up to $" + Number(b.max).toFixed(2) + ")" : "") }; });
+    var st = R.stamps && R.stamps.on && R.stamps.toast; if (st) out.push({ pts: 0, reward: "Stamp card: " + R.stamps.reward, button: st.button, how: (st.percent || 50) + "% off the check" });
     var jl = R.justLanded && R.justLanded.toast; if (jl) out.push({ pts: 0, reward: "Just Landed: " + R.justLanded.offer, button: jl.button, how: (jl.percent || 10) + "% off the check" });
     var ss = window.SSAI_SCORE && window.SSAI_SCORE.toast(); if (ss) out.push({ pts: 0, reward: ss.reward, button: ss.button, how: ss.how });   // demo/scorespecial.js
     return out;

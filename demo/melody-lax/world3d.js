@@ -19,7 +19,7 @@
    Used by melody3d.js (the game) and 3d-looks/look2.js + look3.js (the preview clips).
    makeWorld(THREE, {base, fx}) → { segment(kind, len, seed, o), root, wind, tick(dt, t), debris(...) }. */
 import { makeBeachKit } from "./beach3d.js?v=dx1";
-import { makeVideoBoards } from "../engine3d/billboard.js?v=e3t";
+import { makeVideoBoards } from "../engine3d/billboard.js?v=nb1";
 import { makeFacades } from "../engine3d/facades.js?v=e3u";
 import { buildCars } from "../engine3d/carmodels.js?v=e3t";
 /* The storefront name. The real business is "Melody Bar & Grill"; change this one line to rename the awning / blade sign / door
@@ -189,7 +189,7 @@ export function makeWorld(THREE, O = {}) {
   function debris(p, n, col, sp, sz) { for (let i = 0; i < n; i++) { const d = DB[dbi = (dbi + 1) % DN]; d.p.copy(p); d.v.set((Math.random() - .5) * sp, Math.random() * sp * .6, (Math.random() - .5) * sp).add(wind); d.r.set(Math.random() * 6, Math.random() * 6, 0); d.vr.set(Math.random() * 8, Math.random() * 8, Math.random() * 8); d.s = (2 + Math.random() * 4.5) * (sz || 1); d.life = sz ? 3.6 : 2.6;
     debrisM.setColorAt(dbi, QC.set(col || (Math.random() < .5 ? "#8b8680" : "#5d5a56"))); } debrisM.instanceColor.needsUpdate = true; }
   // the digital billboards playing Antidote's Melody review (one shared muted, inline, looping video; poster if autoplay is blocked)
-  let VB = null; const vboards = () => VB || (VB = makeVideoBoards(THREE, { src: BASE + "img/review/billboard.mp4?v=4k1", poster: BASE + "img/review/billboard.jpg?v=4k1" }));
+  let VB = null; const vboards = () => VB || (VB = makeVideoBoards(THREE, { src: BASE + "img/review/billboard.mp4?v=r5", poster: BASE + "img/review/billboard.jpg?v=r5" }));
   // the review billboard shows up every BB_GAP_S of flight (O.clock = seconds flown); the first one on the first strip of each run.
   // The Venice pier board counts toward the same budget. Warm-up strips (o.warm) always get one so its shader is compiled early.
   // Sides alternate (left, right, left…); boards are never back to back (≥ 120 s of flight apart, so two are never on screen together).
@@ -205,8 +205,13 @@ export function makeWorld(THREE, O = {}) {
   // The weekly HIGH SCORE sign, 2026-11-11 (Antidote: "a billboard ... where the high score is being shown ... let them know what they won").
   // A painted, lit sign (NOT a video screen, so the one-review-screen rule is untouched). It goes up between two review screens, on the side the
   // last screen was not on. One shared texture, redrawn only when the #1 changes. O.hi() = { name, txt, prize } from the page's weekly board.
-  const HS_GAP_S = 40; let hsLast = -1e9, hsKey = null, HSM = null;
-  const hsDue = () => { const t = O.clock ? O.clock() : performance.now() / 1000, d = t - bbLast; return t - hsLast >= HS_GAP_S && d >= 12 && d <= (O.bbGap || BB_GAP_S) - 12; };
+  // 2026-11-29 (Antidote: "the high score is presented at every level ... pop up at least three times"): the first HS_MIN signs of each
+  // level come every HS_GAP_FAST s of flight (the first one early in the level), then every HS_GAP_S. hsN counts this level's signs.
+  const HS_GAP_S = 40, HS_GAP_FAST = 9, HS_MIN = 3; let hsLast = -1e9, hsKey = null, HSM = null, hsLvl = null, hsN = 0;
+  const hsDue = (onReview) => { const t = O.clock ? O.clock() : performance.now() / 1000, d = t - bbLast, lv = O.zoneKey ? O.zoneKey().split("|").slice(0, 2).join("|") : "";
+    if (lv !== hsLvl) { hsLvl = lv; hsN = 0; hsLast = -1e9; }
+    if (hsN < HS_MIN) return t - hsLast >= HS_GAP_FAST;   // the level's first three: may share a strip with a review screen (other side)
+    return !onReview && t - hsLast >= HS_GAP_S && d >= 12 && d <= (O.bbGap || BB_GAP_S) - 12; };
   function hsDraw() { const h = (O.hi && O.hi()) || {}, key = (h.name || "") + "|" + (h.txt || "") + "|" + (h.prize || ""); if (key === hsKey) return; hsKey = key;
     const c = HSM.map.image, x = c.getContext("2d"), W = c.width, H = c.height, gold = "#f0d375", g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#3a0d16"); g.addColorStop(1, "#14080a");
     x.shadowBlur = 0; x.fillStyle = g; x.fillRect(0, 0, W, H); x.strokeStyle = gold; x.lineWidth = 10; x.strokeRect(14, 14, W - 28, H - 28);
@@ -219,6 +224,26 @@ export function makeWorld(THREE, O = {}) {
     HSM.map.needsUpdate = true; }
   function hiBoard(group, x, z, ry) { if (!HSM) HSM = new THREE.MeshBasicMaterial({ map: tex(mkc(1024, 512), false), toneMapped: false }); hsDraw();
     const g = new THREE.Group(), s = x < 0 ? -1 : 1; g.add(mesh(new THREE.BoxGeometry(124, 64, 1.6), M.dark, 0, 112, 0), mesh(new THREE.PlaneGeometry(120, 60), HSM, 0, 112, .9), mesh(new THREE.BoxGeometry(2.8, 80, 2.8), M.dark, -8 * s, 40, -.4), mesh(new THREE.BoxGeometry(2.8, 80, 2.8), M.dark, 44 * s, 40, -.4));   // tall enough to clear the rooftops from the chase camera; both posts on the lot side, the panel hangs out over the avenue
+    g.position.set(x, 0, z); g.rotation.y = ry || 0; group.add(g); return g; }
+  /* FOOD SIGNS, 2026-11-29 (Antidote: "show previews of their food on billboards ... the chicken wings, the burger ... HD ... throughout the
+     maps"). Lit painted signs like the high-score one (no video). REAL Melody photos only (img/real: frames from the Oct 2026 shoot), 640x800
+     copies in img/real/bb, loaded once each when its first sign goes up. They take turns, one every FD_GAP_S of flight, on a free lot. */
+  const FOOD = [["bb/wings.jpg", "LEMON PEPPER WINGS", "CRISPY · SAUCED · HOT"], ["bb/burger-mac.jpg", "MELODY BURGER", "MAC & CHEESE"],
+    ["bb/lobster-mac.jpg", "LOBSTER", "MAC & CHEESE"], ["bb/chicken-parm-mac.jpg", "PARMESAN CHICKEN", "MAC & CHEESE"]];
+  const FD_GAP_S = 9; let fdLast = -1e9, fdI = 0; const FDM = [];
+  const fdDue = () => { const t = O.clock ? O.clock() : performance.now() / 1000; if (t - fdLast < FD_GAP_S) return false; fdLast = t; return true; };
+  function foodMat(i) { if (FDM[i]) return FDM[i]; const c = mkc(1024, 512), x = c.getContext("2d"), W = 1024, H = 512, gold = "#f0d375", f = FOOD[i], m = new THREE.MeshBasicMaterial({ map: tex(c, false), toneMapped: false });
+    const g = x.createLinearGradient(0, 0, W, 0); g.addColorStop(0, "#14080a"); g.addColorStop(1, "#3a0d16"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const txt = () => { x.textAlign = "center"; x.textBaseline = "middle"; x.shadowColor = gold; const cx = 740;
+      const line = (t, y, size, col) => { x.font = `800 ${size}px Georgia, 'Times New Roman', serif`; const w = x.measureText(t).width; if (w > 520) x.font = `800 ${Math.floor(size * 520 / w)}px Georgia, 'Times New Roman', serif`; x.shadowBlur = size * .2; x.fillStyle = col; x.fillText(t, cx, y); };
+      line("NOW SERVING", 88, 40, "#ffe9a8"); line(f[1], 200, 84, "#ffffff"); line(f[2], 300, 60, gold); line(MELODY_SIGN_TEXT, 404, 40, gold); line("9132 S SEPULVEDA · BY LAX", 456, 30, "#ffe9a8");
+      x.shadowBlur = 0; x.strokeStyle = gold; x.lineWidth = 10; x.strokeRect(14, 14, W - 28, H - 28); m.map.needsUpdate = true; };
+    txt(); const im = new Image(); im.decoding = "async";
+    im.onload = () => { const dw = 430, dh = 484, r = Math.max(dw / im.naturalWidth, dh / im.naturalHeight), sw = dw / r, sh = dh / r;
+      x.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, 14, 14, dw, dh); txt(); };
+    im.src = BASE + "img/real/" + f[0]; return FDM[i] = m; }
+  function foodBoard(group, x, z, ry) { const m = foodMat(fdI++ % FOOD.length), g = new THREE.Group(), s = x < 0 ? -1 : 1;
+    g.add(mesh(new THREE.BoxGeometry(124, 64, 1.6), M.dark, 0, 104, 0), mesh(new THREE.PlaneGeometry(120, 60), m, 0, 104, .9), mesh(new THREE.BoxGeometry(2.8, 72, 2.8), M.dark, -8 * s, 36, -.4), mesh(new THREE.BoxGeometry(2.8, 72, 2.8), M.dark, 44 * s, 36, -.4));
     g.position.set(x, 0, z); g.rotation.y = ry || 0; group.add(g); return g; }
   function tick(dt, t) { UT.value = t; FIREN = 0; if (VB) VB.update(t); toppleTick(dt); gfTick(dt, t); for (let i = 0; i < DN; i++) { const d = DB[i]; if (d.life <= 0) continue; d.life -= dt; d.v.y -= 160 * dt; d.p.addScaledVector(d.v, dt); if (FX && d.p.y > 3 && d.v.lengthSq() > 900 && Math.random() < dt * 14) FX.emit(d.p, SMV.set(0, 6, wind.z * .6), 1.1, 2, 7, [.3, .28, .26], [.16, .16, .16], .55, false, 0, .4, 3);   /* chunks trail smoke while they fly */ if (d.p.y < .8) { d.p.y = .8; if (Math.abs(d.v.y) > 25) { d.v.y = -d.v.y * .35; d.v.x *= .5; d.v.z *= .5; d.vr.multiplyScalar(.5); } else { d.v.set(wind.x, 0, wind.z); d.vr.set(0, 0, 0); } }   // chunks bounce once or twice, then rest
       d.r.x += d.vr.x * dt; d.r.y += d.vr.y * dt; d.r.z += d.vr.z * dt; DQ.setFromEuler(d.r); const s = d.life > 0 ? d.s : 0; debrisM.setMatrixAt(i, DM.compose(d.p, DQ, DS.set(s, s * .6, s * .8))); if (d.life <= 0) debrisM.setMatrixAt(i, ZERO); }
@@ -508,9 +533,12 @@ export function makeWorld(THREE, O = {}) {
     const free = (x, z, w, d) => !clear.some(c => Math.abs(x - c[0]) < (w + c[2]) / 2 && Math.abs(z - c[1]) < (d + c[3]) / 2);
     let sd0; if (!o.noBillboard && (sd0 = bbDue())) { let sd = sd0, bx = sd * (196 + R() * 26); const bz = (R() - .5) * len * .45; if (!free(bx, bz, 90, 60)) { sd = -sd; bx = -bx; }   // a landmark's lot on that side: the other side
       if (free(bx, bz, 90, 60)) { clear.push([bx, bz, 90, 60]); billboard(seg.group, bx, bz, -sd * .28); } }
-    // the weekly high-score sign: never on a strip that has the review screen, never on a landmark's lot (warm-up strips always get one: texture + shader ready early)
-    if (!o.noBillboard && (WARM || (!sd0 && hsDue()))) { const sd = WARM ? -1 : bbSide, bx = sd * (196 + R() * 14), bz = (R() - .5) * len * .45; console.assert(WARM || !sd0, "[world3d] high-score sign on a review-screen strip");
-      if (free(bx, bz, 124, 56)) { clear.push([bx, bz, 130, 60]); hiBoard(seg.group, bx, bz, -sd * .4); if (!WARM) hsLast = O.clock ? O.clock() : performance.now() / 1000; } }
+    // the weekly high-score sign: never on a landmark's lot; after a level's first three, never on a strip that has the review screen (warm-up strips always get one: texture + shader ready early)
+    if (!o.noBillboard && (WARM || hsDue(!!sd0))) { const sd = WARM ? -1 : sd0 ? -sd0 : bbSide, bx = sd * (196 + R() * 14), bz = (R() - .5) * len * .45;
+      if (free(bx, bz, 124, 56)) { clear.push([bx, bz, 130, 60]); hiBoard(seg.group, bx, bz, -sd * .4); if (!WARM) { hsLast = O.clock ? O.clock() : performance.now() / 1000; hsN++; } } }
+    // a real-food sign on a free lot (either side), every FD_GAP_S of flight; warm-up strips get one so its texture is ready early
+    if (!o.noBillboard && (WARM || fdDue())) { for (const sd of R() < .5 ? [1, -1] : [-1, 1]) { const bx = sd * (200 + R() * 20), bz = (R() - .5) * len * .5;
+      if (free(bx, bz, 124, 56)) { clear.push([bx, bz, 130, 60]); foodBoard(seg.group, bx, bz, -sd * .35); break; } } }
     const houses = [];
     for (let ax = 0; ax < AVE.length - 1; ax++) { const x0 = AVE[ax] + ROAD / 2 + SIDE + 4, x1 = AVE[ax + 1] - ROAD / 2 - SIDE - 4;
       for (let z0 = -len / 2 + ROAD / 2 + SIDE + 4; z0 < len / 2 - 40; z0 += CZ) { const z1 = Math.min(len / 2 - 6, z0 + CZ - ROAD - 2 * SIDE - 8);

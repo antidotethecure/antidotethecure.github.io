@@ -11,17 +11,27 @@ export function makeVideoBoards(THREE, O) {
   video.setAttribute("muted", ""); video.setAttribute("playsinline", ""); video.setAttribute("webkit-playsinline", ""); video.defaultMuted = true;
   video.style.cssText = "position:absolute;width:1px;height:1px;opacity:0;pointer-events:none";
   const vtex = new THREE.VideoTexture(video); vtex.colorSpace = THREE.SRGBColorSpace; vtex.minFilter = THREE.LinearFilter; vtex.magFilter = THREE.LinearFilter; vtex.generateMipmaps = false; vtex.anisotropy = 1;   // crisp: no mip blur, no re-scaling (the file is 640×1138 H.264 High)
-  const ptex = new THREE.TextureLoader().load(O.poster); ptex.colorSpace = THREE.SRGBColorSpace;
-  const U = { uVid: { value: vtex }, uPoster: { value: ptex }, uLive: { value: 0 }, uT: { value: 0 }, uGrid: { value: new THREE.Vector2(O.cols || 216, O.rows || 384) }, uBright: { value: O.bright || 1.6 }, uSteady: { value: O.steady ? 1 : 0 } };
+  const U0 = { uPOk: { value: 0 } };
+  const ptex = new THREE.TextureLoader().load(O.poster, () => { U0.uPOk.value = 1; }); ptex.colorSpace = THREE.SRGBColorSpace;
+  const U = { uVid: { value: vtex }, uPoster: { value: ptex }, uPOk: U0.uPOk, uLive: { value: 0 }, uT: { value: 0 }, uGrid: { value: new THREE.Vector2(O.cols || 216, O.rows || 384) }, uBright: { value: O.bright || 1.6 }, uSteady: { value: O.steady ? 1 : 0 } };
   let tried = 0; const tryPlay = () => { tried++; const p = video.play(); if (p && p.catch) p.catch(() => {}); };
-  video.addEventListener("playing", () => { U.uLive.value = 1; api.playing = true; });
+  /* NEVER BLACK (2026-11-29, Antidote: "sometimes it glitches black"): the screen fades between the poster and the video
+     instead of switching. The video only counts as live while frames really flow: waiting / stalled / seeking (incl. the loop
+     point on some phones) / emptied / pause / error, or the clock not moving for 0.6 s, fade back to the poster, which is the
+     reel's first frame, so a loop or a hiccup looks like a soft dissolve, never a black flash. */
+  let ok = false, lastT = -1, lastMove = 0;
+  const bad = () => { ok = false; }, good = () => { if (video.readyState >= 2) ok = true; };
+  ["waiting", "stalled", "seeking", "emptied", "pause", "error", "abort"].forEach(ev => video.addEventListener(ev, bad));
+  ["playing", "seeked", "canplay"].forEach(ev => video.addEventListener(ev, () => { if (!video.paused) good(); }));
+  video.addEventListener("playing", () => { api.playing = true; });
   ["pointerdown", "touchstart", "keydown"].forEach(ev => window.addEventListener(ev, () => { if (video.paused) tryPlay(); }, { passive: true }));
   document.addEventListener("visibilitychange", () => { if (!document.hidden && video.paused) tryPlay(); });
   (document.body || document.documentElement).appendChild(video); tryPlay();
   const screenMat = new THREE.ShaderMaterial({ uniforms: U, toneMapped: false, fog: false,
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
-    fragmentShader: `uniform sampler2D uVid; uniform sampler2D uPoster; uniform float uLive; uniform float uT; uniform vec2 uGrid; uniform float uBright; uniform float uSteady; varying vec2 vUv;
-      void main(){ vec3 c = mix(texture2D(uPoster, vUv).rgb, texture2D(uVid, vUv).rgb, uLive);
+    fragmentShader: `uniform sampler2D uVid; uniform sampler2D uPoster; uniform float uPOk; uniform float uLive; uniform float uT; uniform vec2 uGrid; uniform float uBright; uniform float uSteady; varying vec2 vUv;
+      void main(){ vec3 p = mix(mix(vec3(.10,.05,.06), vec3(.94,.83,.46), .18 * (1.0 - vUv.y)), texture2D(uPoster, vUv).rgb, uPOk);   // warm card until the poster loads
+        vec3 c = mix(p, texture2D(uVid, vUv).rgb, uLive);
         c = pow(c, vec3(2.2));                                            // video is sRGB; the bright LED value lives in linear space
         vec2 g = fract(vUv * uGrid) - .5; float led = smoothstep(.5, .28, max(abs(g.x), abs(g.y)));   // the LED pixel grid
         float scan = .96 + .04 * sin(uT * 40.0 + vUv.y * 600.0);
@@ -44,10 +54,14 @@ export function makeVideoBoards(THREE, O) {
       const pool = new THREE.Mesh(new THREE.PlaneGeometry(w * 2, w * 1.6).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: glowTex, color: 0xb0c4ff, transparent: true, opacity: .28, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); pool.position.set(0, .6, w * .6); g.add(pool);
       g.userData.halo = halo; g.userData.pool = pool; return g; },
     // next clip: hold its poster until the new video is really playing, so the screen never flashes black between clips
-    setSrc(src, poster) { U.uLive.value = 0; api.playing = false; if (poster) { const nt = new THREE.TextureLoader().load(poster, () => { const old = U.uPoster.value; U.uPoster.value = nt; if (old !== ptex) old.dispose(); }); nt.colorSpace = THREE.SRGBColorSpace; }
+    setSrc(src, poster) { U.uLive.value = 0; ok = false; api.playing = false; if (poster) { const nt = new THREE.TextureLoader().load(poster, () => { const old = U.uPoster.value; U.uPoster.value = nt; if (old !== ptex) old.dispose(); }); nt.colorSpace = THREE.SRGBColorSpace; }
       video.src = src; tryPlay(); },
     // the video only decodes while a board is actually in the scene (no board around → paused: no decode, no texture uploads)
-    update(t) { U.uT.value = t; if (!api.playing && video.readyState >= 2 && !video.paused) { U.uLive.value = 1; api.playing = true; }
+    update(t) { const dt = Math.min(.1, Math.max(0, t - (api._t || t))); api._t = t; U.uT.value = t;
+      const ct = video.currentTime; if (ct !== lastT) { lastT = ct; lastMove = t; if (!video.paused && video.readyState >= 2) { ok = true; api.playing = true; } }
+      else if (t - lastMove > .6) ok = false;                          // clock stuck: treat as a stall
+      const want = ok && video.readyState >= 2 ? 1 : 0, L = U.uLive.value;
+      U.uLive.value = want > L ? Math.min(1, L + dt * 3) : Math.max(0, L - dt * 6);   // ~0.33 s in, ~0.17 s out
       if (++chk % 20 === 0) { for (let i = boards.length - 1; i >= 0; i--) if (!inScene(boards[i])) boards.splice(i, 1); const want = boards.length > 0;
         if (!want && !video.paused) { video.pause(); hold = true; } else if (want && video.paused && hold) { hold = false; tryPlay(); } } } };
   let chk = 0, hold = false; const boards = [], inScene = (o) => { let p = o.parent, n = 0; while (p && n++ < 12) { if (p.isScene) return true; p = p.parent; } return false; };

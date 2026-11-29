@@ -21,9 +21,9 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/utils/BufferGeometryUtils.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/libs/meshopt_decoder.module.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/environments/RoomEnvironment.js">
-<link rel="modulepreload" href="melody3d.js?v=fs14">
+<link rel="modulepreload" href="melody3d.js?v=fs15">
 <link rel="modulepreload" href="air3d.js?v=ex3">
-<link rel="modulepreload" href="world3d.js?v=ex2.hs10">
+<link rel="modulepreload" href="world3d.js?v=ex2.fd1">
 <link rel="modulepreload" href="beach3d.js?v=dx1">
 <link rel="modulepreload" href="../engine3d/quality.js?v=e3t">
 <link rel="modulepreload" href="../engine3d/billboard.js?v=e3t">
@@ -55,8 +55,12 @@ window.SSAI_REWARDS={
   perDollar:10,                       // points per $1 on eligible purchases (staff ring-up / Toast side)
   join:100,                           // once, when a guest joins
   birthday:250,                       // once a year, on their birthday
-  referral:100,                       // per friend who joins with your code AND makes a first visit
-  game:{perScore:100,dailyCap:50},    // Melody Approach: 1 point per 100 score, at most 50 points a day
+  referral:100,                       // per friend who joins with your code AND makes a first visit (once per friend, outside the daily cap)
+  /* HARD-TO-EARN ECONOMY (Antidote, 2026-11-29): a member earns at most dailyCap points a day from everything together
+     (receipts, game, picks, feedback, location bonus; LA date), and the cheapest reward costs 2,000, so it takes 20+ days.
+     Outside the cap: the one-time welcome + birthday bonuses and referral points. The weekly high-score prize stays. */
+  dailyCap:100,
+  game:{perScore:100,dailyCap:100},   // Melody Approach: 1 point per 100 score, inside the 100-a-day total
   /* REVIEW BONUS (Antidote, 2026-11-02): +50 once per member for telling us how we did, then the Google review link is
      offered to everyone with no points on it. platform stays "app": Google removes reviews that were paid for and can
      flag the listing, Yelp bans asking outright, and 16 CFR 465 bans rewards tied to a rating. Switching platform to
@@ -68,11 +72,12 @@ window.SSAI_REWARDS={
   maxValue:21.50,
   // [points, reward, Toast button]. toast.type: "item" = 100% off ONE item (server selects it first), "fixed" = $ off the check.
   // toast.max = the priciest item that reward covers (for the Toast setup sheet). Never free alcohol (California ABC).
-  // Point costs match Christian's Toast setup sheet (Antidote, 2026-10-12): 250 / 500 / 1,000 / 1,500.
-  tiers:[[250,"Free soft drink or Melody Fries",{button:"App Reward – Free Soft Drink or Melody Fries",type:"item",max:5.75}],
-    [500,"$10 off your check",{button:"App Reward – $10 Off",type:"fixed",amount:10}],
-    [1000,"Free starter: Fried Green Beans, Avocado Toast or Chicken Pot Stickers",{button:"App Reward – Free Starter",type:"item",max:15.00}],
-    [1500,"Free meal: any entrée up to $21.50 — Mac & Cheese, Melody Burger, burrito, tacos or Baby Back Ribs & Fries",{button:"App Reward – Free Entrée",type:"item",max:21.50}]],
+  // Point costs: 2,000 / 4,000 / 8,000 / 12,000 (Antidote, 2026-11-29: the cheapest reward is 2,000; was 250 / 500 / 1,000 / 1,500,
+  // all four scaled by the same x8). The Toast buttons stay the same; only the points changed.
+  tiers:[[2000,"Free soft drink or Melody Fries",{button:"App Reward – Free Soft Drink or Melody Fries",type:"item",max:5.75}],
+    [4000,"$10 off your check",{button:"App Reward – $10 Off",type:"fixed",amount:10}],
+    [8000,"Free starter: Fried Green Beans, Avocado Toast or Chicken Pot Stickers",{button:"App Reward – Free Starter",type:"item",max:15.00}],
+    [12000,"Free meal: any entrée up to $21.50 — Mac & Cheese, Melody Burger, burrito, tacos or Baby Back Ribs & Fries",{button:"App Reward – Free Entrée",type:"item",max:21.50}]],
   /* INTERIM MODE (until Toast approves the loyalty integration, ~30 days): staff never use their own phones.
      Guests earn with "Add my visit" (receipt claim) and redeem by showing a live 10-minute pass; the server taps the
      matching Toast discount button. See demo/interim.js and kit/toast-interim.html. */
@@ -101,6 +106,11 @@ window.SSAI_REWARDS={
   locationBonus:{on:true, pts:100, minDays:3, spanDays:7, radiusMi:0.5, lat:33.95418, lng:-118.39602, pin:"✈️",
     nearbyDeal:"Happy hour is 3–6 daily. Show your app to your server and add your visit for points.",
     push:{vapid:"", schedule:[["Lunch at Melody","11:30"],["Happy hour starts now","15:00"]]}},
+  /* VISIT STAMP CARD (Antidote, 2026-11-29, demo/stampcard.js): one stamp per visit of $20+ before tip, one a day, counted only
+     once staff confirm the receipt against Toast. 10 stamps = 50% off the next order (his pick), used through the one-time
+     live pass like other rewards. Needs the Toast button below created as a 50% check discount. */
+  stamps:{on:true, need:10, minSpend:20, reward:"50% off your next order", toast:{button:"App Reward – Stamp Card 50% Off",type:"percent",percent:50},
+    fine:"Counts as that visit's one reward. Alcohol is excluded where the law requires it."},
   justLanded:{offer:"10% off your first order today",toast:{button:"App – Just Landed 10% Off",type:"percent",percent:10},note:"Landed at LAX in the last 24 hours? Show your boarding pass to your server. One per guest, can't be combined with other offers."}
 };
 (function(){ var R=window.SSAI_REWARDS, wk=R.weekly||(R.weekly={}), q=new URLSearchParams(location.search), on=!!wk.rewardsActive;
@@ -108,7 +118,7 @@ window.SSAI_REWARDS={
   window.MELODY_REWARDS_ON=function(){ return on; };
   if(wk.flagUrl&&q.get("rewards")==null) fetch(wk.flagUrl,{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(!j) return; if(typeof j.rewardsActive==="boolean") on=j.rewardsActive; if(j.prize) wk.prize=String(j.prize).slice(0,60); if(window.GameMenu) GameMenu.refresh(); }).catch(function(){});
 })();</script>
-<script src="../christian-live.js?v=or1" data-slug="melody-bar-grill"></script>
+<script src="../christian-live.js?v=pc1" data-slug="melody-bar-grill"></script>
 <script src="menu-data.js?v=mg3"></script>
 <meta name="description" content="Melody Bar & Grill by LAX: drinks and food menu, Melody Rewards points, the Just Landed deal, and the Melody flight game.">
 <meta name="theme-color" content="#1a0a0c">
@@ -2860,7 +2870,7 @@ $("points").innerHTML='<div class="ptsh">Catch these (score)</div><div class="pt
   '<div class="ptsh">Melody Rewards points'+(window.MELODY_REWARDS_ON&&MELODY_REWARDS_ON()?"":" (BETA: switching on soon)")+'</div><div class="pts">'+row('<span class="e">⭐</span>',"1 point per "+GPC.perScore+" score"+(window.MELODY_REWARDS_ON&&MELODY_REWARDS_ON()?"":", once rewards are on"),GPC.dailyCap+"/day")+row('<span class="e">⏱️</span>',"Survival ranks by time","time")+'</div>';
 })();
 </script>
-<script type="module" src="melody3d.js?v=fs14"></script>
+<script type="module" src="melody3d.js?v=fs15"></script>
 <style id="ms-css">
 /* START SCREEN (gamemenu.js showcase): the food and the weekly prize up front, the live game preview small in the corner */
 .ms{width:100%;max-width:440px;display:flex;flex-direction:column;gap:9px;text-align:left;position:relative}
@@ -3008,7 +3018,7 @@ window.CRM_CFG={name:"Melody Bar & Grill",mount:"#rwhost",simple:window.SSAI_REW
 /* CUSTOMER-ONLY (2026-10-13): this is Melody's live customer app. No owner view, manager log, sales numbers, sample
    players or "Demo:" notes (crm.js, interim.js, nearby.js, specials.js read this flag). Owner tools = Christian HQ. */
 window.SSAI_CUSTOMER_ONLY=true;</script>
-<script src="../crm.js?v=rs2"></script><script src="../claimscore.js?v=cs1"></script><script src="games-data.js?v=ft4"></script><script src="games.js?v=ft4"></script>
+<script src="../crm.js?v=pc1"></script><script src="../claimscore.js?v=cs1"></script><script src="games-data.js?v=ft4"></script><script src="games.js?v=ft4"></script>
 <link rel="stylesheet" href="../sports/sports.css?v=gd1">
 <script>/* SPORTS BAR PACKAGE (demo/sports/README.md): Melody = install #1, LA/California teams. Perks text stays empty until
    Christian sets a real deal: an empty watchParty.text hides the banner (no made-up deals). */
@@ -3020,7 +3030,7 @@ window.SPORTS_CFG={client:"melody-lax",name:"Melody",title:"LA Scoreboard",regio
   fightNight:{url:"../sports/events.json"},
   perks:{
     watchParty:{text:"",note:"",when:"local"},           // e.g. "Game's on at Melody: show this for …" (owner sets the deal)
-    picks:{on:true,points:true,perPick:2,dailyCap:6},    // right pick made before the start = +2, max 6 a day (inside the 50/day game cap)
+    picks:{on:true,points:true,perPick:2,dailyCap:6},    // right pick made before the start = +2, max 6 a day (inside the 100-a-day total)
     rsvp:{label:"🎟️ Join Melody Rewards for fight-night perks",href:"#rewards"},
     // FOOTBALL SQUARES: free promo contest; boards + prizes are set by Christian in Christian HQ (backend Code.gs squares_*).
     // ?test=1 = offline demo backend (made-up data). Members only: the existing Rewards sign-in, name required.
@@ -3034,7 +3044,7 @@ window.SPORTS_CFG={client:"melody-lax",name:"Melody",title:"LA Scoreboard",regio
     award:function(n,label){ var GP=window.SSAI_GAMEPTS; return GP.award(n*GP.cfg.perScore,label); },
     offNote:"🧪 BETA: pick points switch on when Melody turns game rewards on. Picks are just for fun until then."}
 };</script>
-<script src="../sports/teams.js?v=sb1"></script><script src="../sports/sports.js?v=gd1"></script><script src="../sports/squares.js?v=sq2"></script><script src="layout.js?v=gd1"></script><script src="../interim.js?v=rs1"></script><script src="../earlybird.js?v=op1"></script><script src="../loyaltycard.js?v=lc1"></script><script src="../locbonus.js?v=lb1"></script>
+<script src="../sports/teams.js?v=sb1"></script><script src="../sports/sports.js?v=gd1"></script><script src="../sports/squares.js?v=sq2"></script><script src="layout.js?v=gd1"></script><script src="../interim.js?v=pc1"></script><script src="../stampcard.js?v=sc1"></script><script src="../earlybird.js?v=op1"></script><script src="../loyaltycard.js?v=lc1"></script><script src="../locbonus.js?v=lb1"></script>
 <script>/* VENUE VERSUS (demo/versus.js): live battles against everyone at Melody. The server (Cloudflare Durable Object behind
    /api/versus on the scores site) owns the clock, seed, start, end and results. Nightly 9:00 PM high-score battle + quick battles,
    "Who wins?" picks, Sky Duel and the Menu Dash race. Prizes stay bragging rights until Christian sets a menu perk (owner admin). */

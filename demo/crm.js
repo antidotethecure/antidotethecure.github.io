@@ -228,7 +228,7 @@
   var lastBonus = 0;   // bonus pts added by the last visit() call, for the toast
   // one-time bonus keys live in m.once (m.earned is the lifetime points NUMBER from addPts; older builds kept the keys in m.earned)
   function onceMap(m) { if (!m.once) m.once = (m.earned && typeof m.earned === "object") ? m.earned : {}; if (typeof m.earned === "object") m.earned = null; return m.once; }
-  function earnOnce(m, key, pts, why) { var o = onceMap(m); if (o[key] || !pts) return 0; o[key] = Date.now(); addPts(m, pts, why); tag(m, key.replace(/_\d+$/, "") + "_bonus"); return pts; }
+  function earnOnce(m, key, pts, why) { var o = onceMap(m); if (o[key] || !pts) return 0; o[key] = Date.now(); pts = addPts(m, pts, why, null, /^birthday/.test(key)); tag(m, key.replace(/_\d+$/, "") + "_bonus"); return pts; }
   function tag(m, k) { m.ledger[0].k = k; (m.ec = m.ec || {})[k] = (m.ec[k] || 0) + 1;
     // bonus points (join, birthday, referral, spin, check-in…) go to the server ledger; game points and interim claims have their own events
     if (SIMPLE && API && !STAFF && m.id && !m.sample && m.ledger[0].pts > 0 && k !== "game_bonus" && /_bonus$|^referral_/.test(k))
@@ -398,7 +398,13 @@
   function regCode(m) { var w = Math.floor(Date.now() / 3e5), h = 7; String(m.id + ":" + w).split("").forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) % 1000003; }); return String(h % 10000).padStart(4, "0"); }
   function put(m) { var l = mine(); l[0] = m; save(l); syncLater(m); }
   // wk ("bar" | "food") only matters with split wallets; anything without one (bonuses) goes to the bonusTo wallet
-  function addPts(m, n, why, wk) {
+  // DAILY EARNING CAP (Antidote, 2026-11-29): with SIMPLE.dailyCap set, everything a member earns in a day (receipts / visits,
+  // game, picks, feedback, location bonus) adds up to at most dailyCap points (LA date). free = outside the cap: the one-time
+  // welcome and birthday bonuses and referral points (paid once per friend who joins AND visits). Returns the points credited.
+  // The server (Code.gs) must enforce the same cap; this keeps the phone honest and the screens right.
+  function dcLeft(m) { if (m.dday !== gpDay()) { m.dday = gpDay(); m.dpts = 0; } return Math.max(0, SIMPLE.dailyCap - (m.dpts || 0)); }
+  function addPts(m, n, why, wk, free) {
+    if (n > 0 && SIMPLE && SIMPLE.dailyCap > 0 && !free) { var left = dcLeft(m); if (n > left) { why += " (capped at " + SIMPLE.dailyCap + " a day)"; n = left; } m.dpts = (m.dpts || 0) + n; if (!n) return 0; }
     var l = { ts: Date.now(), pts: n, t: why };
     if (WAL) { migrate(m); wk = W[wk] ? wk : BONUS; m.w[wk] = Math.max(0, (m.w[wk] || 0) + n); m.stars = m.w.bar + m.w.food; l.w = wk; }
     else m.stars = Math.max(0, (m.stars || 0) + n);
@@ -407,6 +413,7 @@
     if (m.earned == null) { m.earned = Math.max(0, (m.stars || 0) - (n > 0 ? n : 0)); m.spent = m.spent || 0; }
     if (n > 0) m.earned += n; else if (n < 0) { m.spent = (m.spent || 0) - n; m.nred = (m.nred || 0) + 1; }
     (m.ledger = m.ledger || []).unshift(l); m.ledger = m.ledger.slice(0, 40);
+    return n;
   }
   // split wallets: one purchase with separate food and bar dollars → kitchen points and bar points, each at its own rate.
   // Counts as the day's visit (check-in / first-order bonuses ride visit()), and the visit level's multiplier applies to both.
@@ -526,7 +533,7 @@
   function gpHeld() { try { var h = JSON.parse(localStorage.getItem(GPKEY) || "null"); return h && h.day === gpDay() ? h : null; } catch (x) { return null; } }
   function gpUsed(m) { return m && m.gday === gpDay() ? m.gpts || 0 : 0; }
   function gpFor(score) { var g = SIMPLE.game; return Math.max(0, Math.min(g.dailyCap, Math.floor((+score || 0) / g.perScore))); }
-  function gpAdd(m, n, why) { if (m.gday !== gpDay()) { m.gday = gpDay(); m.gpts = 0; } n = Math.max(0, Math.min(n, SIMPLE.game.dailyCap - m.gpts)); if (n) { addPts(m, n, why); tag(m, "game_bonus"); m.gpts += n; m.gtot = (m.gtot || 0) + n; } return n; }
+  function gpAdd(m, n, why) { if (m.gday !== gpDay()) { m.gday = gpDay(); m.gpts = 0; } n = Math.max(0, Math.min(n, SIMPLE.game.dailyCap - m.gpts)); if (n) n = addPts(m, n, why); if (n) { tag(m, "game_bonus"); m.gpts += n; m.gtot = (m.gtot || 0) + n; } return n; }
   // staff practice: practice points only (no daily cap), kept apart from members and rewards
   function staffAward(score, label) {
     var sc = Math.max(0, Math.round(+score || 0)), p = Math.floor(sc / SIMPLE.game.perScore), k = "ssai_staff_practice", t = {};
@@ -542,7 +549,8 @@
   if (INTERIM) window.SSAI_CRM = {
     name: NAME, slug: SLUG, key: KEY, cfg: SIMPLE, tiers: function () { return TIERS; }, sheet: C.sheet || "",
     member: function () { return mine()[0] || null; },
-    add: function (m, n, why, k) { addPts(m, n, why); if (k) tag(m, k); },
+    add: function (m, n, why, k) { var got = addPts(m, n, why); if (k) tag(m, k); return got; },
+    leftToday: function (m) { return SIMPLE && SIMPLE.dailyCap > 0 && m ? dcLeft(m) : Infinity; },
     save: function (m) { put(m); drawJoin(); drawOwn(); },
     redraw: function () { drawJoin(); drawOwn(); },
     join: function (cb, opts) { GATE_TXT.interim = ["Join " + NAME + " Rewards first", "Free. Add your name and a phone or email, then add your visit.", "🎁 Join free"]; return gate("interim", cb, opts); },   // opts {title, sub, btn}: custom sheet wording (scorespecial.js)
@@ -625,7 +633,7 @@
           (window.SSAI_CARD ? SSAI_CARD.buttonHTML(me) : '')) +
           '<div class="crm-qr"><div class="qr"></div><div class="d4">' + regCode(me) + '</div><small>Show this to the cashier or bartender, or scan it at the register.<br>They ring you up and your points land here. Code refreshes every 5 min.</small></div>' +
           (WAL ? '<p style="margin:10px 0 0;font-size:13px">' + walEarnLine() + ' <b>They never mix:</b> bar points only buy bar rewards, kitchen points only buy food rewards.</p>'
-            : SIMPLE ? '<p style="margin:10px 0 0;font-size:13px">Earn <b style="color:#FFD23F">' + PER + ' points per $1</b> on eligible purchases: ' + (INTERIM ? 'tap <b>Add my visit</b> after you pay and snap your receipt.' : 'show this code when staff ring you up.') + (window.SSAI_GAMEPTS ? ' 🎮 Game points today: <b>' + gpUsed(me) + ' of ' + SIMPLE.game.dailyCap + '</b>.' : '') + '</p>'
+            : SIMPLE ? '<p style="margin:10px 0 0;font-size:13px">Earn <b style="color:#FFD23F">' + PER + ' points per $1</b> on eligible purchases: ' + (INTERIM ? 'tap <b>Add my visit</b> after you pay and snap your receipt.' : 'show this code when staff ring you up.') + (SIMPLE.dailyCap ? ' You can earn up to <b>' + SIMPLE.dailyCap + ' points a day</b> in total.' : '') + (window.SSAI_GAMEPTS ? ' 🎮 Game points today: <b>' + gpUsed(me) + ' of ' + SIMPLE.game.dailyCap + '</b>.' : '') + '</p>'
             : '<p style="margin:10px 0 0;font-size:13px">Earn <b style="color:#FFD23F">' + PER + ' points for every $1</b> you spend in store or in the app.</p>') +
           '<button type="button" class="crm-elink" data-a="earn">✨ Ways to earn points →</button>' +
           (INTERIM ? (window.SSAI_INTERIM ? SSAI_INTERIM.cardHTML(me) : '') + '</div>' :
@@ -731,7 +739,7 @@
         if (a === "friend") {
           var used = m.friends.map(function (f) { return f.name; }), pool = FRIENDS.filter(function (n) { return used.indexOf(n) < 0; }), nm = pool.length ? pool[(Math.random() * pool.length) | 0] : "Friend " + (used.length + 1);
           m.friends.unshift({ name: nm, ts: Date.now(), orders: 0 });
-          addPts(m, REF.join, "👋 " + nm + " joined with your code"); m.ledger[0].ref = 1; tag(m, "referral_join");
+          addPts(m, REF.join, "👋 " + nm + " joined with your code", null, true); m.ledger[0].ref = 1; tag(m, "referral_join");
           if (m.friends.length === REF.goal) { m.ledger.unshift({ ts: Date.now(), pts: 0, t: "🎁 " + REF.goal + " friends joined: " + REF.gift + " unlocked", ref: 1 }); toast("🎁 " + REF.gift + " unlocked!"); }
           else toast(SIMPLE ? nm + " joined · you get +" + REF.first + " after their first visit" : "+" + REF.join + " points · " + nm + " joined");
           put(m); drawJoin(); drawOwn(); return;
@@ -742,7 +750,7 @@
           var f = SIMPLE ? m.friends.filter(function (x) { return !x.orders; })[0] : m.friends[(Math.random() * m.friends.length) | 0], firstOrder = f.orders === 0, p2 = firstOrder ? REF.first : REF.every; f.orders++;
           // split wallets: "earn when your friend spends" lands in the wallet matching what the friend bought
           var fw = WAL ? (Math.random() < 0.5 ? "bar" : "food") : null, fwt = fw ? (fw === "bar" ? " (drinks)" : " (food)") : "";
-          addPts(m, p2, (firstOrder ? "🛒 " + f.name + "'s first order" : "🔁 " + f.name + " ordered again") + fwt, fw); m.ledger[0].ref = 1; tag(m, "referral_order"); put(m);
+          addPts(m, p2, (firstOrder ? "🛒 " + f.name + "'s first order" : "🔁 " + f.name + " ordered again") + fwt, fw, true); m.ledger[0].ref = 1; tag(m, "referral_order"); put(m);
           drawJoin(); drawOwn(); toast("+" + p2 + (fw ? " " + wname(fw) : "") + " points · " + f.name + " ordered" + fwt); return;
         }
         if (a === "spin") { openSpin(); return; }
@@ -768,7 +776,7 @@
       (INVITE && SIMPLE ? '<div class="crm-invited">🤝 ' + e(inviter) + ' invited you! Join with code <b>' + e(INVITE) + '</b>.</div>' : '') +
       (INVITE && !SIMPLE ? '<div class="crm-invited">🤝 ' + e(inviter) + ' invited you! Join with code <b>' + e(INVITE) + '</b> and you get <b>' + e(REF.friendGift) + '</b> with your first order + <b>' + REF.friend + ' bonus points</b>.</div>' : '') +
       '<div class="crm-gift"><b>🎁</b><span>Join now and get <u>' + e(OFFER) + '</u> instantly</span></div>' +
-      (SIMPLE ? '<h3>One simple rewards program</h3><p>Earn ' + PER + ' points per $1 on eligible purchases, +' + EARN.birthday + ' on your birthday, +' + REF.first + ' for every friend who joins and visits, and up to ' + SIMPLE.game.dailyCap + ' a day from the game. Takes 10 seconds.</p>' :
+      (SIMPLE ? '<h3>One simple rewards program</h3><p>Earn ' + PER + ' points per $1 on eligible purchases, +' + EARN.birthday + ' on your birthday, +' + REF.first + ' for every friend who joins and visits, and up to ' + (SIMPLE.dailyCap || SIMPLE.game.dailyCap) + ' points a day' + (SIMPLE.dailyCap ? ' in total from visits and the game' : ' from the game') + '. Takes 10 seconds.</p>' :
       '<h3>Unlock your reward</h3><p>Plus ' + (WAL ? W.bar.per + ' ' + wname("bar") + ' pts per $1 on drinks, ' + W.food.per + ' ' + wname("food") + ' pts per $1 on food' : PER + ' points for every $1') + ', a birthday treat, and your own code to invite friends. Takes 10 seconds.</p>') +
       '<button type="button" class="crm-elink" data-a="restore" style="margin:-4px 0 0">📱 Already a member? Sign back in</button>' +
       '<button type="button" class="crm-elink" data-a="earn" style="margin:-4px 0 4px">✨ See every way to earn →</button>' +
@@ -809,9 +817,9 @@
         ref: refCode(v("name")), refBy: rc, refByName: rc ? (byName || "code " + rc) : "", friends: [], ledger: [] };
       // marketing texts need their own consent + a phone number; keep when and where it was given (the consent record)
       if (v("sms") && /\d{7,}/.test(v("phone").replace(/\D/g, ""))) { r.sms = true; r.smsAt = Date.now(); r.smsSrc = "sign-up form: " + location.pathname; }
-      addPts(r, SIMPLE ? SIMPLE.join : 100, "🎉 Welcome to " + NAME + " Rewards"); if (SIMPLE) tag(r, "join_bonus");
+      addPts(r, SIMPLE ? SIMPLE.join : 100, "🎉 Welcome to " + NAME + " Rewards", null, true); if (SIMPLE) tag(r, "join_bonus");
       if (rc && SIMPLE) r.ledger.unshift({ ts: Date.now(), pts: 0, t: "🤝 Joined with " + (byName ? byName.split(" ")[0] + "'s" : "a friend's") + " code: they earn " + REF.first + " pts after your first visit" });
-      else if (rc) { addPts(r, REF.friend, "🤝 Joined with " + (byName ? byName.split(" ")[0] + "'s" : "a friend's") + " code"); tag(r, "referred_bonus");
+      else if (rc) { addPts(r, REF.friend, "🤝 Joined with " + (byName ? byName.split(" ")[0] + "'s" : "a friend's") + " code", null, true); tag(r, "referred_bonus");
         r.fgift = { t: REF.friendGift + " with your first order", c: "FRIEND-" + code4(4), ts: Date.now() }; r.ledger.unshift({ ts: Date.now(), pts: 0, t: "🎁 Friend gift: " + r.fgift.t }); }
       if (SIMPLE) gpCredit(r);   // game points this guest earned before joining (held on this phone, today only, within the daily cap)
       var pz = pending(); if (pz) { r.wins = [pz]; r.ledger.unshift({ ts: Date.now(), pts: 0, t: "🏆 Won " + pz.t + " in the game" }); try { localStorage.removeItem(PEND); } catch (x) {} }
@@ -959,6 +967,7 @@
     if (s.sms) { r.sms = true; r.smsAt = Date.parse(s.smsAt) || now; r.smsSrc = "restored with the account"; }
     if (j.prizeToday) r.pday = pdKey();
     if (SIMPLE && +j.gameToday) { r.gday = gpDay(); r.gpts = Math.min(+j.gameToday, SIMPLE.game.dailyCap); }
+    if (SIMPLE && SIMPLE.dailyCap && (+j.earnedToday || +j.gameToday)) { r.dday = gpDay(); r.dpts = Math.min(Math.max(+j.earnedToday || 0, +j.gameToday || 0), SIMPLE.dailyCap); }   // today's capped points so far (server: earnedToday)
     r.wins = (j.wins || []).slice(0, 5).map(function (w) { var x = { t: String(w.t), c: "WIN-" + code4(4), ts: +w.ts || now, k: String(w.k || "game") }; x.until = until(x); return x; });
     if (j.locBonus) r.locBuddy = now;
     if (+j.best) { r.best = +j.best; if (BESTK) try { if ((+localStorage.getItem(BESTK) || 0) < r.best) localStorage.setItem(BESTK, String(r.best)); } catch (x) {} }
@@ -1000,17 +1009,28 @@
     }
     function step2(j, err) {
       ov.innerHTML = head(e(j.msg || "If that's a member, we sent a code.") + (j.masked ? ' Sent to <b>' + e(j.masked) + '</b>.' : '') + ' It works once and expires in ' + (j.mins || 10) + ' minutes.') +
-        '<form novalidate><label>6-digit code</label><input name="code" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" placeholder="123456" style="letter-spacing:.3em;font-size:22px;text-align:center">' +
+        '<form novalidate><label>6-digit code</label><input name="code" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" placeholder="123456" aria-label="6-digit code" style="letter-spacing:.25em;text-indent:.25em;font-size:24px;text-align:center;font-variant-numeric:tabular-nums">' +
         '<button class="go" type="submit">Sign me back in</button><div class="err" role="alert">' + e(err || "") + '</div>' +
         '<button type="button" class="crm-gx" data-a="again">Send a new code</button><button type="button" class="crm-gx" data-a="back">Use a different phone or email</button></form>' + foot;
-      var f = ov.querySelector("form");
+      var f = ov.querySelector("form"), inp = f.elements.code, busy = false;
+      // 2026-11-29 launch fix: the code box was glitchy on phones (a pasted "123 456" or a whole text message got cut off at
+      // 6 characters, a wrong code redrew the screen and dropped the keyboard). Now: keep only the digits (first 6-digit run
+      // when a whole message is pasted), sign in by itself once 6 digits are in, and on a wrong code clear the box and keep
+      // the keyboard up.
+      function digits(v) { v = String(v || ""); var run = v.match(/\d{6}/); return (run ? run[0] : v.replace(/\D/g, "")).slice(0, 6); }
+      function tidy() { var d = digits(inp.value); if (inp.value !== d) inp.value = d; if (d.length === 6 && !busy) { try { f.requestSubmit ? f.requestSubmit() : f.onsubmit({ preventDefault: function () {} }); } catch (x) {} } }
+      inp.addEventListener("input", tidy);
+      inp.addEventListener("paste", function (ev) { var t = ev.clipboardData && ev.clipboardData.getData("text"); if (t == null) return; ev.preventDefault(); inp.value = digits(t); tidy(); });
+      inp.addEventListener("focus", function () { setTimeout(function () { try { inp.scrollIntoView({ block: "center" }); } catch (x) {} }, 300); });
       f.onsubmit = function (ev) {
-        ev.preventDefault(); var c = f.elements.code.value.replace(/\D/g, ""), er = f.querySelector(".err");
-        if (c.length !== 6) { er.textContent = "Type the 6 digits from your text or email."; return; }
-        var b = f.querySelector(".go"); b.disabled = true; b.textContent = "Checking…";
+        ev.preventDefault(); if (busy) return; var c = digits(inp.value), er = f.querySelector(".err");
+        if (c.length !== 6) { er.textContent = "Type the 6 digits from your text or email."; try { inp.focus(); } catch (x) {} return; }
+        busy = true; er.textContent = ""; var b = f.querySelector(".go"); b.disabled = true; b.textContent = "Checking…";
         rsPost({ type: "restore_check", contact: contact, code: c }, function (k) {
           if (!ov.parentNode) return;
-          if (!k.ok || !k.member) { if (k.locked || k.expired) step1(k.reason); else step2(j, k.reason || "That didn't work. Try again."); return; }
+          if (!k.ok || !k.member) { if (k.locked || k.expired) { step1(k.reason); return; }
+            busy = false; b.disabled = false; b.textContent = "Sign me back in"; inp.value = ""; er.textContent = k.reason || "That code didn't work. Check it and try again.";
+            try { inp.focus({ preventScroll: true }); } catch (x) {} return; }
           var r = rsApply(k); close(); drawJoin(); drawOwn();
           try { if (window.SSAI_CARD && SSAI_CARD.refresh) SSAI_CARD.refresh(); } catch (x) {}
           try { window.dispatchEvent(new CustomEvent("ssai:restored", { detail: { member: r } })); } catch (x) {}

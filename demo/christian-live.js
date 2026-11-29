@@ -15,12 +15,12 @@
   var API = "https://script.google.com/macros/s/AKfycbyiSN1EM8D3H_gLkMn8TuBU6_Secn3H6vEerWXkaXAPbfwG7ql1Ijy2Wz5SR1uNQnKGSQ/exec";   // ← paste the Apps Script /exec URL here (one deployment serves both restaurants)
   var DEFAULTS = {
     "melody-bar-grill": { name: "Melody Bar & Grill", short: "Melody", prefix: "MEL", page: "demo/melody-lax/", game: "Melody Approach",
-      perDollar: 10, join: 100, birthday: 250, referral: 100, game_: { perScore: 100, dailyCap: 50 },
+      perDollar: 10, join: 100, birthday: 250, referral: 100, game_: { perScore: 100, dailyCap: 100 }, dailyCap: 100,   // 100 points a day total (2026-11-29)
       maxValue: 21.50,   // one full meal: Lobster Mac & Cheese, the priciest plate on the menu. crm.js drops any tier over this.
-      tiers: [[250, "Free soft drink or Melody Fries", { button: "App Reward – Free Soft Drink or Melody Fries", type: "item", max: 5.75 }],
-        [500, "$10 off your check", { button: "App Reward – $10 Off", type: "fixed", amount: 10 }],
-        [1000, "Free starter: Fried Green Beans, Avocado Toast or Chicken Pot Stickers", { button: "App Reward – Free Starter", type: "item", max: 15.00 }],
-        [1500, "Free meal: any entrée up to $21.50 — Mac & Cheese, Melody Burger, burrito, tacos or Baby Back Ribs & Fries", { button: "App Reward – Free Entrée", type: "item", max: 21.50 }]],
+      tiers: [[2000, "Free soft drink or Melody Fries", { button: "App Reward – Free Soft Drink or Melody Fries", type: "item", max: 5.75 }],
+        [4000, "$10 off your check", { button: "App Reward – $10 Off", type: "fixed", amount: 10 }],
+        [8000, "Free starter: Fried Green Beans, Avocado Toast or Chicken Pot Stickers", { button: "App Reward – Free Starter", type: "item", max: 15.00 }],
+        [12000, "Free meal: any entrée up to $21.50 — Mac & Cheese, Melody Burger, burrito, tacos or Baby Back Ribs & Fries", { button: "App Reward – Free Entrée", type: "item", max: 21.50 }]],
       justLanded: { offer: "10% off your first order today", toast: { button: "App – Just Landed 10% Off", type: "percent", percent: 10 }, note: "Landed at LAX in the last 24 hours? Show your boarding pass to your server. One per guest, can't be combined with other offers." },
       toastStatus: { state: "done", when: "2026-10-12", note: "All 5 buttons set up in Toast (confirmed by Antidote, Oct 12, 2026). The Oct 27 reward change swapped the points on two buttons that already exist — nothing to change in Toast." },
       // one-time "Location buddy" bonus (demo/locbonus.js). Melody only for now; give Nalu Vida the same line to turn it on there.

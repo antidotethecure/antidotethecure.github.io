@@ -8,6 +8,8 @@
                   ?halloween=1 / ?halloween=0  (legacy alias for ?season=halloween / ?season=off)
                   ?seasonfx=2d  forces the light CSS fallback  ·  ?seasonfx=3d  skips the low-end check
    Per client:    window.SSAI_SEASONS_OFF = true  (set before this script) opts the page out.
+                  window.SSAI_SEASONS_SOUND_ONCE = true  theme sound plays once, on the first tap after the page opens,
+                  then stays quiet (the theme still moves on taps). Melody asked for this, 2026-11-29.
    Never runs on back offices, staff apps, owner, setup or kit pages, whatever the page includes.
 
    What the loader gives every theme (window.SSAISeason.define({...}) — see README.md):
@@ -148,7 +150,9 @@
 
   /* ---------- audio: only after a real gesture, quiet, mutable ---------- */
   var actx = null, gestured = false, prefs = {}, themeId = "";
+  var once = !!W.SSAI_SEASONS_SOUND_ONCE, onceEnd = 0;   // sound-once pages: a short window after the first gesture, then silence
   function unlock() {
+    if (once && !onceEnd) onceEnd = Date.now() + 2600;
     gestured = true;
     if (prefs.mute || prefs.off) return;
     try {
@@ -157,7 +161,7 @@
     } catch (e) { actx = null; }
   }
   ["pointerup", "touchend", "keydown", "click"].forEach(function (ev) { W.addEventListener(ev, unlock, { passive: true, capture: true }); });
-  function audio() { return gestured && actx && !prefs.mute && !prefs.off && !D.hidden && actx.state === "running" && !blocked() ? actx : null; }   // no theme sound over a game (bells rang on every tap in Melody)
+  function audio() { return gestured && actx && !(once && Date.now() > onceEnd) && !prefs.mute && !prefs.off && !D.hidden && actx.state === "running" && !blocked() ? actx : null; }   // no theme sound over a game (bells rang on every tap in Melody)
 
   /* ---------- UI: canvas + toggle ---------- */
   var css = D.createElement("style");

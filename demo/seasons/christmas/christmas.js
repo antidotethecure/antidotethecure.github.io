@@ -21,10 +21,46 @@
 
   /* ---------------- sound ---------------- */
   var lastJ = 0;
+  /* sleigh bells (pages that set window.SSAI_XMAS_SLEIGH, Melody 2026-11-29): a cluster of small metal bells shaken
+     a few times. Each hit is a pellet rattle (band-passed noise) plus a few bells, each with the inharmonic partials
+     of a real bell, decaying fast; the last shake rings out. */
+  var noiseBuf = null;
+  function sleigh(ac, pan, k) {
+    var t = ac.currentTime, out = ac.createGain(), V = 0.06 * (k || 1);
+    out.gain.value = 1;
+    var hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 1500; hp.connect(out);
+    if (ac.createStereoPanner) { var p = ac.createStereoPanner(); p.pan.value = Math.max(-0.7, Math.min(0.7, pan || 0)); out.connect(p); p.connect(ac.destination); } else out.connect(ac.destination);
+    if (!noiseBuf || noiseBuf.sampleRate !== ac.sampleRate) {
+      var n = Math.floor(ac.sampleRate * 0.25); noiseBuf = ac.createBuffer(1, n, ac.sampleRate);
+      var d = noiseBuf.getChannelData(0); for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    }
+    var BELLS = [2350, 2780, 3150, 3620, 4100], RATIO = [1, 1.51, 2.32, 3.04, 4.11], AMP = [1, 0.6, 0.45, 0.3, 0.2];
+    var hits = [0, 0.11, 0.22, 0.29, 0.36, 0.5];   // shake, shake, shake-shake, ring
+    hits.forEach(function (h, hi) {
+      var a = t + h + Math.random() * 0.012, last = hi === hits.length - 1, dec = last ? 0.9 : 0.22, lv = V * (last ? 1 : 0.7 + Math.random() * 0.3);
+      // pellet rattle
+      var ns = ac.createBufferSource(), bp = ac.createBiquadFilter(), ng = ac.createGain();
+      ns.buffer = noiseBuf; bp.type = "bandpass"; bp.frequency.value = 6500 + Math.random() * 2500; bp.Q.value = 1.1;
+      ng.gain.setValueAtTime(0.0001, a); ng.gain.linearRampToValueAtTime(lv * 0.9, a + 0.004); ng.gain.exponentialRampToValueAtTime(0.0001, a + 0.07);
+      ns.connect(bp); bp.connect(ng); ng.connect(hp); ns.start(a, Math.random() * 0.15); ns.stop(a + 0.09);
+      // three or four bells from the cluster
+      var nb = 3 + (Math.random() < 0.5 ? 1 : 0);
+      for (var b = 0; b < nb; b++) {
+        var f0 = BELLS[Math.floor(Math.random() * BELLS.length)] * (1 + (Math.random() - 0.5) * 0.02), st = a + Math.random() * 0.015;
+        RATIO.forEach(function (r, ri) {
+          var o = ac.createOscillator(), g = ac.createGain(), d2 = dec * (1 - ri * 0.12);
+          o.type = "sine"; o.frequency.value = f0 * r;
+          g.gain.setValueAtTime(0.0001, st); g.gain.linearRampToValueAtTime(lv * AMP[ri] / nb, st + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, st + d2);
+          o.connect(g); g.connect(hp); o.start(st); o.stop(st + d2 + 0.02);
+        });
+      }
+    });
+  }
   function jingle(ctx, pan, k) {
     var ac = ctx.audio(), now = performance.now();
     if (!ac || now - lastJ < 180) return;
     lastJ = now;
+    if (window.SSAI_XMAS_SLEIGH) { try { sleigh(ac, pan, k); } catch (e) {} lastJ = now + 700; return; }
     var t = ac.currentTime, g = ac.createGain(), V = 0.02 * (k || 1);
     g.gain.value = 0;
     if (ac.createStereoPanner) { var p = ac.createStereoPanner(); p.pan.value = Math.max(-0.8, Math.min(0.8, pan || 0)); g.connect(p); p.connect(ac.destination); } else g.connect(ac.destination);

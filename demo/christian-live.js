@@ -15,7 +15,7 @@
   var API = "https://script.google.com/macros/s/AKfycbyiSN1EM8D3H_gLkMn8TuBU6_Secn3H6vEerWXkaXAPbfwG7ql1Ijy2Wz5SR1uNQnKGSQ/exec";   // ← paste the Apps Script /exec URL here (one deployment serves both restaurants)
   var DEFAULTS = {
     "melody-bar-grill": { name: "Melody Bar & Grill", short: "Melody", prefix: "MEL", page: "demo/melody-lax/", game: "Melody Approach",
-      perDollar: 10, join: 100, birthday: 250, referral: 100, game_: { perScore: 100, dailyCap: 100 }, dailyCap: 100,   // 100 points a day total (2026-11-29)
+      perDollar: 10, join: 100, birthday: 250, referralJoin: 100, referral: 100, review: 250, game_: { perScore: 100, dailyCap: 50 }, dailyCap: 100,   // 100 points a day from visits (2026-11-29) + a fresh 50 a day from the game
       maxValue: 21.50,   // one full meal: Lobster Mac & Cheese, the priciest plate on the menu. crm.js drops any tier over this.
       tiers: [[2000, "Free soft drink or Melody Fries", { button: "App Reward – Free Soft Drink or Melody Fries", type: "item", max: 5.75 }],
         [4000, "$10 off your check", { button: "App Reward – $10 Off", type: "fixed", amount: 10 }],

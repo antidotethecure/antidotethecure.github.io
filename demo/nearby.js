@@ -20,6 +20,10 @@
   // CUSTOMER-ONLY (window.SSAI_CUSTOMER_ONLY, e.g. Melody): no sample "players nearby" dots, no player-sharing toggle,
   // no "preview the alert" button and no "Demo:" note. Reviews, the map, "you" and Directions stay. Pitch pages unchanged.
   var CUST = !!window.SSAI_CUSTOMER_ONLY;
+  // REVIEW POINTS (Antidote, 2026-11-29, Melody): when the rewards program promotes its feedback bonus, this section says so
+  // and opens the in-app feedback form (crm.js). The points are for the in-app feedback at any rating, never for the Google
+  // review itself: Google removes incentivized reviews and the FTC (16 CFR 465) bans paying for them.
+  var RVW = window.SSAI_REWARDS && SSAI_REWARDS.review, REVPTS = RVW && RVW.promote && +RVW.pts > 0 && !(window.SSAI_REWARDS_REVIEWED && SSAI_REWARDS_REVIEWED()) ? +RVW.pts : 0;
   var listing = "https://www.google.com/maps/search/?api=1&query=" + q(N.name + " " + (main.q || "")) + (N.placeId ? "&query_place_id=" + N.placeId : "");
   var writeUrl = N.placeId ? "https://search.google.com/local/writereview?placeid=" + N.placeId : listing;
 
@@ -43,6 +47,7 @@
     "#ssai-n .row input[type=checkbox]{width:20px;height:20px;accent-color:#F7C04A;flex:none}",
     "#ssai-n .row input[type=text]{flex:1;min-width:0;background:#0B0D12;border:1px solid #2A303C;border-radius:10px;color:#F2F4F8;padding:9px 10px;font-size:14px}",
     "#ssai-n .st{font-size:13.5px;color:#D5DBE5;margin-top:10px;min-height:1em}",
+    "#ssai-n .rvp{border:1.5px solid #F7C04A;background:linear-gradient(135deg,#F7C04A26,#F7C04A0d);border-radius:16px;padding:12px 14px;margin:4px 0 12px}#ssai-n .rvp b{display:block;color:#F7C04A;font-size:18px;font-weight:900}#ssai-n .rvp span{display:block;color:#C9D2E8;font-size:13.5px;margin-top:2px}#ssai-n .rvp .b{margin-top:10px}",
     "#ssai-n .fine{font-size:11.5px;color:#7F8A9A;margin-top:10px}",
     "#ssai-n .leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#9AA6B6;margin-top:8px}#ssai-n .leg span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}",
     "#ssai-toast{position:fixed;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:99999;max-width:520px;margin:0 auto;background:#151922;color:#F2F4F8;border:1px solid #F7C04A;border-radius:18px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.55);font:14px/1.45 system-ui,-apple-system,sans-serif;transform:translateY(160%);transition:transform .35s}",
@@ -58,7 +63,10 @@
   box.innerHTML =
     '<span class="k">Google reviews</span><h3>Loving it? Tell Google ⭐</h3>' +
     '<p>Takes 30 seconds and helps ' + e(N.name) + ' get found by people nearby. Honest reviews only, good or bad.</p>' +
+    (REVPTS ? '<div class="rvp"><b>⭐ Get +' + REVPTS + ' Rewards points</b><span>Tell us how we did right here in the app. Any star rating earns the same ' + REVPTS + ', once per member.</span>' +
+      '<button class="b gold" type="button" id="ssai-revp">⭐ Get my +' + REVPTS + ' points</button></div>' : '') +
     '<a class="b gold" href="' + e(writeUrl) + '" target="_blank" rel="noopener">⭐ Write a Google review</a>' +
+    (REVPTS ? '<p class="fine rvf" style="margin:6px 0 0">The points are for your in-app feedback. Google doesn\'t allow points for Google reviews, so that one is just a favor.</p>' : '') +
     '<div id="ssai-rv"></div>' +
     '<div class="sep"></div>' +
     (CUST ? '<span class="k">Find us</span><h3>How close are you? 📍</h3>' +
@@ -82,6 +90,8 @@
   }
 
   /* ---------- reviews ---------- */
+  var RP = box.querySelector("#ssai-revp");
+  if (RP) RP.onclick = function () { if (window.SSAI_REWARDS_REVIEW) SSAI_REWARDS_REVIEW(); };
   var RV = box.querySelector("#ssai-rv");
   function stars(n) { n = Math.round(n || 0); return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n); }
   function embedCard() {

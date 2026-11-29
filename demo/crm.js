@@ -222,13 +222,13 @@
     EARN.checkin = 0; EARN.firstOrder = 0; EARN.instagram = { pts: 0, url: "" }; EARN.birthday = SIMPLE.birthday;
     var sr = SIMPLE.review || {};   // the one way-to-earn the simple program keeps, when the owner sets it (Melody, 2026-11-02)
     EARN.review = { pts: int0(sr.pts), platform: sr.platform || "app", url: sr.url || "" };
-    REF.join = 0; REF.friend = 0; REF.first = SIMPLE.referral; REF.every = 0; REF.goal = 0; REF.gift = ""; REF.friendGift = "";
+    REF.join = int0(SIMPLE.referralJoin); REF.friend = 0; REF.first = SIMPLE.referral; REF.every = 0; REF.goal = 0; REF.gift = ""; REF.friendGift = "";
   }
   function reviewUrl() { var N = window.NEARBY, sp = N && N.spots && N.spots[0]; return EARN.review.url || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(NAME + (sp && sp.q ? " " + sp.q : "")); }
   var lastBonus = 0;   // bonus pts added by the last visit() call, for the toast
   // one-time bonus keys live in m.once (m.earned is the lifetime points NUMBER from addPts; older builds kept the keys in m.earned)
   function onceMap(m) { if (!m.once) m.once = (m.earned && typeof m.earned === "object") ? m.earned : {}; if (typeof m.earned === "object") m.earned = null; return m.once; }
-  function earnOnce(m, key, pts, why) { var o = onceMap(m); if (o[key] || !pts) return 0; o[key] = Date.now(); pts = addPts(m, pts, why, null, /^birthday/.test(key)); tag(m, key.replace(/_\d+$/, "") + "_bonus"); return pts; }
+  function earnOnce(m, key, pts, why) { var o = onceMap(m); if (o[key] || !pts) return 0; o[key] = Date.now(); pts = addPts(m, pts, why, null, /^birthday/.test(key) || (key === "review" && SIMPLE && SIMPLE.review && SIMPLE.review.capFree)); tag(m, key.replace(/_\d+$/, "") + "_bonus"); return pts; }
   function tag(m, k) { m.ledger[0].k = k; (m.ec = m.ec || {})[k] = (m.ec[k] || 0) + 1;
     // bonus points (join, birthday, referral, spin, check-in…) go to the server ledger; game points and interim claims have their own events
     if (SIMPLE && API && !STAFF && m.id && !m.sample && m.ledger[0].pts > 0 && k !== "game_bonus" && /_bonus$|^referral_/.test(k))
@@ -324,6 +324,7 @@
     ".crm-gbd summary:after{content:'+';float:right;font-weight:900;color:#9AA6CC}.crm-gbd[open] summary:after{content:'–'}.crm-gbd[open]{padding-bottom:10px}",
     ".crm-gx{display:block;margin:10px auto 0;border:0;background:none;color:#9AA6CC;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px 12px}",
     // ways-to-earn sheet + link
+    ".crm-revp{display:block;width:100%;margin-top:12px;border:1.5px solid #FFD23F;background:linear-gradient(135deg,#FFD23F26,#FFD23F0d);color:#F2F4F8;border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;font:inherit}.crm-revp b{display:block;color:#FFD23F;font-size:17px;font-weight:900}.crm-revp span{display:block;font-size:13px;color:#C9D2E8;margin-top:2px}",
     ".crm-elink{display:block;width:100%;margin-top:8px;border:0;background:none;color:#FFD23F;font-size:14px;font-weight:800;text-align:left;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}",
     ".crm-egoal{display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(135deg,#E8582A,#FFD23F);color:#1a0d00;border-radius:14px;padding:10px 14px;margin:6px 0 10px;font-weight:800;font-size:15px}.crm-egoal b{font-size:20px;white-space:nowrap}",
     ".crm-er{display:grid;grid-template-columns:30px 1fr auto;gap:2px 10px;align-items:start;padding:10px 0;border-top:1px solid #25336A}",
@@ -505,6 +506,8 @@
     document.head.appendChild(st);
     setTimeout(dailyDraw, 1600);
   })();
+  window.SSAI_REWARDS_REVIEW = function () { return openEarn("review"); };   // the Google reviews section's +points button (nearby.js)
+  window.SSAI_REWARDS_REVIEWED = function () { var m = mine()[0]; return !!(m && onceMap(m).review); };   // nearby.js hides its +points banner once earned
   window.SSAI_DRAW = function () { try { var m = mine()[0]; if (m) { delete m.drawDay; put(m); } } catch (x) {} dailyDraw(); };   // test hook
 
   // an order placed in the app (builder.js) earns points like a register order
@@ -533,7 +536,7 @@
   function gpHeld() { try { var h = JSON.parse(localStorage.getItem(GPKEY) || "null"); return h && h.day === gpDay() ? h : null; } catch (x) { return null; } }
   function gpUsed(m) { return m && m.gday === gpDay() ? m.gpts || 0 : 0; }
   function gpFor(score) { var g = SIMPLE.game; return Math.max(0, Math.min(g.dailyCap, Math.floor((+score || 0) / g.perScore))); }
-  function gpAdd(m, n, why) { if (m.gday !== gpDay()) { m.gday = gpDay(); m.gpts = 0; } n = Math.max(0, Math.min(n, SIMPLE.game.dailyCap - m.gpts)); if (n) n = addPts(m, n, why); if (n) { tag(m, "game_bonus"); m.gpts += n; m.gtot = (m.gtot || 0) + n; } return n; }
+  function gpAdd(m, n, why) { if (m.gday !== gpDay()) { m.gday = gpDay(); m.gpts = 0; } n = Math.max(0, Math.min(n, SIMPLE.game.dailyCap - m.gpts)); if (n) n = addPts(m, n, why, null, !!SIMPLE.game.ownCap); if (n) { tag(m, "game_bonus"); m.gpts += n; m.gtot = (m.gtot || 0) + n; } return n; }
   // staff practice: practice points only (no daily cap), kept apart from members and rewards
   function staffAward(score, label) {
     var sc = Math.max(0, Math.round(+score || 0)), p = Math.floor(sc / SIMPLE.game.perScore), k = "ssai_staff_practice", t = {};
@@ -633,8 +636,9 @@
           (window.SSAI_CARD ? SSAI_CARD.buttonHTML(me) : '')) +
           '<div class="crm-qr"><div class="qr"></div><div class="d4">' + regCode(me) + '</div><small>Show this to the cashier or bartender, or scan it at the register.<br>They ring you up and your points land here. Code refreshes every 5 min.</small></div>' +
           (WAL ? '<p style="margin:10px 0 0;font-size:13px">' + walEarnLine() + ' <b>They never mix:</b> bar points only buy bar rewards, kitchen points only buy food rewards.</p>'
-            : SIMPLE ? '<p style="margin:10px 0 0;font-size:13px">Earn <b style="color:#FFD23F">' + PER + ' points per $1</b> on eligible purchases: ' + (INTERIM ? 'tap <b>Add my visit</b> after you pay and snap your receipt.' : 'show this code when staff ring you up.') + (SIMPLE.dailyCap ? ' You can earn up to <b>' + SIMPLE.dailyCap + ' points a day</b> in total.' : '') + (window.SSAI_GAMEPTS ? ' 🎮 Game points today: <b>' + gpUsed(me) + ' of ' + SIMPLE.game.dailyCap + '</b>.' : '') + '</p>'
+            : SIMPLE ? '<p style="margin:10px 0 0;font-size:13px">Earn <b style="color:#FFD23F">' + PER + ' points per $1</b> on eligible purchases: ' + (INTERIM ? 'tap <b>Add my visit</b> after you pay and snap your receipt.' : 'show this code when staff ring you up.') + (SIMPLE.dailyCap ? (SIMPLE.game.ownCap ? ' You can earn up to <b>' + SIMPLE.dailyCap + ' points a day</b> from visits, plus a fresh <b>' + SIMPLE.game.dailyCap + ' a day</b> from the game.' : ' You can earn up to <b>' + SIMPLE.dailyCap + ' points a day</b> in total.') : '') + (window.SSAI_GAMEPTS ? ' 🎮 Game points today: <b>' + gpUsed(me) + ' of ' + SIMPLE.game.dailyCap + '</b>.' : '') + '</p>'
             : '<p style="margin:10px 0 0;font-size:13px">Earn <b style="color:#FFD23F">' + PER + ' points for every $1</b> you spend in store or in the app.</p>') +
+          (SIMPLE && EARN.review.pts && SIMPLE.review && SIMPLE.review.promote && !onceMap(me).review ? '<button type="button" class="crm-revp" data-a="review"><b>⭐ +' + EARN.review.pts + ' points</b><span>Tell us how we did. Any star rating earns the same. Once per member.</span></button>' : '') +
           '<button type="button" class="crm-elink" data-a="earn">✨ Ways to earn points →</button>' +
           (INTERIM ? (window.SSAI_INTERIM ? SSAI_INTERIM.cardHTML(me) : '') + '</div>' :
           '<button type="button" class="crm-demo" data-a="ring">▶ Demo: the cashier rings you up</button>' +
@@ -664,7 +668,7 @@
         // referrals
         (SIMPLE ? '<div class="crm-box" id="crm-ref"><h4>🤝 Invite friends</h4><div class="crm-refcode">' + e(me.ref) + '</div>' +
           '<div class="crm-acts" style="margin-top:0"><button type="button" class="hot" data-a="text">💬 Text a friend</button><button type="button" data-a="copy">📋 Copy invite link</button></div>' +
-          '<ul class="crm-rules" style="margin-top:12px"><li><span>👋 A friend joins with your code and makes their first visit</span><b>+' + REF.first + ' pts</b></li><li><span>🎁 Your friend gets the usual ' + SIMPLE.join + ' welcome points</span><b>✓</b></li></ul>' +
+          '<ul class="crm-rules" style="margin-top:12px">' + (REF.join ? '<li><span>👋 A friend joins with your code</span><b>+' + REF.join + ' pts</b></li><li><span>🍔 They use their account for the first time (a visit, the game or a reward)</span><b>+' + REF.first + ' more</b></li>' : '<li><span>👋 A friend joins with your code and makes their first visit</span><b>+' + REF.first + ' pts</b></li>') + '<li><span>🎁 Your friend gets the usual ' + SIMPLE.join + ' welcome points</span><b>✓</b></li></ul>' +
           '<div class="crm-stats" style="grid-template-columns:repeat(2,1fr);margin-bottom:4px"><div><b>' + fr.length + '</b>friends joined</div><div><b>' + refPts.toLocaleString() + '</b>pts earned</div></div>' +
           '<button type="button" class="crm-demo" data-a="friend">▶ Demo: a friend joins with your code</button>' +
           '<button type="button" class="crm-demo" data-a="forder"' + (fr.length ? '' : ' disabled') + '>▶ Demo: your friend makes their first visit</button></div>' :
@@ -741,7 +745,7 @@
           m.friends.unshift({ name: nm, ts: Date.now(), orders: 0 });
           addPts(m, REF.join, "👋 " + nm + " joined with your code", null, true); m.ledger[0].ref = 1; tag(m, "referral_join");
           if (m.friends.length === REF.goal) { m.ledger.unshift({ ts: Date.now(), pts: 0, t: "🎁 " + REF.goal + " friends joined: " + REF.gift + " unlocked", ref: 1 }); toast("🎁 " + REF.gift + " unlocked!"); }
-          else toast(SIMPLE ? nm + " joined · you get +" + REF.first + " after their first visit" : "+" + REF.join + " points · " + nm + " joined");
+          else toast(SIMPLE ? (REF.join ? "+" + REF.join + " points · " + nm + " joined · +" + REF.first + " more when they first use it" : nm + " joined · you get +" + REF.first + " after their first visit") : "+" + REF.join + " points · " + nm + " joined");
           put(m); drawJoin(); drawOwn(); return;
         }
         if (a === "forder") {
@@ -763,6 +767,7 @@
           if (window.GameMenu) setTimeout(function () { window.GameMenu.open(); }, 400); return;
         }
         if (a === "earn") { openEarn(); return; }
+        if (a === "review") { openEarn("review"); return; }
         if (a === "restore") { openRestore(); return; }
         if (a === "owner") own.scrollIntoView({ behavior: "smooth", block: "start" });
       };
@@ -776,7 +781,7 @@
       (INVITE && SIMPLE ? '<div class="crm-invited">🤝 ' + e(inviter) + ' invited you! Join with code <b>' + e(INVITE) + '</b>.</div>' : '') +
       (INVITE && !SIMPLE ? '<div class="crm-invited">🤝 ' + e(inviter) + ' invited you! Join with code <b>' + e(INVITE) + '</b> and you get <b>' + e(REF.friendGift) + '</b> with your first order + <b>' + REF.friend + ' bonus points</b>.</div>' : '') +
       '<div class="crm-gift"><b>🎁</b><span>Join now and get <u>' + e(OFFER) + '</u> instantly</span></div>' +
-      (SIMPLE ? '<h3>One simple rewards program</h3><p>Earn ' + PER + ' points per $1 on eligible purchases, +' + EARN.birthday + ' on your birthday, +' + REF.first + ' for every friend who joins and visits, and up to ' + (SIMPLE.dailyCap || SIMPLE.game.dailyCap) + ' points a day' + (SIMPLE.dailyCap ? ' in total from visits and the game' : ' from the game') + '. Takes 10 seconds.</p>' :
+      (SIMPLE ? '<h3>One simple rewards program</h3><p>Earn ' + PER + ' points per $1 on eligible purchases, +' + EARN.birthday + ' on your birthday, ' + (REF.join ? '+' + REF.join + ' for every friend who joins with your code (+' + REF.first + ' more when they first use it)' : '+' + REF.first + ' for every friend who joins and visits') + (SIMPLE.review && SIMPLE.review.promote && EARN.review.pts ? ', +' + EARN.review.pts + ' for telling us how we did' : '') + ', and ' + (SIMPLE.game.ownCap && SIMPLE.dailyCap ? 'up to ' + SIMPLE.dailyCap + ' points a day from visits plus a fresh ' + SIMPLE.game.dailyCap + ' a day from the game' : 'up to ' + (SIMPLE.dailyCap || SIMPLE.game.dailyCap) + ' points a day' + (SIMPLE.dailyCap ? ' in total from visits and the game' : ' from the game')) + '. Takes 10 seconds.</p>' :
       '<h3>Unlock your reward</h3><p>Plus ' + (WAL ? W.bar.per + ' ' + wname("bar") + ' pts per $1 on drinks, ' + W.food.per + ' ' + wname("food") + ' pts per $1 on food' : PER + ' points for every $1') + ', a birthday treat, and your own code to invite friends. Takes 10 seconds.</p>') +
       '<button type="button" class="crm-elink" data-a="restore" style="margin:-4px 0 0">📱 Already a member? Sign back in</button>' +
       '<button type="button" class="crm-elink" data-a="earn" style="margin:-4px 0 4px">✨ See every way to earn →</button>' +
@@ -818,7 +823,7 @@
       // marketing texts need their own consent + a phone number; keep when and where it was given (the consent record)
       if (v("sms") && /\d{7,}/.test(v("phone").replace(/\D/g, ""))) { r.sms = true; r.smsAt = Date.now(); r.smsSrc = "sign-up form: " + location.pathname; }
       addPts(r, SIMPLE ? SIMPLE.join : 100, "🎉 Welcome to " + NAME + " Rewards", null, true); if (SIMPLE) tag(r, "join_bonus");
-      if (rc && SIMPLE) r.ledger.unshift({ ts: Date.now(), pts: 0, t: "🤝 Joined with " + (byName ? byName.split(" ")[0] + "'s" : "a friend's") + " code: they earn " + REF.first + " pts after your first visit" });
+      if (rc && SIMPLE) r.ledger.unshift({ ts: Date.now(), pts: 0, t: "🤝 Joined with " + (byName ? byName.split(" ")[0] + "'s" : "a friend's") + " code" + (REF.join ? ": they earn " + REF.join + " pts now and " + REF.first + " more when you first use your account" : ": they earn " + REF.first + " pts after your first visit") });
       else if (rc) { addPts(r, REF.friend, "🤝 Joined with " + (byName ? byName.split(" ")[0] + "'s" : "a friend's") + " code", null, true); tag(r, "referred_bonus");
         r.fgift = { t: REF.friendGift + " with your first order", c: "FRIEND-" + code4(4), ts: Date.now() }; r.ledger.unshift({ ts: Date.now(), pts: 0, t: "🎁 Friend gift: " + r.fgift.t }); }
       if (SIMPLE) gpCredit(r);   // game points this guest earned before joining (held on this phone, today only, within the daily cap)
@@ -869,7 +874,7 @@
     var ov = document.createElement("div"); ov.className = "crm-gate" + (opts.cls ? " " + opts.cls : ""); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-labelledby", rid); ov.setAttribute("data-scroll-ok", "");
     ov.innerHTML = '<section class="crm-card"><span class="k">' + e(NAME) + ' Rewards · free</span><h3 id="' + rid + '">' + e(T[0]) + '</h3><p>' + e(T[1]) + '</p>' + (opts.lead || '') +
       (m ? '' : SIMPLE ? '<div class="crm-gift"><b>🎁</b><span>You also get <u>' + SIMPLE.join + ' welcome points</u> on joining</span></div>' : '<div class="crm-gift"><b>🎁</b><span>You also get <u>' + e(OFFER) + '</u> + 100 ' + (WAL ? W[BONUS].label.toLowerCase() + ' ' : '') + 'points' + (both && ON ? ' + ' + TOK.weeklyFree + ' free tokens a week' : '') + '</span></div>') +
-      (INVITE && !m && SIMPLE ? '<div class="crm-invited">🤝 Joining with code <b>' + e(INVITE) + '</b>: your friend earns ' + REF.first + ' points after your first visit.</div>' : '') + (INVITE && !m && !SIMPLE ? '<div class="crm-invited">🤝 Joining with code <b>' + e(INVITE) + '</b>: ' + e(REF.friendGift) + ' with your first order + ' + REF.friend + ' bonus points.</div>' : '') +
+      (INVITE && !m && SIMPLE ? '<div class="crm-invited">🤝 Joining with code <b>' + e(INVITE) + '</b>: your friend earns ' + (REF.join ? REF.join + ' points when you join and ' + REF.first + ' more when you first use your account.' : REF.first + ' points after your first visit.') + '</div>' : '') + (INVITE && !m && !SIMPLE ? '<div class="crm-invited">🤝 Joining with code <b>' + e(INVITE) + '</b>: ' + e(REF.friendGift) + ' with your first order + ' + REF.friend + ' bonus points.</div>' : '') +
       '<form autocomplete="on" novalidate>' + (kidg ? '<div class="crm-invited" style="border-color:#FFD23F;background:#FFD23F22;color:#FFE9A3">🧒 Kids: hand the phone to a parent or guardian for this part.</div>' : '') + '<label>' + (kidg ? "Parent or guardian's first name" : "First name") + '</label><input name="name" maxlength="40" autocomplete="given-name" enterkeyhint="next"' + pre("name") + '>' +
       '<div class="two"><div><label>Phone</label><input name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="(310) 555-0123"' + pre("phone") + '></div>' +
       '<div><label>' + (both ? 'Email' : 'or Email') + '</label><input name="email" type="email" maxlength="120" autocomplete="email" autocapitalize="none"' + pre("email") + '></div></div>' +
@@ -1362,7 +1367,7 @@
   function earnMark(v) { try { localStorage.setItem(EFLAG, v); } catch (x) {} }
   function inviteMsg(m) { if (SIMPLE) return "Join " + NAME + " Rewards with my code " + m.ref + ": " + SIMPLE.join + " welcome points + " + PER + " pts per $1 🎁 " + shareLink(m); return "Join " + NAME + " Rewards with my code " + m.ref + ": you get " + REF.friendGift + " with your first order + " + REF.friend + " points 🎁 " + shareLink(m); }
   function copyRef(m) { var L = shareLink(m); (navigator.clipboard ? navigator.clipboard.writeText(L) : Promise.reject()).then(function () { toast("Referral link copied"); }, function () { prompt("Copy your referral link:", L); }); }
-  function openEarn() {
+  function openEarn(focus) {
     if (earnEl || document.querySelector(".crm-gate,.crm-draw")) return false;
     var m = mine()[0], T0 = TIERS[0], R = EARN.review, IG = EARN.instagram, app = (R.platform || "app") === "app", ed = m ? onceMap(m) : {}, yr = new Date().getFullYear();
     earnMark(m ? "m" : "g");
@@ -1371,15 +1376,16 @@
     var reviewRow = R.pts ? row("⭐", app ? "Tell us how we did" : "Leave a review", "+" + R.pts,
       app ? "Honest feedback in the app. Any star rating counts the same: your rating never changes your points. Once per member."
           : "Once per member, honor system. Your rating never changes your points.",
-      m ? B("review", app ? "⭐ Leave feedback" : "⭐ Leave a review") : "", ed.review) : "";
-    var gp = SIMPLE && SIMPLE.game, rows = SIMPLE ?
+      m ? B("review", app ? "⭐ Leave feedback" : "⭐ Leave a review", SIMPLE && SIMPLE.review && SIMPLE.review.promote) : "", ed.review) : "";
+    var revTop = SIMPLE && SIMPLE.review && SIMPLE.review.promote;
+    var gp = SIMPLE && SIMPLE.game, rows = SIMPLE ? (revTop ? reviewRow : "") +
       (INTERIM ? row("🧾", "Add my visit", PER + "/$1", PER + " points for every $1 (before tip). After you pay, tap Add my visit and snap your receipt or type the check number.", m ? B("visit", "🧾 Add my visit", 1) : "")
         : row("🧾", "Eligible purchases", PER + "/$1", PER + " points for every $1 on eligible purchases. Show your code when staff ring you up.", m ? B("qr", "📲 Show my code", 1) : "")) +
       row("👋", "Join", "+" + SIMPLE.join, "Once, when you join. Free.", "", !!m) +
       row("🎂", "Your birthday", "+" + EARN.birthday, "Once a year, on your birthday.", m && !(m.bday >= 0) ? B("bday", "🎂 Add my birthday") : "", ed["birthday_" + yr]) +
-      row("🤝", "Refer a friend", "+" + REF.first, "Per friend who joins with your code and makes their first visit.", m ? B("ref", "📋 Copy my referral link") : "") +
-      reviewRow +
-      (C.game ? row("🎮", "Play " + e(C.game), "≤" + gp.dailyCap + "/day", "1 point per " + gp.perScore.toLocaleString() + " score, up to " + gp.dailyCap + " points a day. You can play before you join; join to save them.", "") : "") +
+      row("🤝", "Refer a friend", "+" + (REF.join ? REF.join + " +" : "") + REF.first, REF.join ? "+" + REF.join + " when a friend joins with your code, +" + REF.first + " more the first time they use their account. Once per friend." : "Per friend who joins with your code and makes their first visit.", m ? B("ref", "📋 Copy my referral link") : "") +
+      (revTop ? "" : reviewRow) +
+      (C.game ? row("🎮", "Play " + e(C.game), "≤" + gp.dailyCap + "/day", "1 point per " + gp.perScore.toLocaleString() + " score, up to " + gp.dailyCap + " points a day" + (gp.ownCap ? ", fresh every day" : "") + ". You can play before you join; join to save them.", "") : "") +
       '<div class="crm-egoal" style="margin-top:10px"><span><b>Rewards</b></span><b></b></div>' + TIERS.map(function (t) { return '<div class="crm-egoal"><span>' + e(t[1]) + '</span><b>' + t[0].toLocaleString() + ' pts</b></div>'; }).join("")
       : row("📲", "Show your QR every visit", "+" + EARN.checkin, "+" + EARN.checkin + " once a day when staff scan your code, plus " + (WAL ? W.bar.per + " bar pts per $1 on drinks and " + W.food.per + " kitchen pts per $1 on food." : PER + " pts for every $1 you spend."), m ? B("qr", "📲 Show my QR", 1) : "") +
       (EARN.firstOrder ? row("🥇", "Your first order", "+" + EARN.firstOrder, "One-time bonus on top of your order points.", "", ed.first_order) : "") +
@@ -1449,10 +1455,12 @@
         fb.innerHTML = '<p style="color:#3DDC97;margin:0 0 6px;font-weight:800">Thank you! ' + (got ? '+' + got + ' points added.' : '') + '</p>' +
           (app ? '<p style="margin:0;font-size:13px">If you liked it, you can also share it on Google. Totally optional, and there are no points for it. <a href="' + e(reviewUrl()) + '" target="_blank" rel="noopener" style="color:#7FB3FF;font-weight:800">Open Google →</a></p>' : '');
         var er = ov.querySelector('[data-e="review"]'); if (er) { er.closest(".crm-er").className = "crm-er done"; er.parentNode.remove(); }
+        document.querySelectorAll("#ssai-n .rvp,#ssai-n .rvf").forEach(function (x) { x.hidden = true; });
         done(got ? "+" + got + " points · thanks for the feedback!" : "Thanks for the feedback!"); return;
       }
     });
     document.body.appendChild(ov); html.style.overflow = "hidden"; earnEl = ov; document.addEventListener("keydown", key);
+    if (focus === "review") { var rb = ov.querySelector('[data-e="review"]'); if (rb) setTimeout(function () { rb.click(); }, 60); }
     return true;
   }
   window.SSAI_EARN_MENU = openEarn;
@@ -1879,8 +1887,12 @@
         var mm = mine()[0]; if (!j || !j.ok || !j.adj || !j.adj.length || !mm || mm.id !== m.id) return;
         var done = mm.adjDone = mm.adjDone || [], tot = 0;
         j.adj.forEach(function (a) { var p = Math.round(+a.pts || 0); if (!a.id || !p || done.indexOf(a.id) >= 0) return; done.push(a.id); tot += p;
-          if (WAL) addPts(mm, p, "🛡️ " + a.why); else { mm.stars = Math.max(0, (mm.stars || 0) + p); if (p < 0 && mm.earned != null) mm.earned = Math.max(0, mm.earned + p); (mm.ledger = mm.ledger || []).unshift({ ts: Date.now(), pts: p, t: "🛡️ " + (p < 0 ? "Already counted: " : "") + a.why, k: "scout_adj" }); mm.ledger = mm.ledger.slice(0, 40); } });
-        if (tot) { put(mm); drawJoin(); drawOwn(); toast(tot < 0 ? "🛡️ " + tot + " points: those were already counted" : "🛡️ +" + tot + " points added by " + NAME); }
+          var rf = /^R[JU][A-Z0-9]{4,16}$/.test(a.id);   // referral payouts from the server (Code.gs refPay): RJ = friend joined, RU = friend's first use
+          if (rf) { addPts(mm, p, "🤝 " + a.why, null, true); var rk = a.id.charAt(1) === "J" ? "referral_join" : "referral_order"; mm.ledger[0].ref = 1; mm.ledger[0].k = rk; (mm.ec = mm.ec || {})[rk] = (mm.ec[rk] || 0) + 1;   // no tag(): the server already booked it
+            if (a.id.charAt(1) === "J") (mm.friends = mm.friends || []).unshift({ name: String(a.why).split(" ")[0], ts: Date.now(), orders: 0, sid: a.id.slice(2) });
+            else (mm.friends || []).forEach(function (f) { if (f.sid === a.id.slice(2)) f.orders = 1; }); }
+          else if (WAL) addPts(mm, p, "🛡️ " + a.why); else { mm.stars = Math.max(0, (mm.stars || 0) + p); if (p < 0 && mm.earned != null) mm.earned = Math.max(0, mm.earned + p); (mm.ledger = mm.ledger || []).unshift({ ts: Date.now(), pts: p, t: "🛡️ " + (p < 0 ? "Already counted: " : "") + a.why, k: "scout_adj" }); mm.ledger = mm.ledger.slice(0, 40); } });
+        if (tot) { put(mm); drawJoin(); drawOwn(); toast(tot < 0 ? "🛡️ " + tot + " points: those were already counted" : (j.adj.every(function (a) { return /^R[JU]/.test(a.id); }) ? "🤝 +" + tot + " referral points from your friends" : "🛡️ +" + tot + " points added by " + NAME)); }
       }).catch(function () {});
   }
   try { pullAdj(); } catch (x) {}

@@ -21,9 +21,9 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/utils/BufferGeometryUtils.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/libs/meshopt_decoder.module.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/environments/RoomEnvironment.js">
-<link rel="modulepreload" href="melody3d.js?v=fs15">
+<link rel="modulepreload" href="melody3d.js?v=fs16">
 <link rel="modulepreload" href="air3d.js?v=ex3">
-<link rel="modulepreload" href="world3d.js?v=ex2.fd1">
+<link rel="modulepreload" href="world3d.js?v=ex2.fd2">
 <link rel="modulepreload" href="beach3d.js?v=dx1">
 <link rel="modulepreload" href="../engine3d/quality.js?v=e3t">
 <link rel="modulepreload" href="../engine3d/billboard.js?v=e3t">
@@ -109,7 +109,7 @@ window.SSAI_REWARDS={
   /* VISIT STAMP CARD (Antidote, 2026-11-29, demo/stampcard.js): one stamp per visit of $20+ before tip, one a day, counted only
      once staff confirm the receipt against Toast. 10 stamps = 50% off the next order (his pick), used through the one-time
      live pass like other rewards. Needs the Toast button below created as a 50% check discount. */
-  stamps:{on:true, need:10, minSpend:20, reward:"50% off your next order", toast:{button:"App Reward – Stamp Card 50% Off",type:"percent",percent:50},
+  stamps:{on:true, need:10, minSpend:20, reward:"50% off your next order (up to $21.50)", toast:{button:"App Reward – Stamp Card 50% Off",type:"percent",percent:50,max:21.50},   // capped at one meal ($21.50, Antidote 2026-11-29)
     fine:"Counts as that visit's one reward. Alcohol is excluded where the law requires it."},
   justLanded:{offer:"10% off your first order today",toast:{button:"App – Just Landed 10% Off",type:"percent",percent:10},note:"Landed at LAX in the last 24 hours? Show your boarding pass to your server. One per guest, can't be combined with other offers."}
 };
@@ -2870,7 +2870,7 @@ $("points").innerHTML='<div class="ptsh">Catch these (score)</div><div class="pt
   '<div class="ptsh">Melody Rewards points'+(window.MELODY_REWARDS_ON&&MELODY_REWARDS_ON()?"":" (BETA: switching on soon)")+'</div><div class="pts">'+row('<span class="e">⭐</span>',"1 point per "+GPC.perScore+" score"+(window.MELODY_REWARDS_ON&&MELODY_REWARDS_ON()?"":", once rewards are on"),GPC.dailyCap+"/day")+row('<span class="e">⏱️</span>',"Survival ranks by time","time")+'</div>';
 })();
 </script>
-<script type="module" src="melody3d.js?v=fs15"></script>
+<script type="module" src="melody3d.js?v=fs16"></script>
 <style id="ms-css">
 /* START SCREEN (gamemenu.js showcase): the food and the weekly prize up front, the live game preview small in the corner */
 .ms{width:100%;max-width:440px;display:flex;flex-direction:column;gap:9px;text-align:left;position:relative}

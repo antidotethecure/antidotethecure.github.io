@@ -262,7 +262,7 @@
   // the Toast discount buttons the owner creates (ladder + Melody's Just Landed), same names as kit/toast-interim.html
   function toastButtons() {
     var out = CRM.tiers().map(function (t) { var b = t[2] || {}; return { pts: t[0], reward: t[1], button: b.button || "App Reward", how: b.type === "fixed" ? "$" + Number(b.amount || 0).toFixed(2) + " off the check" : "100% off one item" + (b.max ? " (up to $" + Number(b.max).toFixed(2) + ")" : "") }; });
-    var st = R.stamps && R.stamps.on && R.stamps.toast; if (st) out.push({ pts: 0, reward: "Stamp card: " + R.stamps.reward, button: st.button, how: (st.percent || 50) + "% off the check" });
+    var st = R.stamps && R.stamps.on && R.stamps.toast; if (st) out.push({ pts: 0, reward: "Stamp card: " + R.stamps.reward, button: st.button, how: (st.percent || 50) + "% off the check" + (st.max ? ", max $" + Number(st.max).toFixed(2) : "") });
     var jl = R.justLanded && R.justLanded.toast; if (jl) out.push({ pts: 0, reward: "Just Landed: " + R.justLanded.offer, button: jl.button, how: (jl.percent || 10) + "% off the check" });
     var ss = window.SSAI_SCORE && window.SSAI_SCORE.toast(); if (ss) out.push({ pts: 0, reward: ss.reward, button: ss.button, how: ss.how });   // demo/scorespecial.js
     return out;

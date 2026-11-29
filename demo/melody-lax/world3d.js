@@ -226,9 +226,10 @@ export function makeWorld(THREE, O = {}) {
     const g = new THREE.Group(), s = x < 0 ? -1 : 1; g.add(mesh(new THREE.BoxGeometry(124, 64, 1.6), M.dark, 0, 112, 0), mesh(new THREE.PlaneGeometry(120, 60), HSM, 0, 112, .9), mesh(new THREE.BoxGeometry(2.8, 80, 2.8), M.dark, -8 * s, 40, -.4), mesh(new THREE.BoxGeometry(2.8, 80, 2.8), M.dark, 44 * s, 40, -.4));   // tall enough to clear the rooftops from the chase camera; both posts on the lot side, the panel hangs out over the avenue
     g.position.set(x, 0, z); g.rotation.y = ry || 0; group.add(g); return g; }
   /* FOOD SIGNS, 2026-11-29 (Antidote: "show previews of their food on billboards ... the chicken wings, the burger ... HD ... throughout the
-     maps"). Lit painted signs like the high-score one (no video). REAL Melody photos only (img/real: frames from the Oct 2026 shoot), 640x800
+     maps"). Lit painted signs like the high-score one (no video). REAL Melody photos only (img/real: frames from the Oct 2026 shoot, plus his own Melody Burger photo), 640x800
      copies in img/real/bb, loaded once each when its first sign goes up. They take turns, one every FD_GAP_S of flight, on a free lot. */
-  const FOOD = [["bb/wings.jpg", "LEMON PEPPER WINGS", "CRISPY · SAUCED · HOT"], ["bb/burger-mac.jpg", "MELODY BURGER", "MAC & CHEESE"],
+  const FOOD = [["bb/wings.jpg", "LEMON PEPPER WINGS", "CRISPY · SAUCED · HOT"], ["bb/melody-burger.jpg", "MELODY BURGER", "WITH FRIES"],   // his real burger photo (3d/menu/melody-burger-real.jpg)
+    ["bb/burger-mac.jpg", "MELODY BURGER", "MAC & CHEESE"],
     ["bb/lobster-mac.jpg", "LOBSTER", "MAC & CHEESE"], ["bb/chicken-parm-mac.jpg", "PARMESAN CHICKEN", "MAC & CHEESE"]];
   const FD_GAP_S = 9; let fdLast = -1e9, fdI = 0; const FDM = [];
   const fdDue = () => { const t = O.clock ? O.clock() : performance.now() / 1000; if (t - fdLast < FD_GAP_S) return false; fdLast = t; return true; };

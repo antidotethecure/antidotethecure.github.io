@@ -93,7 +93,7 @@ window.SSAI_REWARDS={
      Survival time) still rank players, but NO prizes are awarded and no game points are given out ("BETA · Coming soon").
      flagUrl (optional): a JSON endpoint the back office publishes, {"rewardsActive":true|false,"prize":"…"}; it overrides the
      two fields below. Test hook: ?rewards=1 previews the switched-on look (practice only). */
-  weekly:{prize:"Free Melody Fries",img:"img/menu/melody-fries.jpg",note:"Top Campaign score and longest Survival time each week",rewardsActive:false,flagUrl:""},
+  weekly:{prize:"Free Melody Fries",img:"img/menu/melody-fries.jpg",note:"Top Campaign score and longest Survival time each week",rewardsActive:true,flagUrl:""},
   /* NEARBY ALERTS + LOCATION BUDDY BONUS (demo/locbonus.js, 2026-10-12). on + pts are editable in Christian HQ › Discounts
      ("Location bonus", key lb). One-time bonus once location + notifications were confirmed ON when the app was opened on
      minDays different days spanning spanDays days. Web apps can only read location while open (no background/geofence).
@@ -371,7 +371,7 @@ a.btn[href="#seat"],h2#seat,h2#seat+p.sub,h2#seat+p.sub+.seat,#obar,#sheet,.add,
 
 <section class="msec" id="sec-games" data-tab="games">
 <h2 id="play"><small>Play &amp; earn points</small>Fly the Melody approach</h2>
-<p class="sub">A night dogfight over LA. <b>Campaign:</b> 10 levels that follow a real SoCal route in six parts: take off from LAX, fly down Hollywood, out to Venice Beach and Nalu Vida, pass Melody and the stadium in Inglewood, ride the 105 freeway into Compton, then Long Beach and the Queen Mary for the finale, each a little harder, with six bosses (an Army gunship, the Super Jet, a big jet and its escorts, a rocket ship, an army base and a final flock of white birds), then land back at LAX. <b>Survival:</b> no finish line, it just keeps getting harder: how long can you last? Catch Melody's food as it floats by. Drag anywhere on the game and the plane glides to your finger; tap ⚡ for a speed boost and grab the hourglass for slow-mo. Prefer a calm flight? Pause and turn combat off. <b>BETA:</b> weekly prizes switch on soon; the boards are live now.</p>
+<p class="sub">A night dogfight over LA. <b>Campaign:</b> 10 levels that follow a real SoCal route in six parts: take off from LAX, fly down Hollywood, out to Venice Beach and Nalu Vida, pass Melody and the stadium in Inglewood, ride the 105 freeway into Compton, then Long Beach and the Queen Mary for the finale, each a little harder, with six bosses (an Army gunship, the Super Jet, a big jet and its escorts, a rocket ship, an army base and a final flock of white birds), then land back at LAX. <b>Survival:</b> no finish line, it just keeps getting harder: how long can you last? Catch Melody's food as it floats by. Drag anywhere on the game and the plane glides to your finger; tap ⚡ for a speed boost and grab the hourglass for slow-mo. Prefer a calm flight? Pause and turn combat off. <span data-rw="off"><b>BETA:</b> weekly prizes switch on soon; the boards are live now.</span><span data-rw="on" hidden><b>Weekly challenge:</b> the top Campaign score and the longest Survival time each week win <span data-rw-prize>Free Melody Fries</span>, and every run earns Melody Rewards points (up to 50 a day).</span></p>
 <div id="versushost"></div>
 <div class="gamebox">
   <div class="hud">
@@ -402,7 +402,11 @@ a.btn[href="#seat"],h2#seat,h2#seat+p.sub,h2#seat+p.sub+.seat,#obar,#sheet,.add,
 <div class="seat" style="margin-top:12px" id="boardbox">
   <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-family:var(--display);font-size:20px">This week's top flyers</b><span class="now" style="margin:0" id="bweek"></span></div>
   <div class="btabs" role="group" aria-label="Which board"><button type="button" data-btab="c" aria-pressed="true">🏆 Campaign · score</button><button type="button" data-btab="s" aria-pressed="false">⏱️ Survival · time</button></div>
-  <p class="now" style="margin:4px 0 8px">BETA: bragging rights for now (prizes switch on soon). Both boards reset every week.</p>
+  <p class="now" style="margin:4px 0 8px"><span data-rw="off">BETA: bragging rights for now (prizes switch on soon).</span><span data-rw="on" hidden>The top of each board wins <span data-rw-prize>Free Melody Fries</span>.</span> Both boards reset every week.</p>
+<script>/* game rewards on/off text: follows window.MELODY_REWARDS_ON (SSAI_REWARDS.weekly.rewardsActive, ?rewards=1/0) */
+(function(){ var on=!!(window.MELODY_REWARDS_ON&&MELODY_REWARDS_ON()), pz=((window.SSAI_REWARDS||{}).weekly||{}).prize;
+  document.querySelectorAll("[data-rw]").forEach(function(el){ el.hidden=(el.getAttribute("data-rw")==="on")!==on; });
+  if(pz) document.querySelectorAll("[data-rw-prize]").forEach(function(el){ el.textContent=pz; }); })();</script>
   <ol id="board" style="margin:0;padding-left:22px;line-height:1.9"></ol>
 </div>
 <div id="champs" data-game="melody" data-me="melody-board" data-prizes="off" data-title="Campaign · weekly champion"></div>
@@ -2853,7 +2857,7 @@ $("points").innerHTML='<div class="ptsh">Catch these (score)</div><div class="pt
   '<div class="ptsh">Bonuses (score)</div><div class="pts">'+row('<span class="e">🔥</span>',"Every 5 catches in a row","+250…500")+row('<span class="e">⏱️</span>',"Finish a leg (500 × leg)","+500")+
   row('<span class="e">📺</span>',"Fly through Antidote's review banner","+500")+row('<span class="e">🛬</span>',"Beat all 10 levels and land","+5k")+row('<span class="e">👑</span>',"Beat a boss (6 of them)","3k-10k")+row('<span class="e">🔋</span>',"Ammo crate: refills your guns","+50%")+'</div>'+
   '<div class="ptsh">Easy does it</div><div class="pts">'+row('<span class="e">🛩️</span>',"Touch another plane: a soft bump, your streak starts over","—",1)+row('<span class="e">🌙</span>',"A dropped item is just \u201cmissed it\u201d: it ends your streak","—",1)+'</div>'+
-  '<div class="ptsh">Melody Rewards points (BETA: switching on soon)</div><div class="pts">'+row('<span class="e">⭐</span>',"1 point per "+GPC.perScore+" score, once rewards are on",GPC.dailyCap+"/day")+row('<span class="e">⏱️</span>',"Survival ranks by time","time")+'</div>';
+  '<div class="ptsh">Melody Rewards points'+(window.MELODY_REWARDS_ON&&MELODY_REWARDS_ON()?"":" (BETA: switching on soon)")+'</div><div class="pts">'+row('<span class="e">⭐</span>',"1 point per "+GPC.perScore+" score"+(window.MELODY_REWARDS_ON&&MELODY_REWARDS_ON()?"":", once rewards are on"),GPC.dailyCap+"/day")+row('<span class="e">⏱️</span>',"Survival ranks by time","time")+'</div>';
 })();
 </script>
 <script type="module" src="melody3d.js?v=fs14"></script>
@@ -2971,7 +2975,7 @@ window.GAME_MENU={id:"melody-lax",vibe:false,name:"Melody Approach",by:"Melody B
    ["🍔","Catch the food and gold music notes as they float up. Drop one and it's just “missed it”: your catch streak starts over"],
    ["🔥","Every 5 catches in a row pays a streak bonus · 🎤 the karaoke mic gives 2× score for 6 seconds"],
    ["🛡️","Secret quest: catch 7 spinning Antidote Drizzle emblems. Antidote's banner plane flies in towing his Melody review: shoot it down (with combat off, fly through the banner) to unlock it"],
-   ["🧪","BETA: rewards switch on soon. Until Melody turns them on, the weekly boards rank you for bragging rights and no prizes or game points are given out"]]},
+   (window.MELODY_REWARDS_ON&&MELODY_REWARDS_ON()?["⭐","Members earn 1 Melody Rewards point per "+GP.perScore+" score, up to "+GP.dailyCap+" a day. The top of each weekly board wins "+(WK.prize||"Free Melody Fries")]:["🧪","BETA: rewards switch on soon. Until Melody turns them on, the weekly boards rank you for bragging rights and no prizes or game points are given out"])]},
  points:[
   {group:"Catch these (score)",items:[{img:g+"p_burger.webp?v=ag1",name:"Melody Burger & Fries",pts:"+90"},{img:g+"p_mac.webp?v=ag1",name:"Mac & Cheese",pts:"+80"},{img:g+"p_wings.webp?v=ag1",name:"Lemon Pepper Wings",pts:"+70"},
    {img:g+"p_lobmac.webp?v=fv2",name:"Lobster Mac & Cheese",pts:"+90"},{img:g+"p_ribs.webp?v=fv2",name:"Baby Back Ribs & Fries",pts:"+80"},{img:g+"p_tacos.webp?v=fv2",name:"Shrimp Tacos",pts:"+70"},
@@ -2994,7 +2998,8 @@ window.GAME_MENU={id:"melody-lax",vibe:false,name:"Melody Approach",by:"Melody B
    {icon:"🔵",name:"Blue beams",note:"3-way rapid fire",pts:"150"},{icon:"🔴",name:"Red beams",note:"3-way, pierces",pts:"150"},{icon:"💠",name:"HIGH BEAM",note:"Continuous beam · 4.5 s per charge",pts:"3 charges",gold:true},
    {icon:"🔋",name:"AMMO crate",note:"Floats up from below · +50% for every gun",pts:"catch"}]},
   {group:"Weekly boards",items:[{icon:"🏆",name:"Campaign board",note:"Ranked by score (levels beaten add big bonuses)",pts:"score"},{icon:"⏱️",name:"Survival board",note:"Ranked by the longest time survived",pts:"time"}]}],
- prizes:{title:"Weekly challenge (BETA)",champion:"Top of each weekly board wins "+(WK.prize||"Free Melody Fries")+" once Melody turns rewards on",note:"BETA: rewards are off until Melody switches them on. Until then the boards rank players for bragging rights and the game gives no prizes or Melody Rewards points. When they're on: 1 point per "+GP.perScore+" score, up to "+GP.dailyCap+" points a day."}};
+ prizes:(window.MELODY_REWARDS_ON&&MELODY_REWARDS_ON())?{title:"Weekly challenge",champion:"Top of each weekly board wins "+(WK.prize||"Free Melody Fries"),note:"Members earn 1 Melody Rewards point per "+GP.perScore+" score, up to "+GP.dailyCap+" points a day. Boards close Sunday 11 PM."}
+  :{title:"Weekly challenge (BETA)",champion:"Top of each weekly board wins "+(WK.prize||"Free Melody Fries")+" once Melody turns rewards on",note:"BETA: rewards are off until Melody switches them on. Until then the boards rank players for bragging rights and the game gives no prizes or Melody Rewards points. When they're on: 1 point per "+GP.perScore+" score, up to "+GP.dailyCap+" points a day."}};
 })();</script>
 <script src="../gamemenu.js?v=pl2"></script><script src="../a2hs.js?v=mg1"></script>
 <script>/* Simple program (Christian, 2026-10): one balance, the numbers live in window.SSAI_REWARDS at the top of this page.

@@ -200,6 +200,12 @@ body .gm-mbtn.mute{background:rgba(14,17,30,.86);border-color:rgba(255,255,255,.
 .wbtn i{font-style:normal;font-size:19px}.wbtn span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;min-width:0}.wbtn b{font:800 12.5px Barlow,system-ui,sans-serif;white-space:nowrap}
 .wbtn small{font:700 11px Barlow,system-ui,sans-serif;color:#e6d3bd;white-space:nowrap}.wbtn small.em{color:#ff8a7a}.wbtn u{text-decoration:none;font:800 10.5px Barlow,system-ui,sans-serif;color:#f0d375;margin-left:2px;white-space:nowrap}
 #over{display:none;text-align:center;padding:14px 0 4px}#over.on{display:block}
+/* game over never loses a score (Antidote 2026-11-30): members save automatically, the panel scrolls in full screen, Fly again stays in reach */
+#post.saved input,#post.saved #bpost{display:none}#post.saved #bmsg{margin:0;font-size:14px;color:var(--ink)}
+.gamebox.ssai-fsfill #over.on,.gamebox.ssai-fsfill #over.on *{touch-action:pan-y!important}
+.gamebox.ssai-fsfill #over.on{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.gamebox.ssai-fsfill #over .btns{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom,0px));margin:10px -16px calc(-16px - env(safe-area-inset-bottom,0px));padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(26,10,12,.97);z-index:2}
+@keyframes againNudge{0%,100%{transform:none}30%{transform:scale(1.08)}60%{transform:scale(.97)}}#again.nudge{animation:againNudge .5s ease}
 #final{font-family:var(--punch);font-size:52px;color:var(--gold2);line-height:1}
 #won{display:none;margin:10px auto 4px;max-width:320px;background:#3fbf8f22;border:2px dashed #3fbf8f;border-radius:14px;padding:10px;font-weight:800}
 .pts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:12px}
@@ -392,7 +398,7 @@ a.btn[href="#seat"],h2#seat,h2#seat+p.sub,h2#seat+p.sub+.seat,#obar,#sheet,.add,
     <button type="button" class="gbtn" id="sndb" style="top:8px;right:8px" aria-label="Mute all sound">🔊</button>
     <button type="button" class="gbtn wbtn" id="wbtn" style="display:none" aria-label="Switch guns"></button>
     <button type="button" class="gbtn bbtn rdy" id="bbtn" style="display:none" aria-label="Speed boost"><i>⚡</i><b>BOOST</b></button></div>
-  <div id="over">
+  <div id="over" data-scroll-ok>
     <div class="sub" id="rank">Flight complete</div>
     <div id="final">0 pts</div>
     <div id="won"></div>
@@ -2687,7 +2693,7 @@ function frame(now){
   cx.restore();
   if(!G.running&&!(ATT&&!G.over)){ cx.fillStyle="rgba(5,8,26,.55)"; cx.fillRect(0,0,W,H); cx.textAlign="center"; cx.textBaseline="middle";
     cx.fillStyle="#efe4c9"; cx.font="italic 900 40px 'Playfair Display',Georgia,serif"; cx.fillText(G.over?(G.won?T("Mission complete"):G.landed?T("Landed at LAX"):T("Flight over")):T("Melody Approach"),W/2,H/2-46);
-    cx.fillStyle="#f0d375"; cx.font="800 22px Barlow,system-ui"; cx.fillText(T("TAP TO FLY"),W/2,H/2+4);
+    cx.fillStyle="#f0d375"; cx.font="800 22px Barlow,system-ui"; cx.fillText(G.over?T("✈️ FLY AGAIN: TAP THE BUTTON"):T("TAP TO FLY"),W/2,H/2+4);
     cx.fillStyle="#c9d2ee"; cx.font="600 14px Barlow,system-ui"; cx.fillText(CALM?T("5 scenic legs · catch the food · land at LAX"):MODE==="survival"?T("Survival · how long can you last?"):T("10 levels · 6 bosses · land back at LAX"),W/2,H/2+34); }
   if(G.running){ hud(); if(!G.dying&&((G.touched&&G.roll<0.06)||(G.home&&G.t<-9000)||(G.vs&&VS&&G.el>=VS.ms))) end(); }
   var F1=performance.now(); if(window.__M3PT) __M3PT.game2d=(__M3PT.game2d||0)+(F1-F0); if(R3&&M3.render) M3.render(now,dt,spd); if(F1-F0>12&&window.__M3SPK&&__M3SPK.length<60) __M3SPK.push({at:(now/1000).toFixed(1),game2d:+(F1-F0).toFixed(1)});   // the WebGL world under this overlay, from the same state this frame just stepped
@@ -2718,9 +2724,11 @@ var M3=window.__M3={render:null,NL:function(){ return NL(); },zoneId:function(){
 /* End of a flight → Melody Rewards points (window.SSAI_REWARDS.game, via crm.js SSAI_GAMEPTS): 1 point per 100 score,
    at most 50 game points a day. No prizes, no codes, no discounts from the game. Guests can play first: their points are
    held on this phone for the day and saved when they tap "Join to save your N points". */
+var LR={id:0,mode:"campaign",score:0,surv:0,debug:1};   // the flight that just ended: posting reads this, never the live G (a new flight can't wipe it)
 function end(){
   if(G.vs) return vsEnd();
-  $("post").style.display="";
+  $("post").style.display=""; $("post").classList.remove("saved"); $("bmsg").textContent="";
+  LR={id:G.runId,mode:G.mode,score:G.score,surv:G.surv,debug:!!G.debug};
   G.running=false; G.over=true; G.landed=!!G.touched; hud();
   if(G.won) radio("Smooth landing! Welcome to Melody Bar & Grill.",{tone:"win",ms:3600});
   var sv=G.mode==="survival", b=best(), bs=0; try{ bs=+localStorage.getItem("melody-best-surv")||0; }catch(e){}
@@ -2743,7 +2751,8 @@ function end(){
     if(r.pts||!r.saved) paint(); else { won.innerHTML="⭐ Today's game limit is reached ("+cap+" points a day)"+line("Keep flying for fun and the weekly board."); won.style.display="block"; } }
   if(window.SSAI_INTERIM&&!G.debug){ var ex=document.createElement("div"); ex.innerHTML=SSAI_INTERIM.explainerHTML(1); var old=$("over").querySelector(".ir-endx"); if(old) old.remove(); ex.className="ir-endx"; $("won").insertAdjacentElement("afterend",ex); }
   if(window.ReviewEgg) ReviewEgg.endCard($("over"),$("post"));
-  $("over").classList.add("on");
+  $("over").classList.add("on"); $("over").scrollTop=0; G.overAt=performance.now();
+  autoSave();
   // PLAY FIRST, CLAIM AFTER (demo/claimscore.js): a guest's rank on this week's board + the "save your score" sheet (same SSAI_GATE
   // "score" sheet as Post my score). Saving posts this flight with the same postScore() and saves the held Rewards points.
   if(window.SSAI_CLAIM&&!G.debug) SSAI_CLAIM.show({key:sv?BGAME_S:BGAME,score:sv?Math.floor(G.surv/1000):G.score,unit:sv?"time":"",
@@ -2766,24 +2775,38 @@ function loadBoard(){ $("bweek").textContent="Week of "+wkey(); var tab=BTAB, sv
 loadBoard(); setInterval(loadBoard,60000);
 try{ var sv=JSON.parse(localStorage.getItem("melody-board")||"{}"); if(sv.n) $("bn").value=sv.n; if(sv.ig) $("big").value="@"+sv.ig; }catch(e){}
 $("bpost").addEventListener("click",function(){
-  if(!G.score&&!G.surv){ $("bmsg").textContent="Fly a round first."; return; }
-  if(G.debug){ $("bmsg").textContent="Test-mode flights don't go on the board."; return; }
-  if(G.posted===G.runId){ $("bmsg").textContent="This flight is already on the board."; return; }
+  if(!LR.score&&!LR.surv){ $("bmsg").textContent="Fly a round first."; return; }
+  if(LR.debug){ $("bmsg").textContent="Test-mode flights don't go on the board."; return; }
+  if(G.posted===LR.id){ $("bmsg").textContent="This flight is already on the board."; return; }
   // posting a score needs a phone or email on file (members skip straight to posting)
   (window.SSAI_GATE||function(r,cb){ cb(); })("score",function(m){ if(m&&!$("bn").value.trim()) $("bn").value=m.name.split(" ")[0]; postScore(); });
 });
-function postScore(){
+function postScore(auto){
   var n=$("bn").value.trim().replace(/[^\w .\-]/g,"").slice(0,16), ig=$("big").value.trim().replace(/^@/,"").replace(/[^A-Za-z0-9._]/g,"").slice(0,30);
   if(!n){ $("bmsg").textContent="Add a name for the board."; return; }
-  var sv=G.mode==="survival", sc=sv?Math.floor(G.surv/1000):G.score;
-  if(!sc||G.debug){ $("bmsg").textContent="Fly a round first."; return; }
-  if(G.posted===G.runId){ $("bmsg").textContent="This flight is already on the board."; return; }
-  $("bmsg").textContent="Posting…";
-  fetch(BAPI,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({game:sv?BGAME_S:BGAME,name:n,ig:ig,score:sc,week:wkey()})}).then(function(r){return r.json();}).then(function(j){
-    if(!j.ok){ $("bmsg").textContent=j.error==="name not allowed"?"Pick a different name.":"Couldn't post that one. Try again."; return; }
-    G.posted=G.runId; try{ localStorage.setItem("melody-board",JSON.stringify({n:n,ig:ig})); }catch(e){}
-    $("bmsg").innerHTML="✅ You're on the "+(sv?"Survival":"Campaign")+" board! "+(ig?"People can follow <b>@"+esc(ig)+"</b>.":""); BTAB=sv?"s":"c"; loadBoard(); buzz(20);
-  }).catch(function(){ $("bmsg").textContent="No connection. Try again in a sec."; });
+  var r=LR, sv=r.mode==="survival", sc=sv?Math.floor(r.surv/1000):r.score;
+  if(!sc||r.debug){ $("bmsg").textContent="Fly a round first."; return; }
+  if(G.posted===r.id){ $("bmsg").textContent="This flight is already on the board."; return; }
+  $("bmsg").textContent=auto?"Saving your score…":"Posting…";
+  fetch(BAPI,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({game:sv?BGAME_S:BGAME,name:n,ig:ig,score:sc,week:wkey()})}).then(function(x){return x.json();}).then(function(j){
+    if(!j.ok){ $("post").classList.remove("saved"); $("bmsg").textContent=j.error==="name not allowed"?"Pick a different name, then tap Post my score.":"Couldn't post that one. Tap Post my score to try again."; return; }
+    G.posted=r.id; wkBest(sv,sc); try{ localStorage.setItem("melody-board",JSON.stringify({n:n,ig:ig})); }catch(e){}
+    if(LR.id===r.id) $("post").classList.add("saved");
+    $("bmsg").innerHTML="✅ "+(auto?"Saved automatically: ":"")+"you're on the "+(sv?"Survival":"Campaign")+" board as <b>"+esc(n)+"</b>! "+(ig?"People can follow <b>@"+esc(ig)+"</b>.":""); BTAB=sv?"s":"c"; loadBoard(); buzz(20);
+  }).catch(function(){ $("post").classList.remove("saved"); $("bmsg").textContent=auto?"No connection, so your score isn't on the board yet. Tap Post my score to try again.":"No connection. Try again in a sec."; });
+}
+/* members: the score saves itself the moment the flight ends (Antidote 2026-11-30: "as soon as you finish the match your score is
+   saved"). Their points already save in end(); this puts the flight on the weekly board under their first name when it beats their
+   best posted this week on this phone, so the board shows each member's best instead of every flight. Guests get the claim card. */
+function wkBest(sv,sc){ var wb={}; try{ wb=JSON.parse(localStorage.getItem("melody-wkbest")||"{}"); }catch(e){} if(wb.week!==wkey()) wb={week:wkey()};
+  var k=sv?"s":"c"; if(sc!=null){ wb[k]=Math.max(+wb[k]||0,sc); try{ localStorage.setItem("melody-wkbest",JSON.stringify(wb)); }catch(e){} } return +wb[k]||0; }
+function autoSave(){
+  var m=window.SSAI_GATE&&SSAI_GATE.member&&SSAI_GATE.member(), r=LR, sv=r.mode==="survival", sc=sv?Math.floor(r.surv/1000):r.score;
+  if(!m||r.debug||!sc) return;
+  if(!$("bn").value.trim()) $("bn").value=String(m.name||"").trim().split(" ")[0].replace(/[^\w .\-]/g,"").slice(0,16);
+  var wb=wkBest(sv);
+  if(sc<=wb){ $("post").classList.add("saved"); $("bmsg").innerHTML="✅ Saved. Your best this week, <b>"+(sv?mmss(wb*1000):wb.toLocaleString())+"</b>, is already on the "+(sv?"Survival":"Campaign")+" board."; return; }
+  postScore(true);
 }
 // weekly board = bragging rights only (no champion prize since Christian's 2026-10 feedback)
 function alertBox(t){ var d=document.createElement("div"); d.className="ok"; d.style.cssText="position:fixed;left:12px;right:12px;top:12px;z-index:80;max-width:520px;margin:0 auto;background:#1a0a0c;box-shadow:0 10px 40px #000a"; d.innerHTML='<b>'+esc(t)+'</b>'; document.body.appendChild(d); setTimeout(function(){ d.remove(); },7000); }
@@ -2827,7 +2850,8 @@ function fieldRect(){ var r=cv.getBoundingClientRect(), k=Math.min(r.width/W,r.h
 function aim(e,first){ var r=fieldRect(), x=(e.clientX-r.left)/r.k, y=(e.clientY-r.top)/r.k, off=e.pointerType==="mouse"?0:-70;
   if(CH){ if(first||!drag.a) drag.a={x:x,y:y,tx:G.x,ta:G.alt3}; var a=drag.a; G.tx=Math.max(30,Math.min(W-30,a.tx+(x-a.x)*1.5)); G.ta=Math.max(ALT_LO,Math.min(ALT_HI,a.ta+(a.y-y)*1.15)); G.ty=H-130; return; }   // chase view: drag sideways to steer, up/down to climb/dive (relative: the camera follows you)
   G.tx=Math.max(30,Math.min(W-30,x)); G.ty=Math.max(H*.32,Math.min(H-50,y+off)); }
-cv.addEventListener("pointerdown",function(e){ e.preventDefault(); SND.unlock(); if(!G.running){ replay(); return; }
+cv.addEventListener("pointerdown",function(e){ e.preventDefault(); SND.unlock();
+  if(!G.running){ if(G.over){ var a=$("again"); a.classList.remove("nudge"); void a.offsetWidth; a.classList.add("nudge"); return; } replay(); return; }   // after a flight a stray tap must not wipe the score: only ✈️ Fly again starts the next one
   drag={id:e.pointerId}; CTL.mode="ptr"; aim(e,true); try{ cv.setPointerCapture(e.pointerId); }catch(x){} });
 cv.addEventListener("pointermove",function(e){ if(!drag||!G.running||e.pointerId!==drag.id) return; e.preventDefault(); aim(e); });
 ["pointerup","pointercancel","lostpointercapture"].forEach(function(t){ cv.addEventListener(t,function(e){ if(drag&&e.pointerId===drag.id) drag=null; }); });

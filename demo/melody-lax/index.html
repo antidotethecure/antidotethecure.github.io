@@ -2727,7 +2727,7 @@ var M3=window.__M3={render:null,NL:function(){ return NL(); },zoneId:function(){
 var LR={id:0,mode:"campaign",score:0,surv:0,debug:1};   // the flight that just ended: posting reads this, never the live G (a new flight can't wipe it)
 function end(){
   if(G.vs) return vsEnd();
-  $("post").style.display=""; $("post").classList.remove("saved"); $("bmsg").textContent="";
+  $("post").style.display=""; $("post").classList.remove("saved"); $("bmsg").textContent=""; postTop(false);
   LR={id:G.runId,mode:G.mode,score:G.score,surv:G.surv,debug:!!G.debug};
   G.running=false; G.over=true; G.landed=!!G.touched; hud();
   if(G.won) radio("Smooth landing! Welcome to Melody Bar & Grill.",{tone:"win",ms:3600});
@@ -2789,15 +2789,16 @@ function postScore(auto){
   if(G.posted===r.id){ $("bmsg").textContent="This flight is already on the board."; return; }
   $("bmsg").textContent=auto?"Saving your score…":"Posting…";
   fetch(BAPI,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({game:sv?BGAME_S:BGAME,name:n,ig:ig,score:sc,week:wkey()})}).then(function(x){return x.json();}).then(function(j){
-    if(!j.ok){ $("post").classList.remove("saved"); $("bmsg").textContent=j.error==="name not allowed"?"Pick a different name, then tap Post my score.":"Couldn't post that one. Tap Post my score to try again."; return; }
+    if(!j.ok){ $("post").classList.remove("saved"); postTop(true); $("bmsg").textContent=j.error==="name not allowed"?"Pick a different name, then tap Post my score.":"Couldn't post that one. Tap Post my score to try again."; return; }
     G.posted=r.id; wkBest(sv,sc); try{ localStorage.setItem("melody-board",JSON.stringify({n:n,ig:ig})); }catch(e){}
-    if(LR.id===r.id) $("post").classList.add("saved");
+    if(LR.id===r.id){ $("post").classList.add("saved"); postTop(true); }
     $("bmsg").innerHTML="✅ "+(auto?"Saved automatically: ":"")+"you're on the "+(sv?"Survival":"Campaign")+" board as <b>"+esc(n)+"</b>! "+(ig?"People can follow <b>@"+esc(ig)+"</b>.":""); BTAB=sv?"s":"c"; loadBoard(); buzz(20);
-  }).catch(function(){ $("post").classList.remove("saved"); $("bmsg").textContent=auto?"No connection, so your score isn't on the board yet. Tap Post my score to try again.":"No connection. Try again in a sec."; });
+  }).catch(function(){ $("post").classList.remove("saved"); if(auto) postTop(true); $("bmsg").textContent=auto?"No connection, so your score isn't on the board yet. Tap Post my score to try again.":"No connection. Try again in a sec."; });
 }
 /* members: the score saves itself the moment the flight ends (Antidote 2026-11-30: "as soon as you finish the match your score is
    saved"). Their points already save in end(); this puts the flight on the weekly board under their first name when it beats their
    best posted this week on this phone, so the board shows each member's best instead of every flight. Guests get the claim card. */
+function postTop(on){ var p=$("post"), ov=$("over"); if(on){ if(p.previousElementSibling!==$("final")) $("final").insertAdjacentElement("afterend",p); } else { var b=ov.querySelector(".btns"); if(b&&p.nextElementSibling!==b) ov.insertBefore(p,b); } }   // a saved score shows right under the score
 function wkBest(sv,sc){ var wb={}; try{ wb=JSON.parse(localStorage.getItem("melody-wkbest")||"{}"); }catch(e){} if(wb.week!==wkey()) wb={week:wkey()};
   var k=sv?"s":"c"; if(sc!=null){ wb[k]=Math.max(+wb[k]||0,sc); try{ localStorage.setItem("melody-wkbest",JSON.stringify(wb)); }catch(e){} } return +wb[k]||0; }
 function autoSave(){
@@ -2805,7 +2806,7 @@ function autoSave(){
   if(!m||r.debug||!sc) return;
   if(!$("bn").value.trim()) $("bn").value=String(m.name||"").trim().split(" ")[0].replace(/[^\w .\-]/g,"").slice(0,16);
   var wb=wkBest(sv);
-  if(sc<=wb){ $("post").classList.add("saved"); $("bmsg").innerHTML="✅ Saved. Your best this week, <b>"+(sv?mmss(wb*1000):wb.toLocaleString())+"</b>, is already on the "+(sv?"Survival":"Campaign")+" board."; return; }
+  if(sc<=wb){ $("post").classList.add("saved"); postTop(true); $("bmsg").innerHTML="✅ Saved. Your best this week, <b>"+(sv?mmss(wb*1000):wb.toLocaleString())+"</b>, is already on the "+(sv?"Survival":"Campaign")+" board."; return; }
   postScore(true);
 }
 // weekly board = bragging rights only (no champion prize since Christian's 2026-10 feedback)

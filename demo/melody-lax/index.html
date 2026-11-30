@@ -378,16 +378,16 @@ a.btn[href="#seat"],h2#seat,h2#seat+p.sub,h2#seat+p.sub+.seat,#obar,#sheet,.add,
 
 <div class="msec" id="sec-referral" data-tab="referral">
 <section id="refcard" aria-label="Refer a friend">
-  <h3>🤝 Refer a friend, get <b><span data-rf="referral">100</span> points</b></h3>
+  <h3>🤝 Refer a friend, get <b><span data-rf="both">200</span> points</b></h3>
   <ol>
     <li>Join Melody Rewards. It's free and you get <span data-rf="join">100</span> welcome points.</li>
     <li>Tap <b>Text a friend</b> on your member card to send your invite link.</li>
-    <li>Your friend joins with your code and comes in. You get <b>+<span data-rf="referral">100</span> points</b>, and they get <span data-rf="join">100</span> welcome points too.</li>
+    <li>Your friend joins with your code: you get <b>+<span data-rf="referralJoin">100</span> points</b> right away, then <b>+<span data-rf="referral">100</span> more</b> the first time they use their account. They get <span data-rf="join">100</span> welcome points too.</li>
   </ol>
   <a class="btn hot" href="#crm-join" id="refgo">📲 Get my invite link</a>
-  <small>Points pay once per friend, after their first visit.</small>
+  <small>Once per friend. Your points show up the next time you open Melody.</small>
 </section>
-<script>(function(){ var R=window.SSAI_REWARDS||{}; [].forEach.call(document.querySelectorAll("#refcard [data-rf]"),function(n){ var v=R[n.getAttribute("data-rf")]; if(v) n.textContent=v; });
+<script>(function(){ var R=window.SSAI_REWARDS||{}; [].forEach.call(document.querySelectorAll("#refcard [data-rf]"),function(n){ var k=n.getAttribute("data-rf"), v=k==="both"?(+R.referralJoin||0)+(+R.referral||0):R[k]; if(v) n.textContent=v; });
   /* members land on their "Invite friends" box (Text a friend / Copy link); everyone else lands on the join form */
   document.getElementById("refgo").addEventListener("click",function(e){ var b=document.getElementById("crm-ref"); if(b){ e.preventDefault(); b.scrollIntoView({behavior:"smooth",block:"center"}); } }); })();</script>
 </div>

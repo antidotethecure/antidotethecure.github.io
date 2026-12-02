@@ -126,6 +126,19 @@
     ".vv-claim{text-align:center;border:2px dashed var(--vv-acc);border-radius:14px;padding:12px;margin-top:10px}.vv-claim .code{font:900 30px ui-monospace,monospace;letter-spacing:.08em;color:var(--vv-acc2);margin:6px 0}" +
     ".vv-fine{color:var(--vv-dim);font-size:12px;line-height:1.45;margin:8px 0 0}" +
     ".vv-msg{min-height:18px;font-size:13px;color:var(--vv-acc2);margin-top:8px}" +
+    ".vv-on{margin:0 0 12px}.vv-onh{display:flex;align-items:center;gap:8px;font:800 13px var(--vv-body)}.vv-onh .s{color:var(--vv-dim);font-weight:700;font-size:12px}" +
+    ".vv-ppl{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}.vv-ppl::-webkit-scrollbar{display:none}" +
+    ".vv-p{appearance:none;flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:66px;padding:4px 2px;border:0;background:#0000;color:var(--vv-ink);cursor:pointer;font:700 11px var(--vv-body)}" +
+    ".vv-p:disabled{cursor:default}.vv-p .nm{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vv-p .st{color:var(--vv-dim);font-size:10px}" +
+    ".vv-av{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:900 19px var(--vv-body);color:#fff;border:2px solid var(--vv-edge)}" +
+    ".vv-av:after{content:'';position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;background:var(--vv-go);border:2px solid var(--vv-bg)}.vv-p.busy .vv-av:after{background:var(--vv-acc)}" +
+    ".vv-p.me .vv-av{border-color:var(--vv-acc)}.vv-p.sel .vv-av{outline:3px solid var(--vv-acc2);outline-offset:2px}.vv-p:focus-visible{outline:3px solid var(--vv-acc2);border-radius:12px}" +
+    ".vv-ask{background:var(--vv-panel);border:1px solid var(--vv-acc);border-radius:14px;padding:10px 12px;margin-top:6px;font-size:14px}" +
+    ".vv-cav{display:inline-flex;margin-left:2px}.vv-cav .vv-av{width:24px;height:24px;font-size:11px;margin-left:-6px;border-width:1px}.vv-cav .vv-av:after{display:none}" +
+    "#vv-inv{position:fixed;left:12px;right:12px;top:max(12px,env(safe-area-inset-top));z-index:2147483640;max-width:520px;margin:0 auto;padding:14px;border-radius:16px;background:var(--vv-panel);border:2px solid var(--vv-acc);color:var(--vv-ink);font:700 15px var(--vv-body);box-shadow:0 14px 50px #000c;display:none}" +
+    "#vv-inv.on{display:block;animation:vvin .25s ease-out}#vv-inv .vv-row{margin-top:10px}#vv-inv .t{color:var(--vv-dim);font-size:12px;font-variant-numeric:tabular-nums}" +
+    "@keyframes vvin{from{transform:translateY(-20px);opacity:0}to{transform:none;opacity:1}}" +
+    "@media (prefers-reduced-motion:reduce){#vv-inv.on{animation:none}}" +
     "@media (prefers-reduced-motion:reduce){.vv-dot{animation:none}.vv-float{animation-duration:.01s}}";
   D.head.appendChild(css);
 
@@ -215,11 +228,14 @@
     if (m.t === "pong") { var t0 = +String(m.c || "").slice(1); if (t0) setOff(m.now, t0, Date.now()); return; }
     if (m.t === "ack") { var f = acks[m.c]; if (f) { delete acks[m.c]; f(m.r || { ok: false }); } return; }
     if (m.t === "react") { floatReact(m.e, m.n); return; }
-    if (m.t === "match") { gotMatch(m.m); return; }
+    if (m.t === "match") { pickFor = null; showInvite(null); gotMatch(m.m); return; }
+    if (m.t === "invite") { showInvite(m.inv); return; }
+    if (m.t === "invite-no") { toast("🙅 " + (m.n || "They") + " said not right now."); return; }
     if (m.t === "state") {
       if (!offOk && m.now) { off = m.now - Date.now(); }
       S = m;
       if (m.match) gotMatch(m.match);
+      showInvite(((m.invites || []).filter(function (i) { return !i.mine; }))[0] || null);
       listeners.forEach(function (f) { try { f(m); } catch (e) {} });
       render();
     }
@@ -229,7 +245,7 @@
     if (wantLive) return;
     var t0 = Date.now();
     fetch(API + "/state?slug=" + encodeURIComponent(SLUG) + "&dev=" + encodeURIComponent(DEV), { cache: "no-store" }).then(function (r) { return r.json(); })
-      .then(function (j) { if (j && j.t === "state" && !wantLive) { setOff(j.now, t0, Date.now()); S = j; renderCard(); } }).catch(function () { renderCard(true); });
+      .then(function (j) { if (j && j.t === "state" && !wantLive) { setOff(j.now, t0, Date.now()); S = j; renderCard(); if (C.online !== false) connect(); } }).catch(function () { renderCard(true); });
   }
 
   /* ---------------- presence ---------------- */
@@ -285,10 +301,18 @@
     var row = $("#vv-cardrow", card);
     if (offline && !S) { row.innerHTML = '<span class="vv-chip"><i class="vv-dot off"></i> Lobby offline right now</span>'; return; }
     if (!S) return;
-    var e = nextEvent(), h = '<span class="vv-chip"><i class="vv-dot"></i> ' + fmt(S.here) + ' here now</span>';
+    var e = nextEvent(), ppl = (S.people || []).filter(function (p) { return !p.me; }), h = '<button type="button" class="vv-chip" data-open style="cursor:pointer"><i class="vv-dot"></i> ' + onlineLine() +
+      (ppl.length ? ' <span class="vv-cav" aria-hidden="true">' + ppl.slice(0, 4).map(function (p) { return avHTML(p); }).join("") + '</span>' : '') + '</button>';
     if (S.live) h += '<span class="vv-chip">🔴 LIVE: ' + esc(S.live.title) + ' · ' + mmss(S.live.endsAt - now()) + '</span>';
     else if (e) h += '<span class="vv-chip">⏱️ ' + esc(e.title) + ' · ' + (e.status === "open" ? 'join now · starts in ' : 'in ') + until(e.startsAt - now()) + '</span>';
     row.innerHTML = h;
+    var ob = $("[data-open]", row); if (ob) ob.onclick = function () { open(); };
+  }
+  function onlineLine() { var n = S ? S.here || 0 : 0; return fmt(n) + (n === 1 ? " player" : " players") + " online"; }
+  var AVC = ["#a33645", "#2e6fd1", "#3f9f6f", "#b06a1f", "#7a4bc2", "#c2427e", "#2f8f9a", "#8a7a2a"];
+  function avHTML(p) {
+    var n = String(p.n || "?"), c = 0; for (var i = 0; i < n.length; i++) c = (c * 31 + n.charCodeAt(i)) % 997;
+    return '<span class="vv-av" style="background:' + AVC[c % AVC.length] + '">' + esc(n.replace(/^player\s+/i, "").charAt(0).toUpperCase() || "?") + '</span>';
   }
 
   /* ---------------- UI: lobby sheet ---------------- */
@@ -344,6 +368,55 @@
       '<div class="vv-row" style="margin-top:8px"><button type="button" class="vv-btn alt" data-a="geo">📍 Use my location</button></div>' +
       '<form class="vv-codein" data-f="code"><input inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0000" aria-label="4-digit code from the bar TV" autocomplete="off"><button type="submit" class="vv-btn alt" data-a="code">Enter TV code</button></form>' +
       '<p class="vv-fine">📷 Or scan the QR on the bar TV or your table with your camera. Location is checked once, when you tap, and isn\'t stored.</p></div>';
+  }
+  /* ---------------- who's online + 1-on-1 challenges ---------------- */
+  var pickFor = null;   // {id, n} while choosing a game for someone
+  var CH = [["duel", "🛩️ Sky Duel"], ["race", "🏃 Menu Dash"]].filter(function (g) { return GAMES.indexOf(g[0]) >= 0; });
+  function gameName(g) { return g === "race" ? "Menu Dash race" : "Sky Duel"; }
+  function peopleHTML() {
+    if (!S || !S.people) return "";
+    var P = S.people, others = P.filter(function (p) { return !p.me; }), sent = (S.invites || []).filter(function (i) { return i.mine; })[0];
+    if (pickFor && !others.some(function (p) { return p.id === pickFor.id; })) pickFor = null;
+    var h = '<div class="vv-on" aria-label="Players online"><div class="vv-onh"><i class="vv-dot"></i>' + onlineLine() +
+      (others.length && CH.length ? '<span class="s">· tap someone to challenge</span>' : '') + '</div><div class="vv-ppl">' +
+      P.map(function (p) {
+        var cls = "vv-p" + (p.me ? " me" : "") + (p.busy ? " busy" : "") + (pickFor && pickFor.id === p.id ? " sel" : "");
+        var dis = p.me || p.busy || !CH.length;
+        return '<button type="button" class="' + cls + '"' + (dis ? ' disabled' : ' data-a="pp" data-id="' + esc(p.id) + '" data-n="' + esc(p.n) + '"') +
+          ' aria-label="' + esc(p.n) + (p.me ? " (you)" : p.busy ? ", in a game" : ", challenge") + '">' + avHTML(p) +
+          '<span class="nm">' + esc(p.n) + (p.v ? ' ✅' : '') + '</span><span class="st">' + (p.me ? "you" : p.busy ? "in a game" : "online") + '</span></button>';
+      }).join("") + '</div>';
+    if (sent) h += '<div class="vv-ask">⏳ Waiting for <b>' + esc(sent.n) + '</b> to answer your ' + gameName(sent.game) + ' challenge · <span data-cd="' + sent.until + '">' + until(sent.until - now()) + '</span>' +
+      '<div class="vv-row" style="margin-top:8px"><button type="button" class="vv-btn alt" data-a="uninv">Cancel</button></div></div>';
+    else if (pickFor) h += '<div class="vv-ask">Challenge <b>' + esc(pickFor.n) + '</b> to:<div class="vv-row" style="margin-top:8px">' +
+      CH.map(function (g) { return '<button type="button" class="vv-btn" data-a="inv" data-g="' + g[0] + '">' + g[1] + '</button>'; }).join("") +
+      '<button type="button" class="vv-btn alt" data-a="unpick">Cancel</button></div></div>';
+    else if (!others.length) h += '<p class="vv-fine" style="margin-top:2px">Nobody else has the app open right now. Tell your table to scan the QR.</p>';
+    return h + '</div>';
+  }
+  // incoming challenge: a banner over whatever screen they're on (the lobby doesn't need to be open)
+  var invEl = null, invId = "";
+  function showInvite(inv) {
+    if (inv && inv.until < now()) inv = null;
+    if (!inv) { if (invEl) invEl.classList.remove("on"); invId = ""; return; }
+    if (!invEl) {
+      invEl = el('<div id="vv-inv" role="alertdialog" aria-live="assertive" aria-labelledby="vv-invt"></div>');
+      D.body.appendChild(invEl);
+      invEl.addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-yes]"); if (!b) return;
+        var yes = b.getAttribute("data-yes") === "1", id = invId;
+        if (yes && !isKid() && !nick()) { open("battle"); say("Add a name for the board first, then accept."); return; }
+        if (yes) unlockAudio();
+        showInvite(null);
+        act({ t: "answer", id: id, yes: yes }).then(function (r) { if (!r.ok) toast(r.error || "That challenge expired."); });
+      });
+    }
+    if (invId === inv.id && invEl.classList.contains("on")) return;   // same challenge: don't redraw under their thumb
+    invId = inv.id; buzz([40, 60, 40]);
+    invEl.innerHTML = '<div id="vv-invt">⚔️ <b>' + esc(inv.n) + '</b> wants a ' + gameName(inv.game) + ' with you!</div>' +
+      '<div class="t">' + esc(NAME) + ' · answer in <span data-cd="' + inv.until + '">' + until(inv.until - now()) + '</span></div>' +
+      '<div class="vv-row"><button type="button" class="vv-btn go" data-yes="1">✅ Accept</button><button type="button" class="vv-btn alt" data-yes="0">No thanks</button></div>';
+    invEl.classList.add("on");
   }
   function nickHTML() {
     if (isKid()) return '<div class="vv-ok">🧒 Kid mode: you play other kids only, as <b>' + esc((S && S.me && S.me.nick) || "a fun nickname") + '</b>. No names, no chat.</div>';
@@ -437,13 +510,13 @@
     renderCard();
     if (!ov) return;
     var here = $("#vv-here", ov);
-    if (S) here.innerHTML = '<i class="vv-dot' + (wsOk || pollT ? "" : " off") + '"></i> ' + fmt(S.here) + ' here';
+    if (S) here.innerHTML = '<i class="vv-dot' + (wsOk || pollT ? "" : " off") + '"></i> ' + fmt(S.here) + ' online';
     [].forEach.call(ov.querySelectorAll(".vv-tab"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-t") === tab)); });
     if (!isOpen()) return;
     var body = $("#vv-body", ov), ae = D.activeElement, keepId = ae && ae.id, sel = ae && ae.selectionStart, typing = ae && ae.tagName === "INPUT" && body.contains(ae);
     if (typing) { var typed = ae.value; }
     var st = body.scrollTop;
-    body.innerHTML = tab === "picks" ? renderPicks() : tab === "live" ? renderLive() : renderBattle();
+    body.innerHTML = peopleHTML() + (tab === "picks" ? renderPicks() : tab === "live" ? renderLive() : renderBattle());
     body.scrollTop = st;
     if (typing) {
       var again = keepId ? D.getElementById(keepId) : body.querySelector(ae.closest("form.vv-codein") ? ".vv-codein input" : "input");
@@ -453,6 +526,7 @@
   // the countdowns tick without a re-render
   setInterval(function () {
     if (ov && isOpen()) [].forEach.call(ov.querySelectorAll("[data-cd]"), function (x) { x.textContent = until(+x.getAttribute("data-cd") - now()); });
+    if (invEl && invId) { var ic = $("[data-cd]", invEl); if (ic && +ic.getAttribute("data-cd") < now()) showInvite(null); else if (ic) ic.textContent = until(+ic.getAttribute("data-cd") - now()); }
     renderCard();
   }, 1000);
 
@@ -496,7 +570,21 @@
     }
     if (a === "queue") { if (!ensureNick()) return; unlockAudio(); var g = b.getAttribute("data-g"); act({ t: "queue", game: g, on: !(S && S.queue && S.queue[g] && S.queue[g].mine) }).then(function (r) { if (!r.ok) say(r.error); }); return; }
     if (a === "claim") { claim(b.getAttribute("data-ev")); return; }
+    if (a === "pp") {
+      if (!ensureNick()) return;
+      var who = { id: b.getAttribute("data-id"), n: b.getAttribute("data-n") };
+      if (CH.length === 1) { challenge(who, CH[0][0]); return; }
+      pickFor = pickFor && pickFor.id === who.id ? null : who; say(""); return;
+    }
+    if (a === "unpick") { pickFor = null; say(""); return; }
+    if (a === "inv") { if (pickFor) challenge(pickFor, b.getAttribute("data-g")); return; }
+    if (a === "uninv") { act({ t: "uninvite" }).then(function () { say("Challenge cancelled."); }); return; }
     if (a === "rejoin") { close(); focusGame(); return; }
+  }
+  function challenge(who, g) {
+    unlockAudio();
+    pickFor = null;
+    act({ t: "invite", to: who.id, game: g }).then(function (r) { say(r.ok ? "⚔️ Challenge sent to " + who.n + "." : r.error || "Couldn't send it."); if (r.ok) buzz(20); });
   }
   function ensureNick() {
     if (isKid() || nick()) return true;

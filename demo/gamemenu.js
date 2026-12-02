@@ -374,7 +374,7 @@
   function imgOf(it) { var s = it.img; if (typeof s === "function") { try { s = s(); } catch (e) { s = ""; } } return s; }
   function row(it) {
     var s = imgOf(it), ic = s ? '<img src="' + esc(s) + '" alt="" loading="lazy">' : esc(it.icon || "•");
-    var cls = it.bad ? "bad" : it.gold ? "gold" : "";
+    var cls = (it.bad ? "bad" : it.gold ? "gold" : "") + (it.glow ? " ptglow" : "");   // ptglow: the page's glowing-points style
     return '<div class="gm-r"><span class="gm-ic">' + ic + '</span><span class="gm-tx"><b>' + esc(T(it.name)) + "</b>" + (it.note ? "<small>" + esc(T(it.note)) + "</small>" : "") +
       "</span>" + (it.pts != null ? '<span class="gm-pt ' + cls + '">' + esc(T(it.pts)) + "</span>" : "") + "</div>";
   }

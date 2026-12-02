@@ -222,13 +222,14 @@
     EARN.checkin = 0; EARN.firstOrder = 0; EARN.instagram = { pts: 0, url: "" }; EARN.birthday = SIMPLE.birthday;
     var sr = SIMPLE.review || {};   // the one way-to-earn the simple program keeps, when the owner sets it (Melody, 2026-11-02)
     EARN.review = { pts: int0(sr.pts), platform: sr.platform || "app", url: sr.url || "" };
+    var sw = SIMPLE.watch || {}; EARN.watch = { pts: int0(sw.pts), secs: Math.max(30, +sw.secs || 60) };   // halftime review watch bonus (halftime.js)
     REF.join = int0(SIMPLE.referralJoin); REF.friend = 0; REF.first = SIMPLE.referral; REF.every = 0; REF.goal = 0; REF.gift = ""; REF.friendGift = "";
   }
   function reviewUrl() { var N = window.NEARBY, sp = N && N.spots && N.spots[0]; return EARN.review.url || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(NAME + (sp && sp.q ? " " + sp.q : "")); }
   var lastBonus = 0;   // bonus pts added by the last visit() call, for the toast
   // one-time bonus keys live in m.once (m.earned is the lifetime points NUMBER from addPts; older builds kept the keys in m.earned)
   function onceMap(m) { if (!m.once) m.once = (m.earned && typeof m.earned === "object") ? m.earned : {}; if (typeof m.earned === "object") m.earned = null; return m.once; }
-  function earnOnce(m, key, pts, why) { var o = onceMap(m); if (o[key] || !pts) return 0; o[key] = Date.now(); pts = addPts(m, pts, why, null, /^birthday/.test(key) || (key === "review" && SIMPLE && SIMPLE.review && SIMPLE.review.capFree)); tag(m, key.replace(/_\d+$/, "") + "_bonus"); return pts; }
+  function earnOnce(m, key, pts, why, free) { var o = onceMap(m); if (o[key] || !pts) return 0; o[key] = Date.now(); pts = addPts(m, pts, why, null, !!free || /^birthday/.test(key) || (key === "review" && SIMPLE && SIMPLE.review && SIMPLE.review.capFree)); tag(m, key.replace(/_\d+$/, "") + "_bonus"); return pts; }
   function tag(m, k) { m.ledger[0].k = k; (m.ec = m.ec || {})[k] = (m.ec[k] || 0) + 1;
     // bonus points (join, birthday, referral, spin, check-in…) go to the server ledger; game points and interim claims have their own events
     if (SIMPLE && API && !STAFF && m.id && !m.sample && m.ledger[0].pts > 0 && k !== "game_bonus" && /_bonus$|^referral_/.test(k))
@@ -508,6 +509,22 @@
   })();
   window.SSAI_REWARDS_REVIEW = function () { return openEarn("review"); };   // the Google reviews section's +points button (nearby.js)
   window.SSAI_REWARDS_REVIEWED = function () { var m = mine()[0]; return !!(m && onceMap(m).review); };   // nearby.js hides its +points banner once earned
+  /* REVIEW WATCH BONUS (Antidote, 2026-12-02): +watch.pts once per member for watching at least watch.secs of Antidote's food
+     review in the app (halftime.js counts real playing seconds; skipping ahead doesn't count). Outside the daily cap.
+     A guest who isn't a member yet keeps it on this phone (WKEY) until they join. */
+  var WKEY = KEY + "_watch";
+  function watchCredit(m) { var h = 0; try { h = localStorage.getItem(WKEY); localStorage.removeItem(WKEY); } catch (x) {} return h && EARN.watch && EARN.watch.pts ? earnOnce(m, "review_watch", EARN.watch.pts, "📺 Watched Antidote's food review", true) : 0; }
+  if (SIMPLE && EARN.watch.pts) window.SSAI_WATCH = {
+    pts: EARN.watch.pts, secs: EARN.watch.secs,
+    done: function () { var m = mine()[0]; return !!(m && onceMap(m).review_watch); },
+    credit: function () {   // → points added now, or 0 (held until they join / already earned)
+      var m = mine()[0];
+      if (!m) { try { localStorage.setItem(WKEY, "1"); } catch (x) {} return 0; }
+      var got = earnOnce(m, "review_watch", EARN.watch.pts, "📺 Watched Antidote's food review", true);
+      if (got) { put(m); drawJoin(); drawOwn(); } return got;
+    },
+    join: function (cb) { GATE_TXT.watch = ["Save your +" + EARN.watch.pts + " points", "Add your name and a phone or email to join " + NAME + " Rewards free. Your review points land right away.", "⭐ Save my points"]; return gate("watch", function (m) { var got = watchCredit(m); put(m); drawJoin(); drawOwn(); if (cb) cb(got); }); }
+  };
   window.SSAI_DRAW = function () { try { var m = mine()[0]; if (m) { delete m.drawDay; put(m); } } catch (x) {} dailyDraw(); };   // test hook
 
   // an order placed in the app (builder.js) earns points like a register order
@@ -662,7 +679,7 @@
         // rewards
         (WAL ? '<div class="crm-box"><h4>🏆 Use your points</h4>' + walTiers(me, "bar") + walTiers(me, "food") + '</div>' :
         '<div class="crm-box"><h4>🏆 Use your points</h4>' + TIERS.map(function (t, i) {
-          return '<div class="crm-tier"><span><b>' + t[0].toLocaleString() + '</b> pts · ' + e(t[1]) + '</span><button type="button" data-redeem="' + i + '"' + (pts >= t[0] ? '' : ' disabled') + '>' + (pts >= t[0] ? (INTERIM ? 'Use reward' : 'Redeem') : (t[0] - pts).toLocaleString() + ' to go') + '</button>' +
+          return '<div class="crm-tier"><span><b>' + t[0].toLocaleString() + '</b> pts · ' + e(t[1]) + '</span><button type="button" data-redeem="' + i + '"' + (pts >= t[0] ? '' : ' disabled') + '>' + (pts >= t[0] ? 'Redeem' : (t[0] - pts).toLocaleString() + ' to go') + '</button>' +
             '<span class="bar"><i style="width:' + Math.min(100, pts / t[0] * 100) + '%"></i></span></div>'; }).join("") +
           (me.redeem ? '<div class="crm-win" style="margin-top:10px"><b>' + e(me.redeem.t) + '</b><div class="code">' + e(me.redeem.c) + '</div><small>Show this code when you order. One reward a day.</small></div>' : '') + '</div>') +
         // referrals
@@ -826,6 +843,7 @@
       if (rc && SIMPLE) r.ledger.unshift({ ts: Date.now(), pts: 0, t: "🤝 Joined with " + (byName ? byName.split(" ")[0] + "'s" : "a friend's") + " code" + (REF.join ? ": they earn " + REF.join + " pts now and " + REF.first + " more when you first use your account" : ": they earn " + REF.first + " pts after your first visit") });
       else if (rc) { addPts(r, REF.friend, "🤝 Joined with " + (byName ? byName.split(" ")[0] + "'s" : "a friend's") + " code", null, true); tag(r, "referred_bonus");
         r.fgift = { t: REF.friendGift + " with your first order", c: "FRIEND-" + code4(4), ts: Date.now() }; r.ledger.unshift({ ts: Date.now(), pts: 0, t: "🎁 Friend gift: " + r.fgift.t }); }
+      if (SIMPLE) watchCredit(r);   // the review-watch bonus this guest unlocked before joining
       if (SIMPLE) gpCredit(r);   // game points this guest earned before joining (held on this phone, today only, within the daily cap)
       var pz = pending(); if (pz) { r.wins = [pz]; r.ledger.unshift({ ts: Date.now(), pts: 0, t: "🏆 Won " + pz.t + " in the game" }); try { localStorage.removeItem(PEND); } catch (x) {} }
       else if (MISSED) { r.wins = [{ t: MC.offer, c: "CALL-" + code4(4), ts: Date.now(), ttl: (MC.days || 7) * 864e5, k: "missed" }]; r.ledger.unshift({ ts: Date.now(), pts: 0, t: "📞 Sorry we missed your call: " + MC.offer }); r.src = "missed call"; }
@@ -1385,6 +1403,7 @@
       row("🎂", "Your birthday", "+" + EARN.birthday, "Once a year, on your birthday.", m && !(m.bday >= 0) ? B("bday", "🎂 Add my birthday") : "", ed["birthday_" + yr]) +
       row("🤝", "Refer a friend", "+" + (REF.join ? REF.join + " +" : "") + REF.first, REF.join ? "+" + REF.join + " when a friend joins with your code, +" + REF.first + " more the first time they use their account. Once per friend." : "Per friend who joins with your code and makes their first visit.", m ? B("ref", "📋 Copy my referral link") : "") +
       (revTop ? "" : reviewRow) +
+      (EARN.watch && EARN.watch.pts ? row("📺", "Watch Antidote's food review", "+" + EARN.watch.pts, "Watch at least " + Math.round(EARN.watch.secs / 60) + " minute of his " + e(NAME) + " review, at halftime in the game or right here. Once per member.", window.Halftime && Halftime.watchReview ? B("watch", "▶ Watch now", 1) : "", ed.review_watch) : "") +
       (C.game ? row("🎮", "Play " + e(C.game), "≤" + gp.dailyCap + "/day", "1 point per " + gp.perScore.toLocaleString() + " score, up to " + gp.dailyCap + " points a day" + (gp.ownCap ? ", fresh every day" : "") + ". You can play before you join; join to save them.", "") : "") +
       '<div class="crm-egoal" style="margin-top:10px"><span><b>Rewards</b></span><b></b></div>' + TIERS.map(function (t) { return '<div class="crm-egoal"><span>' + e(t[1]) + '</span><b>' + t[0].toLocaleString() + ' pts</b></div>'; }).join("")
       : row("📲", "Show your QR every visit", "+" + EARN.checkin, "+" + EARN.checkin + " once a day when staff scan your code, plus " + (WAL ? W.bar.per + " bar pts per $1 on drinks and " + W.food.per + " kitchen pts per $1 on food." : PER + " pts for every $1 you spend."), m ? B("qr", "📲 Show my QR", 1) : "") +
@@ -1416,6 +1435,7 @@
       if (b.hasAttribute("data-s")) { fb.querySelectorAll("[data-s]").forEach(function (x) { x.classList.toggle("on", +x.getAttribute("data-s") <= +b.getAttribute("data-s")); }); fb.setAttribute("data-v", b.getAttribute("data-s")); return; }
       if (a === "x") return close();
       if (a === "join") { close(); var f = join.querySelector("form"); join.scrollIntoView({ behavior: "smooth", block: "start" }); if (f) setTimeout(function () { try { f.elements.name.focus({ preventScroll: true }); } catch (x) {} }, 500); return; }
+      if (a === "watch") { close(); if (window.Halftime && Halftime.watchReview) Halftime.watchReview(); return; }
       if (!m) return;
       if (a === "visit") { close(); if (window.SSAI_INTERIM) SSAI_INTERIM.claim(); return; }
       if (a === "qr") { close(); drawJoin(true); var q = join.querySelector(".crm-qr"); if (q) q.scrollIntoView({ behavior: "smooth", block: "center" }); return; }

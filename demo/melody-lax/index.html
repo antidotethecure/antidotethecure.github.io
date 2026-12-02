@@ -53,7 +53,8 @@
    end screen and Just Landed all read from here. Proposed defaults until Christian / Sami approve them. */
 window.SSAI_REWARDS={
   perDollar:10,                       // points per $1 on eligible purchases (staff ring-up / Toast side)
-  join:100,                           // once, when a guest joins
+  /* LAUNCH DAY (Antidote, 2026-12-02): everyone who joins on Dec 2 (LA time) gets 500, then back to 100. Server cap is 500. */
+  join:new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles"}).format(new Date())==="2026-12-02"?500:100,   // once, when a guest joins
   birthday:250,                       // once a year, on their birthday
   /* REFERRALS (Antidote, 2026-11-29): +referralJoin to the code owner when a friend joins with their code, then +referral
      more the first time that friend uses their account (a visit, the game, a reward or any points beyond the join bonus).

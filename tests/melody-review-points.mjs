@@ -6,6 +6,7 @@
 import { chromium } from 'playwright-core';
 const b = await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const ctx = await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+await ctx.route(/script\.google(usercontent)?\.com/, r => { let d = {}; try { d = JSON.parse(r.request().postData() || "{}"); } catch (e) {} r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, code: d.code }) }); });   // never write test data to Christian's live backend
 const p = await ctx.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(String(e)));
 await p.goto((process.env.BASE||'http://localhost:8799')+'/demo/melody-lax/?season=off',{waitUntil:'load'});
 await p.waitForTimeout(3000);

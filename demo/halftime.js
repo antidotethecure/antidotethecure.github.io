@@ -117,7 +117,7 @@
     /* review-watch bonus (SSAI_WATCH from crm.js): glowing points, in-app player that counts real watch time */
     "@keyframes htglow{0%,100%{text-shadow:0 0 6px #ffd23f,0 0 14px rgba(255,210,63,.7),0 2px 3px #000}50%{text-shadow:0 0 12px #fff3b0,0 0 28px #ffd23f,0 0 44px rgba(255,170,0,.85),0 2px 3px #000}}" +
     ".ht-glow{color:#ffd23f!important;animation:htglow 1.6s ease-in-out infinite}" +
-    ".ht-earn{position:absolute;top:calc(48px + env(safe-area-inset-top));left:10px;right:10px;text-align:center;font:400 19px/1.15 Impact,'Arial Black',sans-serif;letter-spacing:1.5px;pointer-events:none}" +
+    ".ht-earn{position:absolute;top:calc(48px + env(safe-area-inset-top));left:10px;right:10px;text-align:center;font:400 16px/1.15 Impact,'Arial Black',sans-serif;letter-spacing:1.5px;pointer-events:none}" +
     ".ht-earn[hidden],.ht-ep[hidden]{display:none}.ht-ep{margin:-4px 0 0;max-width:320px;font-size:14px;font-weight:700;color:#fff}" +
     ".ht-yt{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;" +
     "background:radial-gradient(ellipse at 50% 30%,#1656eb,#05145c 75%);color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;text-align:center}" +

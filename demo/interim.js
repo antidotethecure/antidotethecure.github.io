@@ -32,7 +32,7 @@
   "use strict";
   var CRM = window.SSAI_CRM, R = window.SSAI_REWARDS || {};
   if (!CRM || R.mode !== "interim") return;
-  var I = { passMinutes: 10, codePrefix: "APP", logo: "img/logo.png", claimCap: 150, claimsPerDay: 1, claimDaysBack: 1, redeemsPerDay: 1, photoMaxPx: 900, api: "" };
+  var I = { holdDays: 3, passMinutes: 10, codePrefix: "APP", logo: "img/logo.png", claimCap: 150, claimsPerDay: 1, claimDaysBack: 1, redeemsPerDay: 1, photoMaxPx: 900, api: "" };
   for (var k in (R.interim || {})) I[k] = R.interim[k];
   var e = CRM.esc, NAME = CRM.name, PER = R.perDollar || 10, LKEY = CRM.key + "_interim";
   var TZ = "America/Los_Angeles";
@@ -86,6 +86,10 @@
     ".ir-card{margin:10px 0 0;padding:10px 12px;border-radius:14px;border:1px solid #25336A;background:#0B1330;font-size:13.5px}" +
     ".ir-card b{color:#FFD23F}.ir-card ol{margin:6px 0 4px;padding-left:20px}.ir-card li{margin:3px 0}" +
     ".ir-live{display:block;width:100%;margin-top:10px;padding:12px;border:0;border-radius:14px;background:linear-gradient(90deg,#3DDC97,#2ec4e6);color:#04211a;font:900 16px system-ui;cursor:pointer}" +
+    ".ir-mine{margin:12px 0 0;padding:12px;border-radius:16px;border:1.5px solid #FFD23F;background:#0B1330}.ir-mine h4{margin:0 0 4px;font:900 17px system-ui;color:#FFD23F}" +
+    ".ir-mr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px dashed #25336A}.ir-mr>div{flex:1;min-width:0}.ir-mr b{display:block;font-size:14.5px}.ir-mr small{display:block;font-size:12.5px;color:#C9D2EE}" +
+    ".ir-mr.used,.ir-mr.expired{opacity:.6}.ir-mr.saved small{color:#FFD23F}.ir-mr.live small{color:#3DDC97}" +
+    ".ir-use{flex:none;border:0;border-radius:12px;padding:10px 12px;background:#FFD23F;color:#1a1206;font:900 14px system-ui;cursor:pointer}.ir-use.live{background:#3DDC97;color:#04211a}" +
     /* the live pass */
     ".ir-pass{position:fixed;inset:0;z-index:2147483200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 18px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box;color:#fff;text-align:center;overflow:hidden;font-family:system-ui,-apple-system,sans-serif;" +
     "background:linear-gradient(120deg,#1b2a6b,#6b1b5e,#0f6b5c,#7a4a0b,#1b2a6b);background-size:400% 400%;animation:irbg 6s linear infinite}" +
@@ -121,11 +125,11 @@
   }
 
   // ================= REDEEM: show and tap =================
-  function memberRedeems(m, d) { return load().redeems.filter(function (r) { return r.member === m.id && day(r.ts) === d && r.status !== "void"; }); }
+  function memberRedeems(m, d) { return load().redeems.filter(function (r) { return r.member === m.id && day(r.at || r.ts) === d && (r.status === "live" || r.status === "used"); }); }
   function activePass() { var now = Date.now(), m = CRM.member(); return load().redeems.filter(function (r) { return m && r.member === m.id && r.status === "live" && r.exp > now; })[0] || null; }
   function sweep() {   // a pass past its 10 minutes is USED / EXPIRED for good
     var l = load(), now = Date.now(), ch = false;
-    l.redeems.forEach(function (r) { if (r.status === "live" && r.exp <= now) { r.status = "used"; ch = true; } });
+    l.redeems.forEach(function (r) { if (r.status === "live" && r.exp <= now) { r.status = "used"; ch = true; } if (r.status === "saved" && r.until <= now) { r.status = "expired"; ch = true; } });
     if (ch) store(l); return ch;
   }
   function tomorrowStr() { var d = new Date(Date.now() + 864e5); return d.toLocaleDateString([], { weekday: "long", month: "short", day: "numeric" }); }
@@ -135,33 +139,77 @@
       '<button type="button" class="ir-go" data-ir="x">OK</button>');
   }
   function markPrize(m) { if (m && CRM.pday) { m.pday = CRM.pday(); CRM.save(m); } }
+  /* MY REWARDS (Antidote, 2026-12-02): "Redeem" takes the points and saves the reward in My Rewards for holdDays (3) days.
+     At the restaurant the guest taps "Use now" and gets the one-time live pass for passMinutes (10). The one-reward-a-day
+     rule counts the day a pass is opened. An unused reward expires after holdDays with no points back. One saved reward at a time. */
+  function saved(m) { return load().redeems.filter(function (r) { return m && r.member === m.id && r.status === "saved" && r.until > Date.now(); }); }
+  function untilStr(t) { return new Date(t).toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
+  function leftStr(ms) { var h = Math.max(0, Math.floor(ms / 36e5)), d = Math.floor(h / 24); return d ? d + "d " + (h % 24) + "h left" : h ? h + "h left" : Math.max(1, Math.ceil(ms / 6e4)) + " min left"; }
   function redeem(i) {
     var m = CRM.member(), t = tier(i); if (!m || !t) return;
     sweep();
-    var live = activePass(); if (live) { openPass(live.code); return; }
+    var held = saved(m)[0];
+    if (held) { var hs = sheet('<h3>🎁 ' + e(held.reward) + ' is waiting</h3><p>You already have a reward saved in <b>My Rewards</b>. Use it first (good until ' + e(untilStr(held.until)) + '), then redeem the next one.</p>' +
+      '<button type="button" class="ir-go" data-ir="mine">🎁 Open My Rewards</button><button type="button" class="ir-x" data-ir="x">OK</button>');
+      hs.querySelector("[data-ir=mine]").onclick = function () { hs.remove(); showMine(); }; return; }
     if ((m.stars || 0) < t.pts) { CRM.toast("You need " + (t.pts - (m.stars || 0)).toLocaleString() + " more points"); return; }
+    var ov = sheet('<h3>Redeem ' + e(t.name) + '?</h3>' +
+      '<p style="font-size:16px"><b>' + t.pts.toLocaleString() + ' points come off now.</b> Your reward goes to <b>My Rewards</b>, where it waits ' + I.holdDays + ' days.</p>' +
+      '<p class="ir-fine">At ' + e(NAME) + ', tap <b>Use now</b> with your server and show the pass. Once you tap it, you have ' + I.passMinutes + ' minutes to use it. Not used in ' + I.holdDays + ' days? It expires.</p>' +
+      '<button type="button" class="ir-go" data-ir="go">🎁 Redeem it</button><div class="ir-err"></div><button type="button" class="ir-x" data-ir="x">Not yet</button>');
+    ov.querySelector("[data-ir=go]").onclick = function () {
+      m = CRM.member(); if (!m || (m.stars || 0) < t.pts || saved(m).length) { ov.remove(); return; }
+      var now = Date.now(), rec = { id: "R" + now.toString(36) + CRM.code4(3), tier: t.i, reward: t.name, button: t.button, whole: t.type === "fixed", pts: t.pts, ts: now, until: now + I.holdDays * 864e5,
+        member: m.id, memberName: m.name, phone: m.phone || "", status: "saved" };
+      var l = load(); l.redeems.unshift(rec); store(l);
+      CRM.add(m, -t.pts, "🎁 Redeemed: " + t.name + " · use by " + untilStr(rec.until), "interim_redeem"); CRM.save(m);
+      ov.remove(); CRM.toast("🎁 Saved in My Rewards · use within " + I.holdDays + " days"); showMine();
+    };
+  }
+  function use(id) {
+    sweep();
+    var m = CRM.member(), rec = load().redeems.filter(function (r) { return r.id === id; })[0]; if (!m || !rec) return;
+    if (rec.status === "live") { openPass(rec.code); return; }
+    if (rec.status !== "saved") { CRM.redraw(); return; }
+    var live = activePass(); if (live) { openPass(live.code); return; }
     var used = memberRedeems(m, day());
-    if (used.length >= I.redeemsPerDay) { tomorrowSheet(used[0].reward, used[0].code); return; }
-    if (CRM.prizeUsedToday && CRM.prizeUsedToday()) { tomorrowSheet(""); return; }
-    var ov = sheet('<h3>Use ' + e(t.name) + '?</h3>' +
-      '<p style="font-size:17px"><b>Show this to your server. It can only be used once and expires in ' + I.passMinutes + ' minutes.</b></p>' +
-      '<p class="ir-fine">' + t.pts.toLocaleString() + ' points come off your balance now. Open it when you\'re ready to order or pay, with your server at the table.</p>' +
-      '<button type="button" class="ir-go" data-ir="go">🎟️ Show my pass now</button><div class="ir-err"></div><button type="button" class="ir-x" data-ir="x">Not yet</button>');
+    if (used.length >= I.redeemsPerDay) { tomorrowSheet(used[0].reward, used[0].code, "This one stays in My Rewards until " + untilStr(rec.until) + "."); return; }
+    if (CRM.prizeUsedToday && CRM.prizeUsedToday()) { tomorrowSheet("", "", "This one stays in My Rewards until " + untilStr(rec.until) + "."); return; }
+    var ov = sheet('<h3>Use ' + e(rec.reward) + ' now?</h3>' +
+      '<p style="font-size:17px"><b>Only tap this at ' + e(NAME) + ' with your server. You get ' + I.passMinutes + ' minutes, and it works once.</b></p>' +
+      '<p class="ir-fine">Not there yet? Tap "Not yet". It stays in My Rewards until ' + e(untilStr(rec.until)) + '.</p>' +
+      '<button type="button" class="ir-go" data-ir="go">🎟️ Start my ' + I.passMinutes + '-minute pass</button><div class="ir-err"></div><button type="button" class="ir-x" data-ir="x">Not yet</button>');
     ov.querySelector("[data-ir=go]").onclick = function () {
       var btn = this; btn.disabled = true; btn.textContent = "One moment…";
-      var c = code(), now = Date.now(), rec = { type: "interim_redeem", code: c, eid: c, dev: devId(), tier: t.i, reward: t.name, button: t.button, pts: t.pts, ts: now, exp: now + I.passMinutes * 60000,
-        member: m.id, memberName: m.name, phone: m.phone || "", status: "live", day: day(now) };
-      api(JSON.parse(JSON.stringify(rec))).then(function (r) {
+      var c = code(), now = Date.now(), body = { type: "interim_redeem", code: c, eid: c, dev: devId(), tier: rec.tier, reward: rec.reward, button: rec.button, pts: rec.pts, prepaid: true, saved: rec.id, savedAt: rec.ts,
+        ts: now, member: m.id, memberName: m.name, phone: m.phone || "", day: day(now) };   // prepaid: the points came off when it was redeemed
+      api(JSON.parse(JSON.stringify(body))).then(function (r) {
         if (r && r.prizeDay) { ov.remove(); markPrize(CRM.member()); tomorrowSheet(r.had || ""); return; }
-        if (r && !r.ok) { btn.disabled = false; btn.textContent = "🎟️ Show my pass now"; ov.querySelector(".ir-err").textContent = why(r, "That reward can't be used right now."); return; }
-        if (r && r.code) c = rec.code = r.code;   // the server's one-time code is the one staff can check
-        var l = load(); rec.synced = !!r; if (!r) queue(l, { type: "interim_redeem", code: c, eid: c, dev: rec.dev, tier: t.i, reward: t.name, button: t.button, pts: t.pts, ts: now, member: m.id, memberName: m.name, day: rec.day });
-        l.redeems.unshift(rec); store(l);
-        m = CRM.member(); CRM.add(m, -t.pts, "🎟️ Used: " + t.name + " · " + c, "interim_redeem"); if (CRM.pday) m.pday = CRM.pday(); CRM.save(m);
-        ov.remove(); openPass(c);
+        if (r && !r.ok) { btn.disabled = false; btn.textContent = "🎟️ Start my " + I.passMinutes + "-minute pass"; ov.querySelector(".ir-err").textContent = why(r, "That reward can't be used right now."); return; }
+        if (r && r.code) c = body.code = body.eid = r.code;   // the server's one-time code is the one staff can check
+        var l = load(); l.redeems.forEach(function (x) { if (x.id === rec.id) { x.code = c; x.eid = c; x.dev = body.dev; x.at = now; x.exp = now + I.passMinutes * 60000; x.status = "live"; x.day = day(now); x.synced = !!r; x.type = "interim_redeem"; } });
+        if (!r) queue(l, body); store(l);
+        markPrize(CRM.member()); ov.remove(); openPass(c);
       });
     };
   }
+  function mineHTML(m) {
+    if (!m) return "";
+    var list = load().redeems.filter(function (r) { return r.member === m.id; }).slice(0, 12), now = Date.now();
+    function row(r) {
+      var st = r.status, when = new Date(r.at || r.ts).toLocaleDateString([], { month: "short", day: "numeric" });
+      var info = st === "saved" ? "⏳ Use by " + untilStr(r.until) + " · " + leftStr(r.until - now)
+        : st === "live" ? "🟢 Live now · " + mmss(r.exp - now) + " left"
+        : st === "expired" ? "⌛ Expired " + new Date(r.until).toLocaleDateString([], { month: "short", day: "numeric" }) + " (not used in " + I.holdDays + " days)"
+        : "✅ Used " + when + (r.code ? " · " + r.code : "");
+      var btn = st === "saved" ? '<button type="button" class="ir-use" onclick="SSAI_INTERIM.use(\'' + e(r.id) + '\')">🎟️ Use now</button>'
+        : st === "live" ? '<button type="button" class="ir-use live" onclick="SSAI_INTERIM.openPass(\'' + e(r.code) + '\')">Show pass</button>' : "";
+      return '<div class="ir-mr ' + e(st) + '"><div><b>' + e(r.reward) + '</b><small>' + info + '</small></div>' + btn + '</div>';
+    }
+    return '<div class="ir-mine" id="ir-mine"><h4>🎁 My Rewards</h4><p class="ir-fine" style="margin:0 0 6px">Redeemed rewards wait here ' + I.holdDays + ' days. At ' + e(NAME) + ', tap <b>Use now</b> and show the pass: it lasts ' + I.passMinutes + ' minutes.</p>' +
+      (list.length ? list.map(row).join("") : '<p class="ir-fine" style="margin:4px 0">Nothing redeemed yet. Redeem a reward below and it shows up here.</p>') + '</div>';
+  }
+  function showMine() { CRM.redraw(); setTimeout(function () { var el = document.getElementById("ir-mine"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, 80); }
   var passEl = null, passTimer = 0;
   function openPass(c) {
     var rec = load().redeems.filter(function (r) { return r.code === c; })[0]; if (!rec) return;
@@ -255,7 +303,7 @@
   function explainerHTML(dark) {
     return '<div class="ir-card"' + (dark ? ' style="text-align:left;margin:10px auto 0;max-width:420px"' : '') + '><b>⏳ Until Toast is connected</b><ol>' +
       '<li><b>Earn:</b> tap <b>\u201cAdd my visit\u201d</b> and snap your receipt. ' + PER + ' points per $1 before tip' + (R.dailyCap ? ', up to ' + R.dailyCap + ' points a day' : '') + '.</li>' +
-      '<li><b>Redeem:</b> tap <b>\u201cUse reward\u201d</b> and show the live pass; your server taps the reward button in Toast. Works once, lasts ' + I.passMinutes + ' minutes.</li>' +
+      '<li><b>Redeem:</b> tap <b>\u201cRedeem\u201d</b>. Your reward waits in <b>My Rewards</b> for ' + I.holdDays + ' days. At ' + e(NAME) + ', tap <b>\u201cUse now\u201d</b> and show the live pass; your server taps the reward button in Toast. Works once, lasts ' + I.passMinutes + ' minutes.</li>' +
       '<li><b>One code per visit, one prize per day.</b> Each pass gets a fresh code that works once and expires after ' + I.passMinutes + ' minutes. One receipt per day too.</li></ol>' +
       '<span class="ir-fine">Automatic once Toast is switched on. Your points carry over.</span></div>';
   }
@@ -271,7 +319,7 @@
   function cardHTML(m) {
     sweep(); var live = activePass();
     var done = !live && m && (memberRedeems(m, day()).length >= I.redeemsPerDay || (CRM.prizeUsedToday && CRM.prizeUsedToday()));
-    return (live ? '<button type="button" class="ir-live" onclick="SSAI_INTERIM.openPass(\'' + e(live.code) + '\')">🎟️ Show my live pass · ' + mmss(live.exp - Date.now()) + ' left</button>' : '') +
+    return mineHTML(m) + (live ? '<button type="button" class="ir-live" onclick="SSAI_INTERIM.openPass(\'' + e(live.code) + '\')">🎟️ Show my live pass · ' + mmss(live.exp - Date.now()) + ' left</button>' : '') +
       (done ? '<div class="ir-card" data-ir="tomorrow">✅ <b>Today\'s prize is used.</b> Next prize available tomorrow (' + e(tomorrowStr()) + ').</div>' : '') +
       explainerHTML();
   }
@@ -351,7 +399,7 @@
     };
     return true;
   }
-  window.SSAI_INTERIM = { redeem: redeem, giftPass: giftPass, specialPass: specialPass, tomorrow: tomorrowSheet, newCode: code, usedToday: function () { var m = CRM.member(); return m ? memberRedeems(m, day()).length >= I.redeemsPerDay : false; }, claim: claim, openPass: openPass, closePass: closePass, cardHTML: cardHTML, explainerHTML: explainerHTML, toastButtons: toastButtons, log: drawLog,
+  window.SSAI_INTERIM = { redeem: redeem, use: use, mine: showMine, giftPass: giftPass, specialPass: specialPass, tomorrow: tomorrowSheet, newCode: code, usedToday: function () { var m = CRM.member(); return m ? memberRedeems(m, day()).length >= I.redeemsPerDay : false; }, claim: claim, openPass: openPass, closePass: closePass, cardHTML: cardHTML, explainerHTML: explainerHTML, toastButtons: toastButtons, log: drawLog,
     data: load, cfg: I,
     // test hooks
     expireNow: function () { var l = load(); l.redeems.forEach(function (r) { if (r.status === "live") r.exp = Date.now(); }); store(l); } };

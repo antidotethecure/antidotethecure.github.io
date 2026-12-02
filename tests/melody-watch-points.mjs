@@ -16,7 +16,8 @@ async function open(member) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
   await ctx.addInitScript(FAKE_YT);
   if (member) await ctx.addInitScript(([k, m]) => { if (!sessionStorage.getItem("seeded")) { localStorage.setItem(k, m); sessionStorage.setItem("seeded", 1); } }, [KEY, JSON.stringify([{ id: "MLD-48213", name: "Jasmine", phone: "(310) 555-0147", email: "j@example.com", bday: -1, visits: 4, stars: 640, last: Date.now(), joined: Date.now(), ledger: [] }])]);
-  await ctx.clock.install();
+  await ctx.route(/script\.google(usercontent)?\.com/, r => { let d = {}; try { d = JSON.parse(r.request().postData() || "{}"); } catch (e) {} r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, code: d.code }) }); });   // never write test data to Christian's live backend
+await ctx.clock.install();
   const p = await ctx.newPage(); const errs = []; p.on("pageerror", e => errs.push(String(e).slice(0, 200)));
   await p.goto(BASE + "/demo/melody-lax/?season=off", { waitUntil: "load" }); await p.clock.runFor(2500);
   return { p, errs, ctx };

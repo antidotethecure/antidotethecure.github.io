@@ -31,20 +31,22 @@
     "#stampcard h3{margin:0 0 4px;font-size:18px;color:#f0d375}#stampcard p{margin:4px 0}#stampcard .sc-g{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}" +
     "#stampcard .sc-s{aspect-ratio:1;border-radius:50%;border:2px dashed #f0d37577;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#f0d37566}" +
     "#stampcard .sc-s.on{border:2px solid #f0d375;background:#f0d375;color:#1a0a0c}#stampcard .sc-s.wait{border-style:solid;color:#f0d375;background:#f0d37522}" +
-    "#stampcard .sc-f{font-size:12.5px;color:#d8cdb4}#stampcard button{width:100%;margin-top:10px;padding:13px;border:0;border-radius:12px;background:#f0d375;color:#1a0a0c;font-weight:800;font-size:16px}";
+    "#stampcard .sc-f{font-size:12.5px;color:#d8cdb4}#stampcard button{width:100%;cursor:pointer;margin-top:10px;padding:13px;border:0;border-radius:12px;background:#f0d375;color:#1a0a0c;font-weight:800;font-size:16px}";
   document.head.appendChild(css);
   function draw() {
-    var m = CRM.member(); if (!m) { el.style.display = "none"; return; }
-    var c = counts(m), have = Math.max(0, c.confirmed - c.used), ready = have >= NEED, on = ready ? NEED : have % NEED, wait = Math.min(NEED - on, c.pending), cells = "";
+    var m = CRM.member();   // guests see an empty card too, with a button that joins them and opens the receipt (Antidote 2026-12-02)
+    var c = m ? counts(m) : { confirmed: 0, pending: 0, used: 0 }, have = Math.max(0, c.confirmed - c.used), ready = have >= NEED, on = ready ? NEED : have % NEED, wait = Math.min(NEED - on, c.pending), cells = "";
     for (var i = 0; i < NEED; i++) cells += '<div class="sc-s' + (i < on ? " on" : i < on + wait ? " wait" : "") + '">' + (i < on ? "✓" : i < on + wait ? "…" : i + 1) + '</div>';
     el.style.display = "";
     el.innerHTML = '<h3>🍽️ Visit stamp card</h3><p>Spend $' + MIN + ' or more on a visit and get a stamp. ' + NEED + ' stamps = <b>' + e(S.reward) + '</b>.</p>' +
       '<div class="sc-g">' + cells + '</div>' +
       (ready ? '<p><b>🎉 Your ' + e(S.reward) + ' is ready.</b></p><button type="button" data-sc="use">🎟️ Use it on this order</button>'
         : '<p><b>' + on + ' of ' + NEED + '</b> stamps' + (wait ? ' · ' + wait + ' waiting for ' + e(CRM.name) + ' to confirm' : '') + '.</p>') +
-      '<p class="sc-f">How: after you pay, tap <b>Add my visit</b> and snap your receipt. Staff check it against the register, then your stamp turns gold. One stamp a day. ' + e(S.fine || "") + '</p>';
+      '<button type="button" data-sc="add">' + (m ? '📸 Add my receipt' : '🎁 Join free &amp; add my receipt') + '</button>' +
+      '<p class="sc-f">How: after you pay, tap <b>Add my receipt</b> and snap your receipt. Staff check it against the register, then your stamp turns gold. One stamp a day. ' + e(S.fine || "") + '</p>';
   }
   el.addEventListener("click", function (ev) {
+    if (ev.target.closest("[data-sc=add]")) { IR.claim(); return; }
     if (!ev.target.closest("[data-sc=use]")) return;
     var tb = S.toast || {};
     IR.specialPass({ reward: S.reward + " (stamp card)", button: tb.button || "App Reward – Stamp Card", kind: "stamps", whole: true,

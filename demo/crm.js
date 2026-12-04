@@ -428,6 +428,10 @@
   function splitMsg(r) { return [r.bar ? "+" + r.bar.toLocaleString() + " " + wname("bar") : "", r.food ? "+" + r.food.toLocaleString() + " " + wname("food") : ""].filter(Boolean).join(" · ").replace(/^$/, "+0") + " pts"; }
   function walOf(m) { return m.w || { bar: 0, food: m.stars || 0 }; }
   function toast(t) { var d = document.createElement("div"); d.className = "crm-toast"; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600); }
+  // 🍸 BARTENDER QR (2026-12-04): ?s=bt-<name> is kept on this phone for 14 days, so the guest still counts for that bartender
+  // if they join later (after a reload or a second visit). The latest bartender scanned wins. Counted in Christian HQ.
+  var BTK = KEY + "_bt"; try { var bq = new URLSearchParams(location.search).get("s") || ""; if (/^bt-[a-z]{2,20}$/.test(bq)) localStorage.setItem(BTK, JSON.stringify({ s: bq, t: Date.now() })); } catch (x) {}
+  function btSrc() { try { var b = JSON.parse(localStorage.getItem(BTK) || "null"); return b && Date.now() - b.t < 14 * 864e5 ? b.s : ""; } catch (x) { return ""; } }
   var qs = new URLSearchParams(location.search), INVITE = (qs.get("ref") || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 16);
   // missed-call text-back: the auto-text after an unanswered or after-hours call links here with ?missed=1
   var MISSED = (qs.get("missed") === "1" || qs.get("src") === "call") && (!SIMPLE || !!C.missed), MC = C.missed || { offer: "10% off your order", days: 7 };
@@ -849,6 +853,7 @@
       else if (MISSED) { r.wins = [{ t: MC.offer, c: "CALL-" + code4(4), ts: Date.now(), ttl: (MC.days || 7) * 864e5, k: "missed" }]; r.ledger.unshift({ ts: Date.now(), pts: 0, t: "📞 Sorry we missed your call: " + MC.offer }); r.src = "missed call"; }
       // game accounts (CRM_CFG.tokens): ONE member per device, bound to it (live: server-side + SMS verification)
       if (TC) { r.dev = devId(); r.bound = Date.now(); }
+      if (!r.src && btSrc()) r.src = btSrc();
       var list = mine(); list.unshift(r); save(TC ? [r] : list.slice(0, 5)); syncLater(r);
       // live restaurants: send the sign-up to the owner's Google Sheet (Apps Script web app in CRM_CFG.sheet)
       if (C.sheet) try { fetch(C.sheet, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({

@@ -150,7 +150,7 @@ var DAY=864e5, NAMES={"melody-bar-grill":"Melody Bar & Grill","nalu-vida":"Nalu 
 // "noe": Noe's own staff login (2026-11-09, Melody only, job Manager (general) like Sami; Christian narrows it in 🔐 Team access).
 // "sammy": Sami's own manager login (login id stays "sammy"; display name Sami since 10-18) (Melody only, job Manager (general)); her switches are set in 🔐 Team access.
 // Staff who requested access themselves log in with their email ("Staff: log in with your email"), not from this list.
-var LOGINS=[["christian","Christian"],["antidote","Antidote"],["melody-manager","Melody Management (manager)"],["sammy","Sami (Melody manager)"],["noe","Noe (Melody staff)"],["allie","Allie (Melody staff)"],["chyna","Chyna (Melody bartender)"],["carla","Carla (Melody bartender)"],["carlos","Carlos (Melody bartender)"]];
+var LOGINS=[["christian","Christian"],["antidote","Antidote"],["melody-manager","Melody Management (manager)"],["sammy","Sami (Melody manager)"],["noe","Noe (Melody bartender)"],["allie","Alley (Melody bartender)"],["chyna","Chyna (Melody bartender)"],["carla","Carla (Melody bartender)"],["carlos","Carlos (Melody bartender)"]];
 var ROLE="owner", MYSLUGS=["melody-bar-grill","nalu-vida"], MGR=false, PERMS={}, JOB="", STAFFMODE=false;
 // 🔐 TEAM ACCESS: keep JOBS + PERM keys in sync with Code.gs (JOBS / PERM_KEYS). The SERVER enforces every switch;
 // the page only hides what a login can't use. Owners (Christian, Antidote) always have everything.
@@ -700,6 +700,16 @@ function drawBT(){ var box=$("btboard"); if(!box||!DATA) return; box.hidden=MYSL
   var cur=rank(mo), last=rank(prev), first=String(DATA.me||"").toLowerCase().split(/[\s(]/)[0], me=BT_ALIAS[first]||first, mine=BT.filter(function(b){ return b[0]===me; })[0];
   var mname=function(d){ return d.toLocaleDateString([], {month:"long"}); }, top=cur[0][2];
   var h="<h2 style='margin-top:0'>🍸 Bartender board · "+esc(mname(now))+"</h2>";
+  /* owner-only setup steps (Antidote, 2026-12-04). Passwords never go in the page: Anthony texts them to Christian. */
+  var hid=0; try{ hid=localStorage.getItem("bt_setup_ok")==="1"; }catch(x){}
+  if(isOwnerUI()&&!hid) h+="<div role='note' style='border:2px solid #e5484d;background:rgba(229,72,77,.12);border-radius:12px;padding:12px 14px;margin:0 0 14px'>"+
+    "<b style='color:#e5484d;font-size:17px'>🔴 Set up your bartenders (Christian only)</b><ol style='margin:8px 0 0;padding-left:20px;line-height:1.5'>"+
+    "<li>On the login screen they pick their own name: Chyna, Carla, Carlos, Alley or Noe. Anthony texts you their passwords. Give each one theirs in person, never in a group chat.</li>"+
+    "<li>Each bartender opens <b>sousshift.com/backoffice/christian</b> on their phone and logs in.</li>"+
+    "<li>iPhone: Share › <b>Add to Home Screen</b>. Android: ⋮ › <b>Add to Home screen</b>. Now it opens like an app.</li>"+
+    "<li>Their own QR shows at the top of this board. They tap <b>Save my QR</b> and show it to guests, or you print the QR cards for the bar.</li>"+
+    "<li>Every guest who scans their code and joins counts for them this month. Most new members by month end wins. Pick the bonus amount and tell the team.</li></ol>"+
+    "<button class='btn alt sm' type='button' id='btSetupOk' style='margin-top:8px'>Done, hide this</button></div>";
   if(mine){ var pos=cur.findIndex(function(r){ return r[0]===me; })+1, n=cur[pos-1][2], link="https://sousshift.com/melody/?s=bt-"+me;
     h+="<div style='display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px'><img src='bt/"+me+".jpg?v=1' alt='"+esc(mine[1])+"&#39;s QR code' style='width:170px;border-radius:12px'>"+
       "<div style='flex:1;min-width:180px'><b style='font-size:18px'>Your code, "+esc(mine[1])+"</b><p class='note' style='margin:4px 0'>Have guests scan this to join free. Every new member counts for you this month.</p>"+
@@ -708,7 +718,7 @@ function drawBT(){ var box=$("btboard"); if(!box||!DATA) return; box.hidden=MYSL
   h+="<table style='width:100%;border-collapse:collapse'>"+cur.map(function(r,i){ return "<tr style='border-top:1px solid var(--edge,#2a3550)"+(r[0]===me?";font-weight:800":"")+"'><td style='padding:6px 4px'>"+(i===0&&top?"👑":"#"+(i+1))+"</td><td>"+esc(r[1])+"</td><td style='text-align:right'>"+r[2]+" new</td></tr>"; }).join("")+"</table>";
   if(last[0][2]) h+="<p class='note' style='margin:8px 0 0'>"+esc(mname(pm))+" winner: <b>"+esc(last[0][1])+"</b> ("+last[0][2]+" new"+(last[1][2]===last[0][2]?", tied with "+esc(last[1][1]):"")+")</p>";
   h+="<p class='note' style='margin:8px 0 0'>Most new members by the end of the month wins the cash bonus. Only new members with their own phone or email count, once each. Christian checks the list before paying."+(mine?"":" Each bartender's QR: "+BT.map(function(b){ return "<a href='bt/"+b[0]+".jpg?v=1' download='"+b[1]+"-QR.jpg'>"+b[1]+"</a>"; }).join(" · "))+"</p>";
-  box.innerHTML=h; var cp=$("btCopy"); if(cp) cp.onclick=function(){ try{ navigator.clipboard.writeText(cp.dataset.l); cp.textContent="Copied ✓"; }catch(x){} }; }
+  box.innerHTML=h; var so=$("btSetupOk"); if(so) so.onclick=function(){ try{ localStorage.setItem("bt_setup_ok","1"); }catch(x){} drawBT(); }; var cp=$("btCopy"); if(cp) cp.onclick=function(){ try{ navigator.clipboard.writeText(cp.dataset.l); cp.textContent="Copied ✓"; }catch(x){} }; }
 function drawTodo(){ var box=$("todo"); if(!box||!DATA) return; box.hidden=!can("todo"); if(box.hidden){ box.innerHTML=""; return; } var L=allTodos(), shown=TODO_MORE?L:L.slice(0,3);
   var h="<h2>✅ To-do <span class='badge"+(L.length?"":" z")+"' aria-label='"+L.length+" open'>"+L.length+"</span><span style='flex:1'></span><button class='btn alt sm big' id='tdAdd'>＋ Add</button></h2>";
   h+=L.length?shown.map(function(t,i){ return "<div class='ti'><button class='go' data-tgo='"+i+"'><span class='dot p"+t.pri+"' aria-hidden='true'></span><span><b>"+esc(t.text)+"</b><small>"+esc(t.sub||"")+(t.go?" · tap to open "+esc(TABNAME[t.go]||t.go):"")+"</small></span></button><button class='dn' data-tdone='"+i+"' aria-label='Mark done: "+esc(t.text)+"'>✓ Done</button></div>"; }).join("")

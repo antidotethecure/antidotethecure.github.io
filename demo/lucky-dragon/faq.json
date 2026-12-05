@@ -3,99 +3,109 @@
  "phone": "562-564-9200",
  "facts": [
   "Lucky Dragon Hibachi is in Compton, California.",
-  "Phone: 562-564-9200.",
-  "Hours: Mon–Thu 11:00a–9:00p, Fri–Sat 11:00a–10:00p, Sun 12:00p–8:00p.",
-  "Hibachi Catch is a free 30-second game, and no account is needed to play.",
-  "Catch food for +10 each. A gold star is +50.",
-  "Flames, candy and ice cost −20. Dragon fire costs −30.",
-  "Three dragon hits burn your food and end the run.",
-  "650+ points in one run earns 15% off your next meal and a spot on the weekly board.",
-  "Weekly board: 1st place gets 50% off your next meal and 2nd place gets 20% off.",
-  "The board runs Monday through Sunday close and resets every Monday.",
-  "The Daily Spin is free, with one spin per member per day, and every slice wins something.",
-  "Reward ladder: 250 pts = free extra Yum-Yum, 500 = free fried rice, 800 = free hibachi plate, 1300 = dinner for two.",
-  "Spin food prizes are good for 3 days at the Compton location, one reward per visit.",
-  "A free account needs your name, phone number and email, with one account per person and per phone.",
+  "Phone: (562) 564-9200. Use the Call to order button in the app.",
+  "Hours: Mon–Thu 11am–9pm, Fri–Sat 11am–10pm, Sun 12pm–8pm.",
+  "Instagram: @luckydragon360.",
+  "Hibachi Catch is a free 30-second catching game, and you don't need an account to play.",
+  "Catch food for +10 each, plus a streak bonus. A gold star is +50.",
+  "Flame, candy and ice cost −20 each. A dragon fire hit costs −30. 3 dragon hits end the run.",
+  "Score 650+ in one run to make the weekly board.",
+  "Weekly board runs Monday through Sunday and resets every Monday.",
+  "Weekly prizes: 1st place 50% off your next meal, 2nd place 20% off. A 650+ run earns 15% off your next meal.",
+  "The Daily Spin is free, once per member per day (Los Angeles time), and every slice wins something.",
+  "Reward ladder: 250 pts free extra Yum-Yum, 500 pts free fried rice, 800 pts free hibachi plate, 1,300 pts dinner for two.",
+  "Food prizes from the spin are good for 3 days at the Compton location, one reward per visit.",
+  "No purchase is needed to play, spin or win.",
+  "An account needs your name, phone number and email. It's one account per person and per phone.",
   "Players must be 13 or older. Under 18 needs a parent's or guardian's permission.",
   "Your info is used only for your rewards account and is never sold.",
-  "Instagram: @luckydragon360.",
-  "The app has a language menu with 12 languages."
+  "The language menu (🌐) offers 12 languages, including Spanish, Chinese, Korean, Vietnamese and Tagalog."
  ],
  "suggested": [
   "What are your hours?",
   "How do I play Hibachi Catch?",
-  "What can I win?",
-  "How do I earn and use points?",
-  "What's the phone number?",
-  "What's on the menu?"
+  "What do I win from the weekly board?",
+  "How does the Daily Spin work?",
+  "How many points do rewards cost?",
+  "What's your phone number?"
  ],
  "qa": [
   {
-   "q": "What is the name of this restaurant?",
-   "a": "Lucky Dragon Hibachi, in Compton, California.",
-   "tags": [
-    "name",
-    "restaurant",
-    "who",
-    "about"
-   ]
-  },
-  {
    "q": "What are your hours?",
-   "a": "Mon–Thu 11:00a–9:00p, Fri–Sat 11:00a–10:00p, and Sun 12:00p–8:00p.",
+   "a": "Mon–Thu 11am–9pm, Fri–Sat 11am–10pm, and Sun 12pm–8pm.",
    "tags": [
     "hours",
     "open",
     "close",
     "time",
-    "schedule"
+    "when"
    ]
   },
   {
-   "q": "Are you open today?",
-   "a": "We're open every day: Mon–Thu 11a–9p, Fri–Sat 11a–10p, Sun 12p–8p. For holiday hours, call 562-564-9200.",
-   "tags": [
-    "open",
-    "today",
-    "hours",
-    "holiday"
-   ]
-  },
-  {
-   "q": "What time do you open on Sunday?",
-   "a": "Sundays we're open 12:00p to 8:00p.",
+   "q": "Are you open on Sunday?",
+   "a": "Yes, Sundays we're open 12pm–8pm.",
    "tags": [
     "sunday",
     "hours",
     "open",
-    "time"
+    "weekend"
    ]
   },
   {
    "q": "What time do you close on Friday and Saturday?",
-   "a": "Fridays and Saturdays we close at 10:00p. We open at 11:00a.",
+   "a": "We close at 10pm on Fridays and Saturdays.",
    "tags": [
     "close",
     "friday",
     "saturday",
-    "hours",
-    "late"
-   ]
-  },
-  {
-   "q": "What time do you close Monday to Thursday?",
-   "a": "Monday through Thursday we're open 11:00a to 9:00p.",
-   "tags": [
-    "close",
-    "weekday",
-    "monday",
-    "thursday",
+    "late",
     "hours"
    ]
   },
   {
+   "q": "What time do you open?",
+   "a": "Monday through Saturday we open at 11am. Sundays we open at noon.",
+   "tags": [
+    "open",
+    "opening",
+    "hours",
+    "time"
+   ]
+  },
+  {
+   "q": "What time do you close Monday to Thursday?",
+   "a": "We close at 9pm Monday through Thursday.",
+   "tags": [
+    "close",
+    "weekday",
+    "hours",
+    "monday",
+    "thursday"
+   ]
+  },
+  {
+   "q": "What's your phone number?",
+   "a": "Call us at (562) 564-9200.",
+   "tags": [
+    "phone",
+    "call",
+    "number",
+    "contact"
+   ]
+  },
+  {
+   "q": "How do I call to order?",
+   "a": "Tap the Call to order button in the app, or dial (562) 564-9200.",
+   "tags": [
+    "order",
+    "call",
+    "phone",
+    "takeout"
+   ]
+  },
+  {
    "q": "Where are you located?",
-   "a": "We're in Compton, California. The exact street address isn't listed here. Tap Directions in the app to open Google Maps, or call 562-564-9200.",
+   "a": "We're in Compton, California. The app doesn't show a street address yet, so tap Directions or call (562) 564-9200.",
    "tags": [
     "address",
     "location",
@@ -105,28 +115,28 @@
    ]
   },
   {
-   "q": "How do I get directions?",
-   "a": "Tap the Directions button in the app to open Google Maps for Lucky Dragon Hibachi in Compton.",
-   "tags": [
-    "directions",
-    "map",
-    "maps",
-    "navigate",
-    "gps"
-   ]
-  },
-  {
-   "q": "What's the street address?",
-   "a": "I don't have the full street address. Tap Directions in the app or call 562-564-9200.",
+   "q": "What is the exact street address?",
+   "a": "I don't have the street address. Tap the Directions button to open Google Maps, or call (562) 564-9200.",
    "tags": [
     "address",
     "street",
-    "location"
+    "directions",
+    "where"
    ]
   },
   {
-   "q": "Is there parking?",
-   "a": "I don't have parking details. Please call 562-564-9200 or ask staff.",
+   "q": "How do I get directions?",
+   "a": "Tap Directions in the app. It opens Google Maps for Lucky Dragon Hibachi in Compton.",
+   "tags": [
+    "directions",
+    "maps",
+    "google maps",
+    "navigate"
+   ]
+  },
+  {
+   "q": "Where do I park?",
+   "a": "I don't have parking info. Please call (562) 564-9200 and ask the staff.",
    "tags": [
     "parking",
     "park",
@@ -135,39 +145,8 @@
    ]
   },
   {
-   "q": "What's your phone number?",
-   "a": "Call us at 562-564-9200. There's a Call to order button in the app too.",
-   "tags": [
-    "phone",
-    "number",
-    "call",
-    "contact"
-   ]
-  },
-  {
-   "q": "How do I call to order?",
-   "a": "Tap Call to order in the app, or dial 562-564-9200.",
-   "tags": [
-    "order",
-    "call",
-    "phone",
-    "takeout"
-   ]
-  },
-  {
-   "q": "How can I see how far I am from you?",
-   "a": "In the Find us section, tap Show me on the map. It shows how far you are from us, and your location stays on your phone.",
-   "tags": [
-    "nearby",
-    "map",
-    "distance",
-    "location",
-    "close"
-   ]
-  },
-  {
-   "q": "Do you have Instagram?",
-   "a": "Yes, we're @luckydragon360. Our latest posts and reels show right in the app.",
+   "q": "Do you have an Instagram?",
+   "a": "Yes, we're @luckydragon360. The app also shows our latest posts and reels.",
    "tags": [
     "instagram",
     "social",
@@ -177,39 +156,89 @@
    ]
   },
   {
+   "q": "Do you take reservations?",
+   "a": "I don't have reservation info. Please call (562) 564-9200.",
+   "tags": [
+    "reservation",
+    "book",
+    "table",
+    "reserve"
+   ]
+  },
+  {
+   "q": "Can I order from my table with a QR code?",
+   "a": "I don't have table-ordering details. To order, tap Call to order or ask staff.",
+   "tags": [
+    "qr",
+    "table",
+    "order",
+    "scan"
+   ]
+  },
+  {
+   "q": "Can I order in the app?",
+   "a": "You can build a hibachi plate in the app and tap Place order. You can also tap Call to order to phone us at (562) 564-9200.",
+   "tags": [
+    "order",
+    "app",
+    "build",
+    "plate",
+    "online"
+   ]
+  },
+  {
+   "q": "Can I pay in the app?",
+   "a": "I don't have payment details. Please ask staff or call (562) 564-9200.",
+   "tags": [
+    "pay",
+    "payment",
+    "card",
+    "checkout"
+   ]
+  },
+  {
+   "q": "Do you deliver?",
+   "a": "I don't have delivery info. Please call (562) 564-9200.",
+   "tags": [
+    "delivery",
+    "deliver",
+    "takeout",
+    "pickup"
+   ]
+  },
+  {
    "q": "What's on the menu?",
-   "a": "Hibachi Grill: Hibachi Chicken, Hibachi Steak, Hibachi Shrimp, Chicken + Shrimp Combo, and Premium Lobster. Sides & Extras: Fried Rice, Noodles, and Extra Yum-Yum.",
+   "a": "Hibachi Chicken, Steak, Shrimp, a Chicken + Shrimp Combo and Premium Lobster. Sides are fried rice, noodles and extra Yum-Yum. Scroll to the Menu in the app.",
    "tags": [
     "menu",
     "food",
-    "items",
-    "eat",
-    "what do you serve"
+    "dishes",
+    "eat"
    ]
   },
   {
    "q": "How much is the Hibachi Chicken?",
-   "a": "The app shows $12.95: grilled chicken, fried rice, veggies and house yum-yum. Prices in the app may change, so check with staff.",
+   "a": "The app lists Hibachi Chicken (grilled chicken, fried rice, veggies, house yum-yum) at $12.95. Ask staff to confirm current prices.",
    "tags": [
     "chicken",
     "price",
-    "cost",
-    "hibachi chicken"
+    "hibachi chicken",
+    "cost"
    ]
   },
   {
    "q": "How much is the Hibachi Steak?",
-   "a": "The app shows $15.95: sirloin, fried rice, veggies and double yum-yum. Check with staff for current prices.",
+   "a": "The app lists Hibachi Steak (sirloin, fried rice, veggies, double yum-yum) at $15.95. Ask staff to confirm current prices.",
    "tags": [
     "steak",
     "price",
-    "cost",
-    "sirloin"
+    "sirloin",
+    "cost"
    ]
   },
   {
    "q": "How much is the Hibachi Shrimp?",
-   "a": "The app shows $14.95: jumbo shrimp, fried rice and veggies. Check with staff for current prices.",
+   "a": "The app lists Hibachi Shrimp (jumbo shrimp, fried rice, veggies) at $14.95. Ask staff to confirm current prices.",
    "tags": [
     "shrimp",
     "price",
@@ -218,7 +247,7 @@
   },
   {
    "q": "What's the Chicken + Shrimp Combo?",
-   "a": "It's chicken and shrimp together, shown at $16.95 in the app. It's the one from the review video.",
+   "a": "It's the combo from the review video, listed at $16.95 in the app.",
    "tags": [
     "combo",
     "chicken",
@@ -228,7 +257,7 @@
   },
   {
    "q": "How much is the lobster?",
-   "a": "Premium Lobster is market price (MP). It's grilled hibachi style and you can add it to any meal.",
+   "a": "Premium Lobster is grilled hibachi style and priced at market price (MP). Add it to any meal.",
    "tags": [
     "lobster",
     "premium",
@@ -239,232 +268,239 @@
   },
   {
    "q": "What sides do you have?",
-   "a": "Fried Rice (solo, wok-fired with egg and scallion), Noodles (garlic butter hibachi noodles), and Extra Yum-Yum.",
+   "a": "Fried Rice (solo) $6.50, garlic butter Noodles $6.95 and Extra Yum-Yum $1.00, per the app.",
    "tags": [
     "sides",
     "rice",
     "noodles",
-    "extras",
-    "yum-yum"
+    "yum-yum",
+    "extras"
    ]
   },
   {
-   "q": "How much is fried rice?",
-   "a": "Solo Fried Rice is shown at $6.50 in the app.",
-   "tags": [
-    "fried rice",
-    "price",
-    "side",
-    "rice"
-   ]
-  },
-  {
-   "q": "How much are the noodles?",
-   "a": "Garlic butter hibachi noodles are shown at $6.95.",
-   "tags": [
-    "noodles",
-    "price",
-    "side",
-    "garlic"
-   ]
-  },
-  {
-   "q": "How much is extra Yum-Yum sauce?",
-   "a": "Extra Yum-Yum is shown at $1.00.",
+   "q": "What is Yum-Yum sauce?",
+   "a": "It's our house sauce. You can add an Extra Yum-Yum for $1.00 per the app.",
    "tags": [
     "yum-yum",
     "sauce",
-    "extra",
-    "price"
-   ]
-  },
-  {
-   "q": "Are the menu prices final?",
-   "a": "The app lists prices, but they may change. Confirm with staff or call 562-564-9200.",
-   "tags": [
-    "prices",
-    "cost",
-    "menu",
-    "final"
+    "extra"
    ]
   },
   {
    "q": "Can I build my own plate?",
-   "a": "Yes. Use Build your hibachi plate in the app. Pick a base (fried rice, chow mein or half & half), add proteins and extras, then tap Fire it on the grill and place your order.",
+   "a": "Yes. Use Build your hibachi plate in the app. Pick a base, add proteins and extras, and watch the price add up.",
    "tags": [
     "build",
-    "plate",
     "custom",
-    "order",
+    "plate",
+    "own",
     "create"
    ]
   },
   {
-   "q": "What proteins can I add when building a plate?",
-   "a": "Chicken, steak, shrimp (up to 2 each), plus salmon and scallops (1 each). Hibachi veggies are free to add.",
+   "q": "What bases can I pick when building a plate?",
+   "a": "Fried rice $6.50, chow mein $6.95, or half & half $7.50.",
    "tags": [
-    "protein",
-    "salmon",
-    "scallops",
-    "build",
-    "add"
+    "base",
+    "rice",
+    "chow mein",
+    "half",
+    "build"
    ]
   },
   {
-   "q": "How much do the build-your-plate items cost?",
-   "a": "Bases: fried rice $6.50, chow mein $6.95, half & half $7.50. Proteins: chicken $6.45, steak $9.45, shrimp $8.45, salmon $9.95, scallops $10.95. Veggies are free and Yum-yum is $1 each.",
+   "q": "What proteins can I add to my plate?",
+   "a": "Chicken $6.45, Steak $9.45 and Shrimp $8.45 (up to 2 each), plus Salmon $9.95 and Scallops $10.95 (1 each).",
    "tags": [
-    "build",
-    "price",
-    "plate",
-    "cost",
+    "protein",
+    "chicken",
+    "steak",
+    "shrimp",
     "salmon",
     "scallops"
    ]
   },
   {
-   "q": "Can I order from my table?",
-   "a": "You can build your plate in the app and place the order. I don't have more detail on table ordering, so ask staff.",
+   "q": "Are the hibachi veggies free?",
+   "a": "In the plate builder, hibachi veggies are listed as free (1 per plate). Yum-yum is $1.00 each, up to 2.",
    "tags": [
-    "table",
-    "order",
-    "qr",
-    "scan",
-    "dine in"
-   ]
-  },
-  {
-   "q": "How do I pay?",
-   "a": "I don't have payment details. Ask staff at the counter or call 562-564-9200.",
-   "tags": [
-    "pay",
-    "payment",
-    "card",
-    "cash"
-   ]
-  },
-  {
-   "q": "Do you do takeout?",
-   "a": "You can call 562-564-9200 to order. I don't have more detail on takeout or delivery, so ask staff.",
-   "tags": [
-    "takeout",
-    "to go",
-    "delivery",
-    "pickup"
+    "veggies",
+    "vegetables",
+    "free",
+    "yum-yum",
+    "extras"
    ]
   },
   {
    "q": "Do you have vegetarian options?",
-   "a": "The menu has hibachi veggies and fried rice or noodles, but I don't have dietary details. Ask staff about ingredients.",
+   "a": "I don't have dietary info. The app lists hibachi veggies and fried rice, but please ask staff about ingredients.",
    "tags": [
     "vegetarian",
     "vegan",
-    "veggie",
-    "diet",
+    "dietary",
     "allergy"
    ]
   },
   {
-   "q": "Do you serve drinks?",
-   "a": "The game shows drinks, but no drink menu is listed in the app. Ask staff what's available.",
+   "q": "Do you have allergy information?",
+   "a": "I don't have allergy details. Please ask staff or call (562) 564-9200 before ordering.",
    "tags": [
-    "drinks",
-    "beverage",
-    "soda",
-    "tea"
+    "allergy",
+    "allergen",
+    "gluten",
+    "nut",
+    "dietary"
    ]
   },
   {
-   "q": "What is the game?",
-   "a": "Hibachi Catch is a free 30-second catching game. Slide your tray to catch hibachi food and dodge the dragon's fire.",
+   "q": "Do you have a kids menu?",
+   "a": "I don't see a kids menu in the app. Please ask staff.",
    "tags": [
-    "game",
+    "kids",
+    "children",
+    "menu",
+    "child"
+   ]
+  },
+  {
+   "q": "Do you serve alcohol?",
+   "a": "I don't have drink details. The app only shows drinks as game items. Please ask staff.",
+   "tags": [
+    "alcohol",
+    "drinks",
+    "beer",
+    "bar"
+   ]
+  },
+  {
+   "q": "Do you have happy hour?",
+   "a": "I don't have a happy hour listed. Please ask staff or call (562) 564-9200.",
+   "tags": [
+    "happy hour",
+    "deal",
+    "special",
+    "discount"
+   ]
+  },
+  {
+   "q": "Do you have daily specials?",
+   "a": "I don't have daily specials listed. Please ask staff or call (562) 564-9200.",
+   "tags": [
+    "specials",
+    "daily",
+    "deal",
+    "today"
+   ]
+  },
+  {
+   "q": "Do you have holiday specials?",
+   "a": "Holiday specials appear in the app when they're on. If you see no banner, none are running. You can also ask staff.",
+   "tags": [
+    "holiday",
+    "special",
+    "seasonal",
+    "banner"
+   ]
+  },
+  {
+   "q": "What is Hibachi Catch?",
+   "a": "It's our free 30-second game. You slide a tray to catch hibachi food and dodge flames, candy, ice and the dragon.",
+   "tags": [
     "hibachi catch",
+    "game",
     "play",
-    "catch",
-    "arcade"
+    "what is"
    ]
   },
   {
    "q": "How do I play Hibachi Catch?",
-   "a": "Tap to start, then slide your finger across the game to move the tray. Catch the food, dodge flames, candy and ice, and keep out of the dragon's fire.",
+   "a": "Tap to start, then slide your finger across the game to move the tray. Catch the food and dodge the bad stuff for 30 seconds.",
    "tags": [
     "how to play",
-    "controls",
     "game",
-    "rules",
-    "hibachi catch"
+    "controls",
+    "hibachi catch",
+    "rules"
    ]
   },
   {
-   "q": "How long is a game?",
-   "a": "30 seconds, unless the dragon burns your food first.",
+   "q": "What are the game controls?",
+   "a": "Slide your finger left and right to move the tray. With a game controller, use the stick or D-pad.",
    "tags": [
-    "time",
-    "long",
-    "seconds",
-    "game",
-    "30"
+    "controls",
+    "slide",
+    "swipe",
+    "controller",
+    "move"
    ]
   },
   {
    "q": "Does the game cost anything?",
-   "a": "No. It's free to play, as often as you like. No purchase is needed to play or win.",
+   "a": "No. Hibachi Catch is free to play as often as you like, and no purchase is needed.",
    "tags": [
     "free",
     "cost",
-    "game",
-    "play",
-    "purchase"
+    "price",
+    "pay",
+    "game"
    ]
   },
   {
    "q": "Do I need an account to play?",
-   "a": "No. You can play right away. You only need a free member account to save your score or claim a prize after a run.",
+   "a": "No, you can play right away. You only need a free member account to save a score or claim a prize afterward.",
    "tags": [
     "account",
     "sign up",
-    "login",
     "play",
-    "need"
+    "login",
+    "free"
    ]
   },
   {
    "q": "How many times can I play?",
-   "a": "As often as you like. It's free.",
+   "a": "As often as you like. The game is free to play with no daily limit.",
    "tags": [
-    "how often",
     "limit",
-    "play",
-    "times",
+    "how often",
+    "play again",
     "unlimited"
    ]
   },
   {
-   "q": "What do I catch in the game?",
-   "a": "Chicken, steak, shrimp, lobster, veggies, chow mein, fried rice and drinks are worth +10 each. A rare gold star is worth +50.",
+   "q": "How long is a game?",
+   "a": "30 seconds, or sooner if the dragon hits you 3 times.",
+   "tags": [
+    "time",
+    "30 seconds",
+    "length",
+    "timer"
+   ]
+  },
+  {
+   "q": "What food do I catch in the game?",
+   "a": "Chicken, steak, shrimp, lobster, veggies, chow mein, fried rice and drinks. Each is worth +10.",
    "tags": [
     "catch",
-    "points",
     "food",
+    "points",
+    "items",
+    "+10"
+   ]
+  },
+  {
+   "q": "How does scoring work?",
+   "a": "Each food is +10, and a gold star is +50. You also get a streak bonus for catching in a row with no miss.",
+   "tags": [
     "score",
+    "scoring",
+    "points",
+    "game",
     "gold star"
    ]
   },
   {
-   "q": "How does scoring work in the game?",
-   "a": "Each food catch is +10 plus a streak bonus. A gold star is +50. Flame, candy and ice are −20 each. Dragon fire is −30.",
-   "tags": [
-    "score",
-    "points",
-    "scoring",
-    "game",
-    "how many"
-   ]
-  },
-  {
    "q": "What is the streak bonus?",
-   "a": "Catch food in a row without a miss and you get +2 extra per catch in a row, up to +10 extra. With a streak of 5 or more, each catch is worth +20.",
+   "a": "Catching in a row without a miss adds +2 per catch, up to +10 extra. At a streak of 5 or more, that's +20 a catch.",
    "tags": [
     "streak",
     "combo",
@@ -474,178 +510,172 @@
   },
   {
    "q": "What is the gold star?",
-   "a": "A rare gold star is worth +50 and keeps your streak going.",
+   "a": "It's a rare pickup worth +50 that also keeps your streak going.",
    "tags": [
     "gold star",
     "star",
     "+50",
-    "bonus"
+    "bonus",
+    "rare"
    ]
   },
   {
    "q": "What should I dodge?",
-   "a": "Flames, candy and ice. Each costs −20 and resets your streak. Also avoid the dragon's fire.",
+   "a": "Dodge flames, candy and ice. Each costs −20 and resets your streak.",
    "tags": [
     "dodge",
-    "avoid",
     "flame",
     "candy",
     "ice",
+    "-20",
     "bad"
    ]
   },
   {
    "q": "What does the dragon do?",
-   "a": "The Lucky Dragon locks onto your tray with a dashed red line, then breathes fire. Move out of the way. A hit costs −30 and resets your streak.",
+   "a": "It locks onto your tray with a dashed red line, then breathes fire. Move out of the way. A hit costs −30 and resets your streak.",
    "tags": [
     "dragon",
     "fire",
     "dodge",
     "hit",
-    "red line"
+    "-30"
    ]
   },
   {
-   "q": "What happens if the dragon hits me three times?",
-   "a": "Your food is burnt and the run is over.",
+   "q": "What happens when the dragon hits me?",
+   "a": "Your rice gets more burnt each hit. Three hits burn your food and the run is over.",
    "tags": [
     "dragon",
-    "three hits",
+    "3 hits",
     "burnt",
     "game over",
     "end"
    ]
   },
   {
-   "q": "Why does my rice change color?",
-   "a": "Each dragon hit crisps your rice darker: light brown, then dark brown, then burnt on the third hit.",
-   "tags": [
-    "rice",
-    "burn",
-    "color",
-    "hits",
-    "dragon"
-   ]
-  },
-  {
-   "q": "What is the lantern in the game?",
-   "a": "Once per run a paper lantern drifts down. Catch it on your tray for a +300 bonus. After your run you can watch Antidote The Foodie's review.",
+   "q": "What is the paper lantern in the game?",
+   "a": "A paper lantern floats down once per run. Catch it on your tray for a +300 bonus, and you can watch Antidote The Foodie's clip after your run.",
    "tags": [
     "lantern",
     "bonus",
-    "easter egg",
     "+300",
     "antidote",
-    "review"
+    "easter egg"
    ]
   },
   {
-   "q": "What is the halftime video?",
-   "a": "After about 85–95 seconds of total play, your next run opens with a short break of Antidote The Foodie's review clips. You can skip it, watch the full review on YouTube, or go back to the game.",
+   "q": "What's the weekly prize board?",
+   "a": "It ranks the best Hibachi Catch scores each week. Runs of 650+ make the board.",
    "tags": [
-    "halftime",
-    "video",
-    "review",
-    "break",
-    "skip",
-    "antidote"
+    "leaderboard",
+    "weekly",
+    "board",
+    "champion",
+    "ranking"
    ]
   },
   {
-   "q": "Can I use a game controller?",
-   "a": "Yes. If your browser supports it, use the stick or D-pad to slide the tray left and right.",
-   "tags": [
-    "controller",
-    "gamepad",
-    "joystick",
-    "dpad"
-   ]
-  },
-  {
-   "q": "How do I win a prize in the game?",
-   "a": "Score 650 or more in one run for 15% off your next meal and a spot on the weekly board. The top scores of the week win bigger discounts.",
+   "q": "What do I win on the weekly board?",
+   "a": "1st place wins 50% off your next meal and 2nd place wins 20% off. Any run of 650+ earns 15% off your next meal.",
    "tags": [
     "prize",
     "win",
-    "650",
-    "15%",
-    "reward",
-    "game"
-   ]
-  },
-  {
-   "q": "What do I need to score to make the board?",
-   "a": "650 points or more in one run.",
-   "tags": [
-    "650",
-    "board",
-    "score",
-    "leaderboard",
-    "qualify"
-   ]
-  },
-  {
-   "q": "How does the weekly board work?",
-   "a": "The highest score from Monday through Sunday close wins. The board resets every Monday, and ties go to the score posted first.",
-   "tags": [
     "weekly",
-    "leaderboard",
-    "board",
-    "champion",
-    "monday",
-    "reset"
-   ]
-  },
-  {
-   "q": "What does the weekly winner get?",
-   "a": "1st place gets 50% off their next meal and 2nd place gets 20% off. These are the prizes shown in the app.",
-   "tags": [
-    "champion",
-    "1st",
-    "2nd",
     "50%",
     "20%",
-    "weekly prize",
-    "winner"
+    "15%",
+    "discount"
+   ]
+  },
+  {
+   "q": "How do I make the weekly board?",
+   "a": "Score 650 points or more in one run.",
+   "tags": [
+    "650",
+    "board",
+    "qualify",
+    "score",
+    "leaderboard"
    ]
   },
   {
    "q": "When does the weekly board reset?",
-   "a": "Every Monday. It runs Monday through Sunday close.",
+   "a": "Every Monday. The week runs Monday through Sunday close.",
    "tags": [
     "reset",
     "monday",
     "weekly",
     "when",
-    "board"
+    "week"
    ]
   },
   {
-   "q": "How do I claim my prize?",
-   "a": "Save your score with a free member account after your run. Winners may be asked to show their code on their phone and a matching account at the counter.",
+   "q": "Who wins the weekly board?",
+   "a": "The highest score from Monday through Sunday close wins 50% off their next meal. Second place wins 20% off.",
+   "tags": [
+    "champion",
+    "winner",
+    "1st",
+    "2nd",
+    "weekly"
+   ]
+  },
+  {
+   "q": "What if two players tie?",
+   "a": "The score posted first wins.",
+   "tags": [
+    "tie",
+    "tied",
+    "same score",
+    "rules"
+   ]
+  },
+  {
+   "q": "How do I claim a game prize?",
+   "a": "After a run, save your score with a free member account. Winners may be asked to show their code on their phone at the counter.",
    "tags": [
     "claim",
-    "redeem",
     "prize",
+    "redeem",
     "counter",
-    "show",
-    "code"
+    "show phone"
    ]
   },
   {
-   "q": "Can cheating get me disqualified?",
-   "a": "Yes. Scores made with cheats, scripts, bots or multiple accounts are disqualified.",
+   "q": "When do I pick up my weekly prize?",
+   "a": "I don't have a pickup schedule. Winners may be asked to show their code and matching account at the counter. Ask staff for timing.",
+   "tags": [
+    "pickup",
+    "prize",
+    "when",
+    "collect"
+   ]
+  },
+  {
+   "q": "Are cheats allowed in the game?",
+   "a": "No. Scores made with cheats, scripts, bots or multiple accounts are disqualified.",
    "tags": [
     "cheat",
     "bot",
-    "disqualified",
     "rules",
-    "fair"
+    "disqualified"
    ]
   },
   {
-   "q": "Is the game a game of luck?",
-   "a": "No, it's a game of skill. Prizes depend only on your score and where it ranks on the weekly board.",
+   "q": "Does buying food help me win?",
+   "a": "No. A purchase does not improve your chances of winning. No purchase is necessary.",
+   "tags": [
+    "purchase",
+    "buy",
+    "chances",
+    "fair",
+    "no purchase"
+   ]
+  },
+  {
+   "q": "Is the game luck or skill?",
+   "a": "Hibachi Catch is a game of skill. Prizes depend only on your score and your weekly rank.",
    "tags": [
     "skill",
     "luck",
@@ -655,234 +685,237 @@
    ]
   },
   {
-   "q": "Do employees win prizes?",
-   "a": "Employees and their household members may play but can't win prizes.",
-   "tags": [
-    "employee",
-    "staff",
-    "eligible",
-    "winner",
-    "rules"
-   ]
-  },
-  {
    "q": "What is the Daily Spin?",
-   "a": "A free wheel you can spin once per day as a member. Every slice wins something.",
+   "a": "A free daily wheel where every slice wins something, such as points or a food discount.",
    "tags": [
     "spin",
-    "daily spin",
     "wheel",
+    "daily",
     "free",
-    "daily"
+    "prize"
    ]
   },
   {
    "q": "How often can I spin?",
-   "a": "Once per member per day, by Los Angeles time.",
+   "a": "Once per member per day (Los Angeles time). It's always free and never costs tokens.",
    "tags": [
     "spin",
     "daily",
     "once",
-    "how often",
-    "limit"
-   ]
-  },
-  {
-   "q": "Does the spin cost anything?",
-   "a": "No. It's always free. Spins are never sold and can't be earned by buying anything.",
-   "tags": [
-    "spin",
-    "free",
-    "cost",
-    "buy"
+    "limit",
+    "how often"
    ]
   },
   {
    "q": "What can I win on the Daily Spin?",
-   "a": "+50 pts (30%), +100 pts (20%), +75 pts (15%), $2 off a hibachi plate (15%), free extra Yum-Yum sauce (8%), free side of fried rice (7%), or 10% off your order (5%).",
+   "a": "+50, +100 or +75 reward points, $2 off a hibachi plate, free extra Yum-Yum, free side of fried rice, or 10% off your order.",
    "tags": [
     "spin",
     "prizes",
-    "odds",
-    "chance",
     "wheel",
-    "win"
+    "win",
+    "points"
    ]
   },
   {
-   "q": "How long are spin food prizes good for?",
-   "a": "3 days at our Compton location, one reward per visit. They can't be combined with other rewards, have no cash value and can't be transferred.",
+   "q": "What are the odds on the Daily Spin?",
+   "a": "+50 pts 30%, +100 pts 20%, +75 pts 15%, $2 off a plate 15%, free Yum-Yum 8%, free fried rice 7%, 10% off your order 5%.",
    "tags": [
+    "odds",
+    "chance",
     "spin",
+    "percent",
+    "probability"
+   ]
+  },
+  {
+   "q": "How long do spin food prizes last?",
+   "a": "3 days at the Compton location. Limit one reward per visit, and rewards can't be combined or exchanged for cash.",
+   "tags": [
     "expire",
     "3 days",
-    "valid",
+    "spin",
     "prize",
+    "valid"
+   ]
+  },
+  {
+   "q": "Can I use two rewards at once?",
+   "a": "No. It's one reward per visit, and rewards can't be combined with others.",
+   "tags": [
+    "combine",
+    "stack",
+    "one per visit",
+    "rewards",
     "rules"
    ]
   },
   {
-   "q": "Does the spin give alcohol?",
-   "a": "No. No prize includes alcohol.",
+   "q": "Can I trade my prize for cash?",
+   "a": "No. Prizes and points have no cash value and can't be transferred.",
    "tags": [
-    "alcohol",
-    "spin",
+    "cash",
+    "transfer",
+    "value",
     "prize",
-    "drinks"
+    "points"
    ]
   },
   {
    "q": "How do I join the rewards club?",
-   "a": "Sign up for a free member account with your name, phone number and email. Join anytime from the app, or after a game run to save your score.",
+   "a": "Sign up free in the app with your name, phone number and email. We confirm your number with a text code.",
    "tags": [
     "join",
     "sign up",
     "register",
-    "account",
-    "member",
-    "rewards"
+    "rewards",
+    "club",
+    "member"
    ]
   },
   {
    "q": "What do I get for joining?",
-   "a": "The app offers a Free Extra Yum-Yum plus 10% off your next plate.",
+   "a": "The app offers a free extra Yum-Yum plus 10% off your next plate.",
    "tags": [
     "join",
     "welcome",
     "offer",
     "bonus",
-    "free",
-    "sign up"
+    "free"
    ]
   },
   {
-   "q": "Is it free to join?",
+   "q": "Is joining free?",
    "a": "Yes, a member account is free.",
    "tags": [
     "free",
     "join",
     "cost",
-    "account",
-    "member"
+    "membership"
    ]
   },
   {
-   "q": "Who can join?",
-   "a": "Legal residents of the United States who are 13 or older. Players under 18 need a parent's or guardian's permission.",
-   "tags": [
-    "age",
-    "eligible",
-    "kids",
-    "13",
-    "join",
-    "who"
-   ]
-  },
-  {
-   "q": "Can I have more than one account?",
+   "q": "Can my whole family use one account?",
    "a": "No. It's one free account per person and per phone.",
    "tags": [
-    "multiple",
-    "accounts",
-    "one per",
-    "phone",
-    "limit"
+    "account",
+    "family",
+    "share",
+    "one per phone"
    ]
   },
   {
-   "q": "Why do you need my phone number?",
-   "a": "Your account is tied to the phone it was made on. The live app confirms your number with a text code.",
+   "q": "How old do I have to be?",
+   "a": "13 or older. If you're under 18, you need a parent's or guardian's permission.",
    "tags": [
-    "phone",
-    "verify",
-    "text code",
-    "sms",
-    "account"
+    "age",
+    "kids",
+    "minor",
+    "13",
+    "parent"
    ]
   },
   {
-   "q": "How do points work?",
-   "a": "Points come from the Daily Spin and from purchases. They go into your Lucky Dragon Hibachi Rewards account, and you can trade them for rewards. Points have no cash value.",
+   "q": "Is there a kid mode?",
+   "a": "I don't see a kid mode in the app. Under-18 players need a parent's or guardian's permission.",
+   "tags": [
+    "kid",
+    "child",
+    "mode",
+    "minor",
+    "parent"
+   ]
+  },
+  {
+   "q": "How do reward points work?",
+   "a": "Points from the Daily Spin and from purchases go into your Lucky Dragon Hibachi Rewards account. Trade them for rewards in the app.",
    "tags": [
     "points",
-    "pts",
     "stars",
+    "pts",
     "earn",
-    "how",
     "rewards"
    ]
   },
   {
    "q": "How many points do I get per dollar?",
-   "a": "I don't have a points-per-dollar number. Ask staff or call 562-564-9200.",
+   "a": "I don't have the exact points-per-dollar rate. Please ask staff.",
    "tags": [
     "ratio",
     "per dollar",
     "points",
     "how many",
-    "earn",
-    "pts"
+    "earn"
    ]
   },
   {
-   "q": "How many points do I get for playing the game?",
-   "a": "The game doesn't give points. It gives scores that can win discounts on the weekly board. Points come from the Daily Spin and purchases.",
+   "q": "How many points do I get per visit?",
+   "a": "I don't have a per-visit number. You can earn points from the Daily Spin and from purchases. Ask staff for details.",
    "tags": [
-    "game points",
+    "visit",
     "points",
-    "play",
+    "check-in",
     "earn",
-    "score"
+    "per visit"
+   ]
+  },
+  {
+   "q": "Do game scores turn into points?",
+   "a": "I don't see game scores converting to points. Game prizes are discounts from the weekly board.",
+   "tags": [
+    "game",
+    "points",
+    "score",
+    "convert"
    ]
   },
   {
    "q": "What rewards can I get with points?",
-   "a": "250 pts: free extra Yum-Yum. 500 pts: free fried rice. 800 pts: free hibachi plate. 1300 pts: dinner for two.",
+   "a": "250 pts: free extra Yum-Yum. 500 pts: free fried rice. 800 pts: free hibachi plate. 1,300 pts: dinner for two.",
    "tags": [
     "rewards",
     "redeem",
     "tiers",
-    "prizes",
+    "cost",
     "free",
-    "points cost",
-    "ladder"
+    "points"
    ]
   },
   {
-   "q": "How much for a free hibachi plate?",
+   "q": "How much is a free hibachi plate?",
    "a": "800 points.",
    "tags": [
     "free plate",
     "800",
-    "hibachi",
     "reward",
-    "points"
+    "cost",
+    "hibachi plate"
    ]
   },
   {
-   "q": "How much for dinner for two?",
-   "a": "1300 points.",
+   "q": "How much is dinner for two?",
+   "a": "1,300 points.",
    "tags": [
     "dinner for two",
     "1300",
     "reward",
-    "points"
+    "cost"
    ]
   },
   {
-   "q": "How do I redeem my points?",
-   "a": "Use the rewards card in the app and show your code at the counter. Ask staff if you need help.",
+   "q": "How do I redeem a reward?",
+   "a": "Pick the reward in the app, then show your code on your phone at the counter. Rewards are one per visit.",
    "tags": [
     "redeem",
     "use",
-    "points",
-    "counter",
-    "reward"
+    "claim",
+    "reward",
+    "counter"
    ]
   },
   {
-   "q": "Do you have levels or tiers?",
-   "a": "I don't have levels for Lucky Dragon. Your points unlock the reward steps (250, 500, 800 and 1300).",
+   "q": "Are there levels or tiers?",
+   "a": "I don't have member levels listed. The reward ladder runs from 250 to 1,300 points.",
    "tags": [
     "levels",
     "tiers",
@@ -892,130 +925,191 @@
   },
   {
    "q": "Is there a birthday reward?",
-   "a": "I don't have birthday details. Ask staff or call 562-564-9200.",
+   "a": "I don't have a birthday reward listed. Please ask staff.",
    "tags": [
     "birthday",
     "bday",
-    "club",
-    "free"
+    "free",
+    "club"
    ]
   },
   {
-   "q": "Can I refer friends?",
-   "a": "Yes. The referral gift is a free fried rice. Ask staff how it works for you.",
+   "q": "Is there a referral bonus?",
+   "a": "Yes. Refer a friend and the referral gift is a free fried rice.",
    "tags": [
     "referral",
     "refer",
     "friend",
     "share",
-    "invite",
-    "free fried rice"
+    "invite"
    ]
   },
   {
-   "q": "Is there a bonus for being nearby?",
-   "a": "When you're near, the app can offer: show it at the counter for double stars on today's order. Turn on location to see it.",
+   "q": "Is there a bonus for showing the app at the counter?",
+   "a": "The app has an offer to show at the counter for double stars on today's order. Ask staff to confirm it's active.",
    "tags": [
-    "nearby",
+    "double",
+    "stars",
+    "counter",
     "bonus",
-    "double stars",
-    "location",
-    "counter"
+    "nearby"
    ]
   },
   {
-   "q": "Do I get points for a Google review?",
-   "a": "No. We don't give points or prizes for reviews. Honest reviews are welcome, and the app has a button to write one on Google.",
+   "q": "What are tokens?",
+   "a": "Tokens aren't being used right now. Hibachi Catch is free to play, and the Daily Spin never costs tokens.",
+   "tags": [
+    "tokens",
+    "game tokens",
+    "play cost",
+    "free"
+   ]
+  },
+  {
+   "q": "Do points expire?",
+   "a": "I don't have an expiration policy for points. Please ask staff. Food prizes from the spin last 3 days.",
+   "tags": [
+    "expire",
+    "points",
+    "expiration",
+    "valid"
+   ]
+  },
+  {
+   "q": "Can I get points for a Google review?",
+   "a": "No. Google doesn't allow points for Google reviews, so a review is just a favor to us. We appreciate honest ones.",
    "tags": [
     "review",
     "google",
     "points",
-    "write",
-    "stars"
+    "yelp"
    ]
   },
   {
-   "q": "Do you have specials?",
-   "a": "Holiday and seasonal specials show up in the app when they're running. Call 562-564-9200 for today's specials.",
+   "q": "What is the review video clip in the game?",
+   "a": "It's a short break that shows clips from Antidote The Foodie's review of Lucky Dragon. It plays after about 90 seconds of total play, between runs, and you can skip it.",
    "tags": [
-    "specials",
-    "deals",
-    "holiday",
-    "seasonal",
-    "promo"
-   ]
-  },
-  {
-   "q": "Is there a happy hour?",
-   "a": "I don't have happy hour details. Ask staff or call 562-564-9200.",
-   "tags": [
-    "happy hour",
-    "deal",
-    "drinks",
-    "time"
+    "halftime",
+    "review",
+    "video",
+    "antidote",
+    "clip",
+    "break"
    ]
   },
   {
    "q": "What languages does the app support?",
-   "a": "Use the 🌐 language menu for English, Español, 简体中文, 繁體中文, 한국어, Tagalog, Tiếng Việt, Հայերեն, فارسی, 日本語, ไทย and Русский.",
+   "a": "Tap the 🌐 button to choose English, Spanish, Chinese (Simplified or Traditional), Korean, Tagalog, Vietnamese, Armenian, Persian, Japanese, Thai or Russian.",
    "tags": [
     "language",
     "spanish",
+    "español",
     "translate",
     "chinese",
     "korean",
-    "español"
+    "vietnamese"
    ]
   },
   {
-   "q": "Is there a kid mode?",
-   "a": "There's no kid mode. Players under 18 need a parent's or guardian's permission to join.",
+   "q": "Can I play with a game controller?",
+   "a": "Yes. Connect a controller, press any button, and use the stick or D-pad to slide the tray.",
    "tags": [
-    "kids",
-    "kid",
-    "child",
-    "parent",
-    "mode"
+    "controller",
+    "gamepad",
+    "xbox",
+    "playstation",
+    "tesla"
    ]
   },
   {
    "q": "How do I add the app to my phone?",
-   "a": "Use Add to Home Screen. On iPhone, tap Share then Add to Home Screen. On Android, use the browser menu then Add to Home screen or Install.",
+   "a": "Use Add to Home Screen. On iPhone, tap Share then Add to Home Screen. On Android or Chrome, tap Install app or use the ⋮ menu. It then opens like an app.",
    "tags": [
     "install",
     "home screen",
     "add",
     "app",
-    "phone",
-    "icon"
+    "wallet",
+    "download"
    ]
   },
   {
-   "q": "Can I get texts and emails from you?",
-   "a": "Only if you opt in. You can stop them any time by replying STOP or unsubscribing.",
+   "q": "Can I add a wallet card?",
+   "a": "I don't have wallet-card info. You can add the app to your Home Screen for quick access.",
    "tags": [
-    "texts",
-    "sms",
-    "email",
-    "marketing",
-    "stop",
-    "unsubscribe"
+    "wallet",
+    "apple wallet",
+    "card",
+    "pass"
    ]
   },
   {
-   "q": "Is my information safe?",
-   "a": "Your info is used only for your rewards account and is never sold.",
+   "q": "Is my information private?",
+   "a": "Your information is used only for your rewards account and is never sold.",
    "tags": [
     "privacy",
     "data",
+    "information",
     "safe",
-    "info",
     "sold"
    ]
   },
   {
-   "q": "Who do I ask for help?",
-   "a": "Ask any staff member, or call 562-564-9200.",
+   "q": "Will you text me?",
+   "a": "Only if you opt in. You can stop opt-in texts anytime by replying STOP or unsubscribing. We also send a text code to confirm your phone number.",
+   "tags": [
+    "text",
+    "sms",
+    "stop",
+    "opt out",
+    "marketing",
+    "privacy"
+   ]
+  },
+  {
+   "q": "Does the app use my location?",
+   "a": "Only if you turn it on. It shows how far you are from us, and your location stays on your phone.",
+   "tags": [
+    "location",
+    "gps",
+    "nearby",
+    "map",
+    "privacy"
+   ]
+  },
+  {
+   "q": "Can employees win prizes?",
+   "a": "Employees and their household members may play but can't win prizes.",
+   "tags": [
+    "employee",
+    "staff",
+    "win",
+    "rules"
+   ]
+  },
+  {
+   "q": "Do prizes include alcohol?",
+   "a": "No, no prize includes alcohol.",
+   "tags": [
+    "alcohol",
+    "prize",
+    "drinks",
+    "free"
+   ]
+  },
+  {
+   "q": "Where can I read the official rules?",
+   "a": "Tap the Game & daily spin official rules link in the app. They are still marked as a draft.",
+   "tags": [
+    "rules",
+    "official",
+    "terms",
+    "legal"
+   ]
+  },
+  {
+   "q": "Who can I ask for help?",
+   "a": "Ask a team member at the counter, or call (562) 564-9200.",
    "tags": [
     "help",
     "staff",
@@ -1025,49 +1119,18 @@
    ]
   },
   {
-   "q": "Do I have to buy food to win?",
-   "a": "No. No purchase or payment is needed to play Hibachi Catch, spin the daily wheel or win a prize. Buying doesn't improve your chances.",
+   "q": "Is the app a final version?",
+   "a": "The menu, prizes and boards shown may still be updated. Please check with staff or call (562) 564-9200 to confirm prices and prizes.",
    "tags": [
-    "purchase",
-    "buy",
-    "necessary",
-    "free",
-    "win",
-    "rules"
-   ]
-  },
-  {
-   "q": "Where can I read the official rules?",
-   "a": "The Game & daily spin official rules link in the app has them. Questions can go to 562-564-9200.",
-   "tags": [
-    "rules",
-    "official",
-    "terms",
-    "legal"
-   ]
-  },
-  {
-   "q": "Do you take reservations?",
-   "a": "I don't have reservation info. Call 562-564-9200.",
-   "tags": [
-    "reservation",
-    "book",
-    "table",
-    "reserve"
-   ]
-  },
-  {
-   "q": "Do you have game tokens?",
-   "a": "Tokens are currently off, and the game is free to play.",
-   "tags": [
-    "tokens",
-    "play",
-    "cost",
-    "free"
+    "sample",
+    "prices",
+    "accuracy",
+    "confirm",
+    "menu"
    ]
   }
  ],
- "updated": "2026-11-11T04:54:10+00:00",
- "source_commit": "cb32805",
+ "updated": "2026-12-05T00:29:51+00:00",
+ "source_commit": "168fd77",
  "app": "lucky-dragon"
 }

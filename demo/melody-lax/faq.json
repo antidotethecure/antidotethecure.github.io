@@ -2,48 +2,54 @@
  "name": "Melody Bar & Grill",
  "phone": "(310) 670-1994",
  "facts": [
-  "Melody Bar & Grill is at 9132 S Sepulveda Blvd, Los Angeles, CA 90045 (Westchester), about 5 minutes from LAX.",
-  "Open since 1952.",
-  "Happy hour is 3–6 every day.",
-  "Margaritas are $6 on Tuesdays.",
-  "Monday: half off burgers, 11–3.",
-  "Tuesday: $4 classic tacos, $6.99 elevated tacos and $6 margaritas.",
-  "Thursday: half off sandwiches, 11–3.",
-  "Friday: $3 sliders, 11–3.",
-  "Karaoke, live bands, DJs, trivia and every game on the TVs happen every week.",
-  "Melody Rewards is free to join, with 100 welcome points.",
-  "Earn 10 points per $1 on eligible purchases, before tip.",
-  "Rewards: 250 pts soft drink or Melody Fries, 500 pts $10 off, 1,000 pts free starter, 1,500 pts free entrée.",
-  "One reward per visit, one prize per day, no stacking.",
-  "A reward pass works once and expires 10 minutes after you open it.",
-  "Birthday bonus is +250 points once a year.",
-  "Referral: +100 points per friend who joins with your code and makes a first visit.",
-  "Location bonus: +100 points once.",
-  "Just Landed: 10% off your first order today with a boarding pass from a flight that landed at LAX in the last 24 hours.",
-  "Melody Approach is the flying game, with Campaign and Survival modes.",
-  "Weekly boards reset every Monday.",
-  "Game prizes are in BETA: boards are live, prizes and game points switch on later.",
-  "Once game rewards are on, 1 point per 100 score, max 50 game points a day.",
-  "No download needed: the app opens in your phone's browser.",
-  "Order from the bar, the patio, to go, or scan your table code.",
-  "Pay your server or bartender; you still earn points on every check.",
+  "Melody Bar & Grill, 9132 S Sepulveda Blvd, Los Angeles, CA 90045 (Westchester). Open since 1952.",
+  "Phone: (310) 670-1994",
+  "Happy hour is 3-6 PM daily.",
+  "Hours: Mon-Fri 11 AM-1:30 AM, Sat-Sun 9 AM-1:30 AM (can vary, call to confirm late night).",
+  "Melody Rewards is free to join.",
+  "10 points per $1 spent (before tip).",
+  "Reward ladder: 2,000 / 4,000 / 8,000 / 12,000 points.",
+  "One reward per day, one-time pass expires 10 minutes after opening.",
+  "Join bonus +100 points; birthday +250 points once a year.",
+  "Referral: +100 points per friend who joins with your code, +100 more when they first use their account.",
+  "Stamp card: 10 stamps (visits of $20+) = 50% off your next order, up to $21.50.",
+  "Just Landed: 10% off your first order with a boarding pass from a flight that landed at LAX in the last 24 hours.",
+  "Mon: half off burgers 11-3. Tue: $4 classic tacos, $6.99 elevated tacos, $6 margaritas. Thu: half off sandwiches 11-3. Fri: $3 sliders 11-3.",
+  "Weekly: karaoke, live bands, DJs, trivia and every game on the TVs.",
+  "Melody Approach is a free flying game with Campaign and Survival weekly boards that reset every Monday.",
+  "Top weekly player on each board wins Free Melody Fries (prizes were still in beta in the app).",
+  "Free parking.",
+  "About a 15-minute walk from LAX terminals.",
+  "No download needed: opens in your phone's browser and can be added to your home screen.",
+  "Order from your phone: pick bar, patio, to go, or scan your table code; pay your server as usual.",
+  "Never free alcohol as a reward.",
+  "Instagram: @melodylax",
   "The app has 12 languages.",
-  "Melody was featured in the L.A. Times.",
-  "Free parking is available.",
-  "LAX crew get 10% off the check with a badge (dine-in)."
+  "Location is only used while the app is open and is never sold."
  ],
  "suggested": [
-  "What are your hours?",
+  "What time is happy hour?",
   "How do I earn points?",
-  "What can I get with my points?",
-  "Tell me about the Melody Approach game",
+  "What rewards can I get and how many points do they cost?",
+  "How do I order from my table?",
   "What are today's specials?",
-  "How do I join Melody Rewards?"
+  "How does Melody Approach work?"
  ],
  "qa": [
   {
-   "q": "Where is Melody?",
-   "a": "Melody Bar & Grill is at 9132 S Sepulveda Blvd, Los Angeles, CA 90045, in Westchester. Tap Directions in the app to navigate.",
+   "q": "What is Melody Bar & Grill?",
+   "a": "Melody is the closest bar to LAX, serving Westchester since 1952. The app lets you see the menu, order from your seat, earn rewards and play games.",
+   "tags": [
+    "about",
+    "melody",
+    "lax",
+    "bar",
+    "since 1952"
+   ]
+  },
+  {
+   "q": "What's the address?",
+   "a": "9132 S Sepulveda Blvd, Los Angeles, CA 90045 (Westchester). Tap Directions in the app for a map.",
    "tags": [
     "address",
     "location",
@@ -64,19 +70,19 @@
   },
   {
    "q": "What are your hours?",
-   "a": "Hours listed for Melody are Mon–Fri 11 AM to 1:30 AM and Sat–Sun 9 AM to 1:30 AM. Hours can vary, so call (310) 670-1994 to confirm late night.",
+   "a": "Mon-Fri 11 AM-1:30 AM and Sat-Sun 9 AM-1:30 AM. Hours can vary, so call (310) 670-1994 to confirm late night.",
    "tags": [
     "hours",
     "open",
     "close",
     "time",
-    "late",
-    "when"
+    "when",
+    "late night"
    ]
   },
   {
    "q": "What time does the kitchen close?",
-   "a": "I don't have a kitchen closing time. Please ask staff or call (310) 670-1994 before you come late.",
+   "a": "I don't have the kitchen closing time. Please call (310) 670-1994 or ask staff.",
    "tags": [
     "kitchen",
     "close",
@@ -86,97 +92,151 @@
    ]
   },
   {
+   "q": "Are you open for breakfast or brunch?",
+   "a": "Weekend brunch runs Saturday and Sunday 9 AM-3 PM. For weekday breakfast details, ask staff or call (310) 670-1994.",
+   "tags": [
+    "brunch",
+    "breakfast",
+    "weekend",
+    "morning",
+    "hours"
+   ]
+  },
+  {
    "q": "Is there parking?",
-   "a": "Yes, parking is free, including a free lot for people picking up travelers. Ask staff if you're unsure where to park.",
+   "a": "Yes, parking is free, including a free lot for people picking up travelers.",
    "tags": [
     "parking",
     "park",
-    "lot",
     "free",
+    "lot",
     "car"
    ]
   },
   {
-   "q": "Can I walk to Melody from LAX?",
-   "a": "Yes, it's about a 15-minute walk from the LAX terminals, and Melody is about 5 minutes away by car.",
+   "q": "Can I walk from LAX?",
+   "a": "Yes, it's about a 15-minute walk from the LAX terminals, and the app says Melody is about 5 minutes away by car.",
    "tags": [
     "walk",
     "lax",
     "airport",
     "distance",
-    "close",
     "near"
    ]
   },
   {
    "q": "When is happy hour?",
-   "a": "Happy hour is 3–6 every day.",
+   "a": "Happy hour is 3-6 PM every day.",
    "tags": [
     "happy hour",
     "hh",
     "time",
-    "3-6",
+    "when",
     "drinks",
-    "deal"
+    "3-6"
+   ]
+  },
+  {
+   "q": "What are the happy hour deals?",
+   "a": "Happy hour is 3-6 daily, with $8 well drinks and $1 off draft beer. Ask staff for the current food specials.",
+   "tags": [
+    "happy hour",
+    "deals",
+    "drink specials",
+    "wells",
+    "draft",
+    "price"
    ]
   },
   {
    "q": "What are the weekly specials?",
-   "a": "Mon: half off burgers 11–3. Tue: $4 classic tacos, $6.99 elevated tacos and $6 margaritas. Thu: half off sandwiches 11–3. Fri: $3 sliders 11–3. Happy hour is 3–6 daily.",
+   "a": "Mon: half off burgers 11-3. Tue: $4 classic tacos, $6.99 elevated tacos and $6 margaritas. Thu: half off sandwiches 11-3. Fri: $3 sliders 11-3. Happy hour is 3-6 daily.",
    "tags": [
     "specials",
-    "deals",
     "weekly",
     "daily",
-    "discount",
-    "day"
+    "deals",
+    "day",
+    "today"
    ]
   },
   {
    "q": "What's the Monday special?",
-   "a": "Mondays are half off burgers from 11 to 3.",
+   "a": "Half off burgers, 11 AM-3 PM.",
    "tags": [
     "monday",
-    "burger",
+    "burgers",
     "half off",
     "special"
    ]
   },
   {
    "q": "What's the Tuesday special?",
-   "a": "Taco Tuesday: $4 classic tacos, $6.99 elevated tacos and $6 margaritas. Taco Tuesday runs 11 AM to midnight.",
+   "a": "Taco Tuesday: $4 classic tacos, $6.99 elevated tacos and $6 margaritas. Tacos run 11 AM to midnight.",
    "tags": [
     "tuesday",
-    "taco",
+    "taco tuesday",
     "tacos",
     "margarita",
-    "special",
-    "$4"
+    "special"
+   ]
+  },
+  {
+   "q": "What are the elevated tacos?",
+   "a": "Baja Shrimp Taco Melt, Smash Burger Taco and Sweet & Spicy Fried Chicken Taco, $6.99 each on Tuesdays.",
+   "tags": [
+    "elevated tacos",
+    "taco tuesday",
+    "tuesday",
+    "shrimp",
+    "chicken"
+   ]
+  },
+  {
+   "q": "What are the classic Taco Tuesday tacos?",
+   "a": "Chicken, Steak, Carnitas, Dockside Fish, Shrimp, Salmon, Avocado, Beyond and Vegan Carnitas, $4 each on Tuesdays.",
+   "tags": [
+    "classic tacos",
+    "taco tuesday",
+    "tuesday",
+    "$4",
+    "tacos"
+   ]
+  },
+  {
+   "q": "Can I order Taco Tuesday tacos on other days?",
+   "a": "No. The app shows them every day, but they can only be added on Tuesdays.",
+   "tags": [
+    "taco tuesday",
+    "other days",
+    "tuesday only",
+    "tacos"
    ]
   },
   {
    "q": "What's the Wednesday special?",
-   "a": "I don't have a Wednesday special in the app. Ask staff or call (310) 670-1994.",
+   "a": "Wednesday has a Happy Hour Lunch, 11 AM-3 PM, with the happy hour food menu (no drink specials). Karaoke is Wednesday night, starting around 10 PM.",
    "tags": [
     "wednesday",
-    "special",
-    "deal",
-    "karaoke"
+    "lunch",
+    "happy hour lunch",
+    "karaoke",
+    "special"
    ]
   },
   {
    "q": "What's the Thursday special?",
-   "a": "Thursdays are half off sandwiches from 11 to 3.",
+   "a": "Half off sandwiches, 11 AM-3 PM.",
    "tags": [
     "thursday",
-    "sandwich",
+    "sandwiches",
     "half off",
     "special"
    ]
   },
   {
    "q": "What's the Friday special?",
-   "a": "Fridays are $3 sliders from 11 to 3.",
+   "a": "$3 sliders, 11 AM-3 PM.",
    "tags": [
     "friday",
     "sliders",
@@ -185,411 +245,238 @@
    ]
   },
   {
-   "q": "What are the elevated tacos on Tuesday?",
-   "a": "The $6.99 elevated tacos are the Baja Shrimp Taco Melt, the Smash Burger Taco and the Sweet & Spicy Fried Chicken Taco.",
+   "q": "Do you have karaoke, DJs or live music?",
+   "a": "Yes. Every week has karaoke, live bands, DJs and trivia, and every game is on the TVs. Ask staff or call for exact nights and times.",
    "tags": [
-    "elevated tacos",
-    "taco tuesday",
-    "6.99",
-    "shrimp",
-    "smash burger",
-    "chicken"
-   ]
-  },
-  {
-   "q": "Which classic tacos are $4 on Tuesday?",
-   "a": "Chicken, Steak, Carnitas, Dockside Fish, Shrimp, Salmon, Avocado, Beyond and Vegan Carnitas tacos are $4 each on Tuesdays.",
-   "tags": [
-    "classic tacos",
-    "$4",
-    "tuesday",
-    "taco",
-    "menu"
-   ]
-  },
-  {
-   "q": "Can I order Taco Tuesday tacos on other days?",
-   "a": "No. The Taco Tuesday tacos can only be added to an order on Tuesdays. The regular tacos are available other days.",
-   "tags": [
-    "taco tuesday",
-    "other days",
-    "tuesday only",
-    "order"
-   ]
-  },
-  {
-   "q": "Are margaritas $6 every day?",
-   "a": "No, the $6 house margarita price is on Tuesdays.",
-   "tags": [
-    "margarita",
-    "$6",
-    "tuesday",
-    "price",
-    "drink"
-   ]
-  },
-  {
-   "q": "What entertainment do you have?",
-   "a": "Every week there's karaoke, live bands, DJs, trivia and every game on the TVs.",
-   "tags": [
-    "entertainment",
     "karaoke",
     "dj",
     "live music",
     "bands",
     "events",
-    "trivia"
-   ]
-  },
-  {
-   "q": "What nights is karaoke?",
-   "a": "Karaoke runs weekly, but the app doesn't list the night. Ask staff or call (310) 670-1994.",
-   "tags": [
-    "karaoke",
-    "night",
-    "day",
-    "time",
-    "sing"
-   ]
-  },
-  {
-   "q": "Do you show sports games?",
-   "a": "Yes, every game is on the TVs. The app also has live LA and California team scores under Sports.",
-   "tags": [
-    "sports",
-    "tv",
-    "game",
-    "watch",
-    "nfl",
-    "nba",
-    "dodgers"
+    "entertainment"
    ]
   },
   {
    "q": "Is there a cover charge?",
-   "a": "I don't have cover charge details for every event. Ask staff or call (310) 670-1994.",
+   "a": "Most events, like happy hour, Sunday DJ and game watch parties, have no cover. I don't have cover info for late Friday and Saturday DJ nights, so please ask staff.",
    "tags": [
     "cover",
     "charge",
     "entry",
     "fee",
-    "dj"
+    "dj",
+    "events"
    ]
   },
   {
-   "q": "Can I make a reservation?",
-   "a": "I don't have reservation info in the app. Please call (310) 670-1994.",
+   "q": "Can I watch the game at Melody?",
+   "a": "Yes, every game is on the TVs. The app also shows live LA scores and where to watch each game.",
    "tags": [
-    "reservation",
-    "reserve",
-    "book",
-    "table",
-    "party"
+    "sports",
+    "game",
+    "tv",
+    "watch",
+    "nfl",
+    "football",
+    "scores"
    ]
   },
   {
-   "q": "Do you host private events?",
-   "a": "Yes, Melody hosts private events for about 10 to 150 guests. Call (310) 670-1994 for details.",
+   "q": "Do you have trivia night?",
+   "a": "The app lists trivia as part of the weekly lineup. I don't have the exact night or time, so please ask staff.",
    "tags": [
-    "private",
-    "event",
-    "party",
-    "group",
-    "book",
-    "birthday"
-   ]
-  },
-  {
-   "q": "Do you do catering or delivery?",
-   "a": "Catering is available, and delivery is through DoorDash. Call (310) 670-1994 for catering.",
-   "tags": [
-    "catering",
-    "delivery",
-    "doordash",
-    "takeout",
-    "to go"
+    "trivia",
+    "night",
+    "weekly",
+    "time",
+    "bar trivia"
    ]
   },
   {
    "q": "How do I join Melody Rewards?",
-   "a": "Joining is free and takes about 10 seconds in the app. You get 100 welcome points and your gold Melody Rewards card on your phone.",
+   "a": "Tap the sign in or join option in the app. It's free and takes about 10 seconds. You get 100 welcome points.",
    "tags": [
     "join",
     "sign up",
     "signup",
     "register",
     "rewards",
-    "member",
-    "free"
+    "free",
+    "account"
    ]
   },
   {
-   "q": "Do I need to download an app?",
-   "a": "No download needed. The app opens in your phone's browser, and you can add it to your home screen. Find it through Instagram @melodylax or the QR code at your table.",
-   "tags": [
-    "download",
-    "install",
-    "app",
-    "home screen",
-    "qr"
-   ]
-  },
-  {
-   "q": "How do I add it to my home screen?",
-   "a": "Open the app in your phone's browser and use the browser's Add to Home Screen option. Notifications on iPhone need the app on your Home Screen (iOS 16.4 or newer).",
-   "tags": [
-    "home screen",
-    "install",
-    "iphone",
-    "add",
-    "shortcut"
-   ]
-  },
-  {
-   "q": "Is Melody Rewards free?",
-   "a": "Yes, it's free to join. One account per person.",
+   "q": "How much does it cost to join?",
+   "a": "Nothing. Melody Rewards is free, one account per person.",
    "tags": [
     "free",
     "cost",
+    "join",
     "price",
-    "rewards",
-    "join"
+    "rewards"
    ]
   },
   {
-   "q": "Is there a wallet card for Apple or Google Wallet?",
-   "a": "Not yet. You carry your gold Melody Rewards card inside the app.",
-   "tags": [
-    "wallet",
-    "apple",
-    "google",
-    "card",
-    "pass"
-   ]
-  },
-  {
-   "q": "How do I see my rewards card?",
-   "a": "Tap My Rewards Card in the app to see your card ID, points, next reward and QR code.",
-   "tags": [
-    "card",
-    "my card",
-    "qr",
-    "points",
-    "balance"
-   ]
-  },
-  {
-   "q": "How do points work?",
-   "a": "You earn 10 points per $1 on eligible purchases, before tip. You also get bonuses for joining, your birthday, referrals and games.",
+   "q": "How many points do I earn per dollar?",
+   "a": "10 points per $1 on eligible purchases, before tip.",
    "tags": [
     "points",
-    "how",
-    "earn",
     "ratio",
     "per dollar",
+    "how many points",
+    "earn",
     "pts",
     "stars"
    ]
   },
   {
-   "q": "How many points do I get per dollar?",
-   "a": "10 points per $1 on eligible purchases, before tip.",
-   "tags": [
-    "ratio",
-    "per dollar",
-    "points",
-    "10 points",
-    "how many points",
-    "spend"
-   ]
-  },
-  {
    "q": "How do I get points for my visit?",
-   "a": "Tap Add my visit, then snap your receipt or type the check number, total and date (today or yesterday). Once Melody connects its register system, this will be automatic.",
+   "a": "Tap \"Add my visit\" in the app and snap your receipt or type the check number, total and date (today or yesterday). One receipt per day, each check counts once, up to $150 per check.",
    "tags": [
-    "add visit",
+    "add my visit",
     "receipt",
     "check",
-    "claim",
-    "points",
-    "scan"
-   ]
-  },
-  {
-   "q": "Are there limits on adding a visit?",
-   "a": "One receipt per member per day, each check once, and up to $150 per check. Claims are checked against Melody's sales report, and points from made-up checks are removed.",
-   "tags": [
-    "limit",
-    "receipt",
-    "claim",
-    "cap",
-    "$150",
-    "check"
-   ]
-  },
-  {
-   "q": "Can I add yesterday's receipt?",
-   "a": "Yes, you can enter a check dated today or yesterday.",
-   "tags": [
-    "yesterday",
-    "receipt",
-    "date",
-    "claim",
-    "late"
-   ]
-  },
-  {
-   "q": "Do I earn points when I order from my phone?",
-   "a": "Yes. You pay your server or bartender like normal and still earn points on every check. Members earn 10 points per $1 on drinks and 10 per $1 on food.",
-   "tags": [
-    "order",
-    "points",
-    "phone",
     "earn",
-    "check"
+    "points",
+    "claim"
    ]
   },
   {
-   "q": "What do I get for joining?",
-   "a": "You get 100 welcome points when you join.",
+   "q": "Is there a daily limit on points?",
+   "a": "Yes, 100 points a day in total from purchases, picks and the location bonus. Join, birthday, feedback and referral bonuses are outside that limit, and games have their own 50-a-day limit.",
    "tags": [
-    "welcome",
-    "join",
-    "bonus",
-    "100 points",
-    "sign up"
+    "daily limit",
+    "cap",
+    "max",
+    "points per day",
+    "limit"
+   ]
+  },
+  {
+   "q": "Do I earn points on tax or tip?",
+   "a": "Points are on eligible purchases before tip. I don't have a full list of what's excluded, so ask staff.",
+   "tags": [
+    "tip",
+    "tax",
+    "eligible",
+    "points",
+    "excluded"
+   ]
+  },
+  {
+   "q": "Will fake receipts work?",
+   "a": "No. Claims are checked against the restaurant's sales report, and points from made-up checks are removed.",
+   "tags": [
+    "fake",
+    "receipt",
+    "cheat",
+    "verify",
+    "check"
    ]
   },
   {
    "q": "What rewards can I get?",
-   "a": "250 pts: free soft drink or Melody Fries. 500 pts: $10 off your check. 1,000 pts: free starter (Fried Green Beans, Avocado Toast or Chicken Pot Stickers). 1,500 pts: free entrée up to $21.50 (Mac & Cheese, Melody Burger, burrito, tacos or Baby Back Ribs & Fries).",
+   "a": "2,000 points: free soft drink or Melody Fries. 4,000: $10 off your check. 8,000: free starter (Fried Green Beans, Avocado Toast or Chicken Pot Stickers). 12,000: free meal, any entrée up to $21.50.",
    "tags": [
     "rewards",
     "prizes",
     "free",
     "cost",
     "points",
-    "menu",
+    "catalog",
     "redeem"
    ]
   },
   {
-   "q": "How many points for a free soft drink or Melody Fries?",
-   "a": "250 points.",
+   "q": "How many points for a free drink or fries?",
+   "a": "2,000 points for a free soft drink or Melody Fries.",
    "tags": [
-    "250",
+    "free fries",
     "soft drink",
-    "fries",
-    "melody fries",
+    "2000",
     "reward",
     "cost"
    ]
   },
   {
    "q": "How many points for $10 off?",
-   "a": "500 points gets you $10 off your check.",
+   "a": "4,000 points for $10 off your check.",
    "tags": [
-    "500",
     "$10 off",
-    "check",
+    "4000",
+    "discount",
     "reward",
-    "discount"
+    "check"
    ]
   },
   {
    "q": "How many points for a free starter?",
-   "a": "1,000 points. Pick Fried Green Beans, Avocado Toast or Chicken Pot Stickers.",
+   "a": "8,000 points for a free starter: Fried Green Beans, Avocado Toast or Chicken Pot Stickers.",
    "tags": [
-    "1000",
-    "starter",
+    "free starter",
+    "8000",
     "appetizer",
-    "free",
     "reward"
    ]
   },
   {
    "q": "How many points for a free meal?",
-   "a": "1,500 points for a free entrée up to $21.50: any Mac & Cheese, Melody Burger, burrito, tacos or Baby Back Ribs & Fries.",
+   "a": "12,000 points for a free entrée up to $21.50, such as Mac & Cheese, Melody Burger, a burrito, tacos or Baby Back Ribs & Fries.",
    "tags": [
-    "1500",
-    "entree",
     "free meal",
-    "mac",
-    "burger",
-    "reward"
+    "12000",
+    "entree",
+    "reward",
+    "lobster mac"
    ]
   },
   {
    "q": "How do I use a reward?",
-   "a": "Tap Use reward and show the live pass to your server, who applies it. The points come off when you open the pass.",
+   "a": "Tap \"Use reward\" and show the live pass to your server, who applies it. Points come off when you open the pass. It works once and expires 10 minutes after it opens.",
    "tags": [
     "redeem",
     "use reward",
     "pass",
     "server",
-    "claim"
+    "how to",
+    "code"
    ]
   },
   {
-   "q": "How long does a reward pass last?",
-   "a": "A pass works once and expires 10 minutes after it opens. A used or expired code never works again.",
-   "tags": [
-    "pass",
-    "expire",
-    "10 minutes",
-    "code",
-    "timer",
-    "redeem"
-   ]
-  },
-  {
-   "q": "Can I use more than one reward in a day?",
-   "a": "No. It's one reward per visit and one prize per day (Los Angeles date), per member and per phone. A second one shows Come back tomorrow.",
-   "tags": [
-    "limit",
-    "one per day",
-    "reward",
-    "prize",
-    "stack",
-    "visit"
-   ]
-  },
-  {
-   "q": "Can I stack rewards or combine offers?",
-   "a": "No, there's no stacking. A referral also doesn't stack with another reward on the same visit.",
+   "q": "Can I use more than one reward at a time?",
+   "a": "No. It's one reward per visit, one prize per day, and rewards don't stack.",
    "tags": [
     "stack",
     "combine",
-    "together",
-    "offers",
-    "rewards"
+    "one per day",
+    "limit",
+    "reward"
    ]
   },
   {
-   "q": "Can I get free alcohol with points?",
+   "q": "Do rewards expire or have cash value?",
+   "a": "The live pass expires 10 minutes after you open it. Rewards have no cash value and can't be transferred.",
+   "tags": [
+    "expire",
+    "cash value",
+    "transfer",
+    "reward",
+    "pass"
+   ]
+  },
+  {
+   "q": "Can I get a free alcoholic drink as a reward?",
    "a": "No. Rewards are never free alcohol.",
    "tags": [
     "alcohol",
     "free drink",
     "reward",
-    "margarita",
-    "beer"
-   ]
-  },
-  {
-   "q": "Can I give my points to someone else or cash them out?",
-   "a": "No. Rewards have no cash value and can't be transferred. Points also don't move between restaurants.",
-   "tags": [
-    "transfer",
-    "cash",
-    "gift",
-    "points",
-    "share"
+    "margarita"
    ]
   },
   {
    "q": "Do my points expire?",
-   "a": "I don't have expiry details. Points you've earned stay in your balance unless the program ends. Ask staff if you're unsure.",
+   "a": "I don't have expiry details. The rules say earned points stay in your balance unless the program ends. Ask staff for more.",
    "tags": [
     "expire",
     "expiration",
@@ -598,126 +485,160 @@
    ]
   },
   {
+   "q": "Is there a stamp card?",
+   "a": "Yes. You get one stamp for each visit where you spend $20 or more before tip, at most one a day. 10 stamps = 50% off your next order, up to $21.50.",
+   "tags": [
+    "stamp",
+    "stamp card",
+    "punch card",
+    "visits",
+    "50% off"
+   ]
+  },
+  {
+   "q": "When does a stamp count?",
+   "a": "Once staff confirm that visit's receipt against the register.",
+   "tags": [
+    "stamp",
+    "confirm",
+    "receipt",
+    "staff"
+   ]
+  },
+  {
+   "q": "Does the stamp card reward count as my daily reward?",
+   "a": "Yes, it counts as that visit's one reward and is used with a live pass like any reward.",
+   "tags": [
+    "stamp",
+    "reward",
+    "one per day",
+    "pass"
+   ]
+  },
+  {
    "q": "Are there levels or tiers?",
-   "a": "No. Melody Rewards is one simple points program with no levels.",
+   "a": "No. The app doesn't have levels or tiers, just your points balance and the stamp card.",
    "tags": [
     "levels",
     "tiers",
     "vip",
-    "status"
+    "status",
+    "regular"
    ]
   },
   {
    "q": "Is there a birthday reward?",
-   "a": "Yes, you get +250 points once a year on your birthday.",
+   "a": "Yes, you get +250 points once a year on your birthday as a Melody Rewards member.",
    "tags": [
     "birthday",
-    "bonus",
+    "bday",
     "250",
     "club",
-    "free"
+    "bonus"
    ]
   },
   {
    "q": "How does the referral program work?",
-   "a": "Tap Text a friend on your member card to send your invite link. Your friend joins with your code and comes in. You get +100 points, and they get 100 welcome points too.",
+   "a": "Tap Text a friend on your member card to send your invite link. You get +100 points when they join with your code, and +100 more the first time they use their account. They get 100 welcome points too.",
    "tags": [
     "referral",
     "refer",
     "friend",
     "invite",
     "share",
-    "100 points"
+    "code"
    ]
   },
   {
-   "q": "When do I get my referral points?",
-   "a": "They pay once per friend, after that friend's first visit.",
+   "q": "Can I use a friend's referral code?",
+   "a": "Yes, one friend's code per member, entered once when you join. It can't be changed later and you can't use your own.",
    "tags": [
     "referral",
+    "code",
     "friend",
-    "first visit",
-    "when",
+    "join",
+    "own code"
+   ]
+  },
+  {
+   "q": "Is there a bonus for leaving feedback?",
+   "a": "Yes, you get points for telling us how we did with a star rating in the app, one time.",
+   "tags": [
+    "feedback",
+    "rating",
+    "review",
+    "bonus",
+    "stars",
     "points"
    ]
   },
   {
-   "q": "Can I enter a friend's referral code later?",
-   "a": "No. You can enter one friend's code once, when you join. It can't be changed later, and you can't use your own.",
+   "q": "Is there a bonus for watching the review video?",
+   "a": "Yes, +100 points once for watching at least 60 seconds of the Melody food review in the app. Skipping ahead doesn't count.",
    "tags": [
-    "referral",
-    "code",
-    "enter",
-    "change",
-    "own"
+    "video",
+    "review",
+    "watch",
+    "bonus",
+    "100 points"
    ]
   },
   {
-   "q": "Is there a bonus for turning on nearby alerts?",
-   "a": "Yes, a one-time +100 points. Location and notifications need to be on when you open the app on at least 3 different days spanning at least 7 days. It's added automatically.",
+   "q": "What is the location bonus?",
+   "a": "If you turn on nearby alerts and have location and notifications on when you open the app on at least 3 different days over at least 7 days, you get +100 points, once.",
    "tags": [
     "location",
     "bonus",
     "nearby",
     "alerts",
-    "100 points",
-    "buddy"
-   ]
-  },
-  {
-   "q": "Is there a bonus for reviewing Melody?",
-   "a": "Yes, you get +50 points once for telling us how we did in the app.",
-   "tags": [
-    "review",
-    "feedback",
-    "bonus",
-    "50 points",
-    "rate"
+    "buddy",
+    "100 points"
    ]
   },
   {
    "q": "Is there an early-bird bonus?",
-   "a": "I don't have early-bird details. Ask staff.",
+   "a": "I don't have an early-bird bonus in the app. Ask staff about current offers.",
    "tags": [
     "early bird",
-    "founding",
     "bonus",
-    "gift"
+    "early",
+    "offer"
    ]
   },
   {
    "q": "What is the Just Landed deal?",
-   "a": "If you landed at LAX in the last 24 hours, show your boarding pass to your server for 10% off your first order today. One per guest per day, and it can't be combined with other offers.",
+   "a": "Landed at LAX in the last 24 hours? Show your boarding pass to your server for 10% off your first order today. One per guest per day, can't be combined with other offers.",
    "tags": [
     "just landed",
     "boarding pass",
-    "lax",
-    "10%",
-    "discount",
-    "flight"
+    "airport",
+    "flight",
+    "10% off",
+    "discount"
    ]
   },
   {
-   "q": "Is there a discount for airport workers?",
-   "a": "Melody offers 10% off the check for verified LAX-area workers with a badge or proof of employment, dine-in only. It can't be combined with other promos. Ask staff for details.",
+   "q": "Is there an LAX crew discount?",
+   "a": "Yes, 10% off the check for LAX-area workers with a badge or proof of employment, dine-in only and not combined with other promos.",
    "tags": [
     "lax crew",
-    "airport",
     "employee",
     "badge",
     "discount",
-    "10%"
+    "airline",
+    "tsa"
    ]
   },
   {
    "q": "What is Melody Approach?",
-   "a": "It's Melody's free arcade flying game: a night dogfight over LA. Pick Campaign (10 levels over a real SoCal route) or Survival (no finish line).",
+   "a": "A free arcade flying game over LA. Fly through Campaign (10 levels with six bosses, ending with a landing at LAX) or Survival (no finish line, it keeps getting harder).",
    "tags": [
     "melody approach",
     "game",
-    "plane",
     "flying",
-    "arcade"
+    "plane",
+    "arcade",
+    "play"
    ]
   },
   {
@@ -729,562 +650,382 @@
     "drag",
     "boost",
     "slow-mo",
-    "plane"
+    "hourglass"
    ]
   },
   {
-   "q": "What is Campaign mode?",
-   "a": "Campaign has 10 levels of about 45 seconds each. You take off from LAX, fly past Hollywood, Venice Beach and Nalu Vida, Melody and the stadium in Inglewood, the 105 into Compton, then Long Beach and the Queen Mary. Then you land back at LAX. Each level is a little harder, with six boss fights.",
-   "tags": [
-    "campaign",
-    "levels",
-    "route",
-    "boss",
-    "game"
-   ]
-  },
-  {
-   "q": "What is Survival mode?",
-   "a": "There's no finish line. The game keeps getting harder, and your time survived is your score.",
-   "tags": [
-    "survival",
-    "time",
-    "endless",
-    "game",
-    "mode"
-   ]
-  },
-  {
-   "q": "How do I score in Melody Approach?",
-   "a": "You shoot down jets, UFOs, choppers and bosses, and catch Melody's food and music notes. Campaign is ranked by score; Survival by the longest time survived.",
+   "q": "How does scoring work in Melody Approach?",
+   "a": "You score by shooting down enemies and bosses, and by catching Melody's food and music notes. Campaign ranks by score, Survival by the longest time you last.",
    "tags": [
     "score",
+    "scoring",
     "points",
-    "game",
-    "catch",
-    "food",
-    "shoot"
+    "campaign",
+    "survival",
+    "how to win"
    ]
   },
   {
-   "q": "When do the guns turn on?",
-   "a": "Guns go live about 20 seconds into a flight. Beating levels and bosses (or flying longer in Survival) unlocks stronger guns, which use limited ammo refilled by ammo crates.",
-   "tags": [
-    "guns",
-    "ammo",
-    "weapons",
-    "crate",
-    "game"
-   ]
-  },
-  {
-   "q": "How many hits can my plane take?",
-   "a": "Three hits and your plane goes down, and the game is over. Every enemy attack is warned first.",
+   "q": "How do I lose in Melody Approach?",
+   "a": "The game ends when your health runs out. Three hits takes your plane down.",
    "tags": [
     "health",
-    "hits",
     "lose",
     "game over",
+    "hits",
     "crash"
    ]
   },
   {
-   "q": "Is there a calm mode without combat?",
-   "a": "Yes. Pause and tap the ⚔️ button to switch to a calm flight with no combat.",
+   "q": "Can I play without fighting?",
+   "a": "Yes. Pause and switch combat off (the ⚔️ button) for a calm flight.",
    "tags": [
     "calm",
     "no combat",
+    "peaceful",
     "pause",
-    "easy",
-    "peaceful"
+    "easy"
    ]
   },
   {
-   "q": "Is the game free? Do I need an account?",
-   "a": "It's free to play, with or without an account. No purchase necessary.",
+   "q": "When do the guns turn on?",
+   "a": "About 20 seconds into a flight. Beating levels and bosses (or flying longer in Survival) unlocks stronger guns, and ammo crates refill your ammo.",
    "tags": [
-    "free",
+    "guns",
+    "weapons",
+    "ammo",
+    "crates",
+    "unlock"
+   ]
+  },
+  {
+   "q": "How long is a Campaign level?",
+   "a": "About 45 seconds each, over a real SoCal route from LAX to Hollywood, Venice, Melody, Inglewood, Compton and Long Beach.",
+   "tags": [
+    "level",
+    "campaign",
+    "length",
+    "route",
+    "45 seconds"
+   ]
+  },
+  {
+   "q": "Do I need an account to play the game?",
+   "a": "No, it's free to play with or without an account. No purchase necessary.",
+   "tags": [
     "account",
+    "free",
     "play",
-    "purchase",
-    "game"
+    "no purchase"
    ]
   },
   {
    "q": "How often can I play?",
-   "a": "As often as you like. Games stay free for fun and score.",
+   "a": "As often as you like. Points from the game have a daily limit.",
    "tags": [
     "how often",
     "limit",
-    "play",
-    "unlimited",
-    "game"
+    "daily",
+    "play again",
+    "unlimited"
    ]
   },
   {
    "q": "How does the weekly leaderboard work?",
-   "a": "There are two weekly boards: Campaign (by score) and Survival (by longest time). Both reset every Monday. Tap Post my score after a flight to put your score on the board.",
+   "a": "There are two boards: Campaign (by score) and Survival (by longest time). Both reset every Monday. Practice and test flights don't go on the boards.",
    "tags": [
     "leaderboard",
     "weekly",
     "board",
+    "champion",
     "reset",
     "monday",
-    "top flyers",
-    "rank"
+    "top flyers"
    ]
   },
   {
-   "q": "Who wins the weekly prize?",
-   "a": "Once prizes are on, the top player on each weekly board may win the weekly prize shown in the game (currently Free Melody Fries). The game's rules say how winners are contacted.",
+   "q": "What do I win on the weekly board?",
+   "a": "The top Campaign score and the longest Survival time each week may win Free Melody Fries. The app marks weekly prizes as BETA, so ask staff whether they're live and how winners are contacted.",
    "tags": [
-    "weekly",
     "prize",
+    "weekly",
+    "winner",
+    "fries",
     "champion",
-    "winner",
-    "free fries",
-    "top"
+    "win"
    ]
   },
   {
-   "q": "Are game prizes live yet?",
-   "a": "Not yet. The game is in BETA: the boards are live for bragging rights, and prizes and game points switch on soon.",
-   "tags": [
-    "beta",
-    "prizes",
-    "rewards",
-    "game",
-    "soon",
-    "when"
-   ]
-  },
-  {
-   "q": "When are weekly prizes picked?",
-   "a": "The boards reset every Monday. I don't have the exact prize pick time. Ask staff.",
-   "tags": [
-    "prize",
-    "pick",
-    "when",
-    "weekly",
-    "winner",
-    "monday"
-   ]
-  },
-  {
-   "q": "Do I earn points from the game?",
-   "a": "Once game rewards switch on, you earn 1 point per 100 score, up to 50 game points a day (Los Angeles date). Right now they're off.",
+   "q": "How do I get points from the game?",
+   "a": "When game rewards are on, your score turns into 1 point per 100 score, up to 50 game points a day. Ask staff if rewards are live yet.",
    "tags": [
     "game points",
-    "per score",
-    "50",
-    "daily",
-    "cap",
-    "earn"
+    "score",
+    "1 per 100",
+    "50 a day",
+    "ratio"
    ]
   },
   {
-   "q": "Do practice flights count on the leaderboard?",
-   "a": "No. Practice and test flights don't go on the boards. Scores made with cheats, bots or multiple accounts don't count.",
+   "q": "Do cheats count on the leaderboard?",
+   "a": "No. Scores made with cheats, scripts, bots or multiple accounts don't count.",
    "tags": [
-    "practice",
-    "leaderboard",
     "cheat",
+    "bot",
+    "fair",
     "rules",
-    "count"
+    "leaderboard"
    ]
   },
   {
    "q": "What other games are there?",
-   "a": "The Melody Games pack has Trivia, Sports Trivia, Melody Word, Melody Mix (a word scramble), Truth or Dare, and the LA Scoreboard. Play solo or pass the phone around the table.",
+   "a": "Trivia, Sports Trivia, Melody Word (a daily 5-letter word), Melody Mix (word scramble), Truth or Dare, live LA scores and free \"Who wins?\" picks. Play solo or pass the phone around the table.",
    "tags": [
     "games",
     "trivia",
+    "sports trivia",
     "word",
     "mix",
     "truth or dare",
-    "table games"
+    "halftime"
    ]
   },
   {
    "q": "How does Melody Word work?",
-   "a": "It's one daily 5-letter word, the same for everyone that day. You get 6 guesses and up to 2 hints per word. A new word comes every day at midnight LA time.",
+   "a": "Guess the 5-letter word in 6 tries. Everyone gets the same word each day, and you can use up to 2 hints.",
    "tags": [
     "melody word",
+    "daily word",
     "wordle",
-    "daily",
-    "word",
     "hint",
     "5 letter"
    ]
   },
   {
-   "q": "How does Melody Mix work?",
-   "a": "It's a timed word scramble: put the letters in order to solve as many words as you can. You get a hint and 3 skips.",
+   "q": "How many points do the trivia games give?",
+   "a": "When game rewards are on: Trivia and Sports Trivia give 1 point per 2 right answers (up to 5 a round). Melody Mix gives 1 per 2 words (up to 3). Melody Word gives 3 points, or 2 with 1 hint, 1 with 2 hints. Max 10 Games Pack points a day.",
    "tags": [
-    "melody mix",
-    "scramble",
-    "word",
-    "skip",
-    "timer"
+    "trivia points",
+    "games pack",
+    "ratio",
+    "daily cap",
+    "word points"
    ]
   },
   {
-   "q": "How do Trivia and Sports Trivia work?",
-   "a": "Pick a category and answer multiple choice questions on a timer. Faster right answers score more. Sports Trivia lets you pick an LA or California team for a Fan Test and a Fan Rating. You can play solo or pass the phone with 2–6 players.",
-   "tags": [
-    "trivia",
-    "sports trivia",
-    "fan test",
-    "questions",
-    "table",
-    "score"
-   ]
-  },
-  {
-   "q": "Can I earn points from trivia and word games?",
-   "a": "Once game rewards are on: Trivia and Sports Trivia give 1 point per 2 right answers (up to 5 a round), Melody Mix 1 per 2 words (up to 3), and the daily Melody Word 3 points (fewer with hints). Up to 10 Games Pack points a day. Right now rewards are off.",
-   "tags": [
-    "game points",
-    "trivia",
-    "word",
-    "points",
-    "cap",
-    "10 a day"
-   ]
-  },
-  {
-   "q": "How does Truth or Dare work?",
-   "a": "It's a table game for 1–6 players with 3 turns each. You pick Truth or Dare, and anyone can pass. Dares never involve drinking. It's just for fun, with no points.",
+   "q": "Is Truth or Dare safe for a bar?",
+   "a": "Yes. It's just for fun with no points. Dares never involve drinking, and anyone can pass.",
    "tags": [
     "truth or dare",
-    "table game",
-    "dare",
-    "players",
-    "pass"
+    "dares",
+    "drinking",
+    "pass",
+    "fun"
    ]
   },
   {
-   "q": "What is the LA Scoreboard and Who wins picks?",
-   "a": "The LA Scoreboard shows live scores for LA and California teams, for information only (no streams). Who wins? picks are free and just for fun, with no money or wagers. Picks lock when the game starts, and once rewards are on a right pick earns 2 points (max 6 a day).",
+   "q": "Do the \"Who wins?\" picks cost money?",
+   "a": "No. They're free and just for fun, with no money or wagers. Picks lock when the game starts.",
    "tags": [
-    "scoreboard",
-    "scores",
     "picks",
     "who wins",
-    "sports",
-    "live"
-   ]
-  },
-  {
-   "q": "What is Football Squares?",
-   "a": "Every member can get one free square per game by tapping Get my free square. No purchase is necessary. Staff can add extra squares with a purchase, up to the limit shown on each board. Entries close at kickoff, then numbers are drawn at random. Prizes are shown on each board and are never cash or free alcohol.",
-   "tags": [
-    "football squares",
-    "squares",
-    "nfl",
-    "free square",
-    "prize",
-    "board"
+    "betting",
+    "wager",
+    "sports"
    ]
   },
   {
    "q": "How do I order from my table?",
-   "a": "Pick your spot in the app (table number, bar, patio or to go), add items, and send your order. If you scanned a table code, your spot is already picked. Pay your server or bartender like normal.",
+   "a": "Pick where you're sitting (bar, patio, to go, or a table code), add items, and send your order. It goes to the right place. Scanning a table code picks your spot for you.",
    "tags": [
     "order",
     "table",
     "qr",
     "scan",
-    "pay",
-    "bar",
-    "patio",
-    "to go"
+    "menu",
+    "phone"
    ]
   },
   {
-   "q": "Do I pay in the app?",
-   "a": "No. You pay your server or bartender like normal, and you still earn points on every check.",
+   "q": "How do I pay?",
+   "a": "Pay your server or bartender like normal. You still earn points on every check.",
    "tags": [
     "pay",
     "payment",
     "check",
     "bill",
-    "order"
-   ]
-  },
-  {
-   "q": "What does Browse the menu mean if I haven't picked a seat?",
-   "a": "You can browse the menu anytime. To send an order, pick your seat first. Otherwise just order and pay with your server.",
-   "tags": [
-    "menu",
-    "browse",
-    "seat",
-    "order",
     "server"
    ]
   },
   {
+   "q": "Do you take reservations?",
+   "a": "I don't have a booking page. Please call (310) 670-1994.",
+   "tags": [
+    "reservation",
+    "book",
+    "table",
+    "reserve",
+    "call"
+   ]
+  },
+  {
    "q": "What's on the menu?",
-   "a": "The app lists Starters, Mac & Cheese, Burgers, Fries, Soups, Tacos & Burritos and Drinks, plus the Tuesday Taco Tuesday menu. Browse the Menu tab for descriptions.",
+   "a": "Starters, Mac & Cheese, burgers, fries, soups, tacos and burritos, Taco Tuesday specials, plus drinks. Open the Menu tab to see everything with prices.",
    "tags": [
     "menu",
     "food",
-    "what to eat",
-    "categories",
+    "what do you serve",
+    "items",
     "drinks"
    ]
   },
   {
-   "q": "What starters do you have?",
-   "a": "Lemon Pepper Wings, Avocado Toast, BBQ Rib Grilled Cheese Bites, Buttermilk Chicken Strips & Fries, Chicken Pot Stickers, Fried Green Beans, Fried Shrimp, Jalapeno Calamari, Lettuce Wraps and Baby Back Ribs & Fries.",
+   "q": "What mac & cheeses do you have?",
+   "a": "Lobster $21.50, Melody Burger $19.25, Chicken Parmesan $18.25, Bacon Cheddar & Jalapeno $17.25, Parmesan & Mushroom $17.25 and House Mac $15.",
    "tags": [
-    "starters",
-    "appetizers",
-    "wings",
-    "calamari",
-    "menu"
-   ]
-  },
-  {
-   "q": "What Mac & Cheese flavors are there?",
-   "a": "Lobster, Melody Burger, Bacon Cheddar & Jalapeno, Chicken Parmesan, Parmesan & Mushroom, and House Mac. All use fusilli in a creamy cheese blend, baked to order.",
-   "tags": [
-    "mac",
     "mac and cheese",
+    "mac",
     "lobster",
-    "flavors",
-    "menu"
+    "prices",
+    "pasta"
    ]
   },
   {
-   "q": "What's the Melody Burger?",
-   "a": "Grilled Angus beef on a pretzel bun with caramelized onions, Gorgonzola blue cheese, apple-smoked bacon, spinach and BBQ sauce, served with fries. It's $19.25.",
+   "q": "How much is the Melody Burger?",
+   "a": "$19.25, with Angus beef on a pretzel bun, caramelized onions, Gorgonzola, apple-smoked bacon, spinach and BBQ sauce, served with fries.",
    "tags": [
     "burger",
     "melody burger",
     "price",
-    "menu"
-   ]
-  },
-  {
-   "q": "How much is the Lobster Mac & Cheese?",
-   "a": "The app shows Lobster Mac & Cheese at $21.50.",
-   "tags": [
-    "lobster mac",
-    "price",
-    "cost",
-    "mac",
-    "menu"
-   ]
-  },
-  {
-   "q": "What kinds of fries do you have?",
-   "a": "Gilroy Garlic Fries, Melody Fries, Onion Strings, Phat Fries, Philly Cheese Steak Fries and Sweet Potato Fries. Cheese is +$2.00 on Melody Fries and Phat Fries.",
-   "tags": [
-    "fries",
-    "sides",
-    "garlic",
-    "sweet potato",
-    "menu"
-   ]
-  },
-  {
-   "q": "What soups are there?",
-   "a": "French Onion, Tomato Bisque and Black Bean, each in a cup or bowl.",
-   "tags": [
-    "soup",
-    "bisque",
-    "french onion",
-    "black bean",
-    "menu"
-   ]
-  },
-  {
-   "q": "What tacos and burritos do you have?",
-   "a": "Tacos (2 per order): Shrimp, Salmon, Carnitas, Chicken, Avocado and Beyond. Burritos: Carnitas, Steak, Chicken and Bean & Cheese. There are also Nachos and a Cheese Quesadilla.",
-   "tags": [
-    "tacos",
-    "burritos",
-    "nachos",
-    "quesadilla",
-    "menu"
-   ]
-  },
-  {
-   "q": "Do you have vegetarian or vegan options?",
-   "a": "Yes. The app has Beyond Tacos, Avocado Tacos, Avocado Toast, Fried Green Beans and the Taco Tuesday Vegan Carnitas Taco. Ask staff about ingredients or allergies.",
-   "tags": [
-    "vegan",
-    "vegetarian",
-    "plant",
-    "beyond",
-    "allergy",
-    "menu"
+    "19.25"
    ]
   },
   {
    "q": "What drinks do you have?",
-   "a": "The app lists margaritas (including Mango), Paloma, Old Fashioned, Moscow Mule, Espresso Martini, Long Island, Michelada, draft beer, Mimosa, shots and a bucket of 5 beers. Drink prices in the app are previews, so ask your server for current prices.",
+   "a": "Margaritas (mango and house), Paloma, Old Fashioned, Moscow Mule, Espresso Martini, Long Island, Michelada, draft beer, mimosa, shots and a bucket of beers. Drink prices in the app are previews.",
    "tags": [
     "drinks",
     "cocktails",
+    "bar",
     "margarita",
     "beer",
-    "bar",
-    "menu"
+    "prices"
    ]
   },
   {
-   "q": "Can I see 3D or real photos of dishes?",
-   "a": "Yes. Some dishes have a Spin in 3D button, and some have real photos or slow-mo clips. Look for the tags on the menu cards.",
+   "q": "Do you have vegan or vegetarian options?",
+   "a": "The app has items like Avocado Toast, Avocado Tacos, Beyond Tacos, Vegan Carnitas Tacos and Bean & Cheese Burrito. Ask staff about anything else.",
    "tags": [
-    "3d",
-    "photo",
-    "spin",
-    "real photo",
-    "menu",
-    "video"
+    "vegan",
+    "vegetarian",
+    "plant based",
+    "beyond",
+    "options"
    ]
   },
   {
-   "q": "Do you have nearby alerts or notifications?",
-   "a": "Optional. Tap Turn on nearby alerts, and your phone asks for permission. They send scheduled reminders like lunch or happy hour. Turn them off in the app or in your phone's Settings.",
+   "q": "Do you do delivery, takeout or catering?",
+   "a": "Takeout is available (choose To go when you order). I don't have delivery or catering details in the app, so please call (310) 670-1994.",
    "tags": [
-    "notifications",
-    "alerts",
-    "nearby",
-    "location",
-    "reminders",
-    "off"
+    "delivery",
+    "takeout",
+    "to go",
+    "catering",
+    "doordash"
    ]
   },
   {
-   "q": "Do you track my location?",
-   "a": "Only if you turn on nearby alerts, and only while the app is open. Your exact location stays on your phone, and it's never sold or used for ads.",
+   "q": "Do you host private events?",
+   "a": "I don't have private event details in the app. Please call (310) 670-1994.",
    "tags": [
-    "privacy",
-    "location",
-    "track",
-    "gps",
-    "safe"
+    "private events",
+    "party",
+    "birthday",
+    "book",
+    "group"
    ]
   },
   {
-   "q": "What does the app record about me?",
-   "a": "Each time you open the app (at most once every 10 minutes) it records the time, a short device summary and a random phone ID. It also records your member ID if you joined. It's seen only by the restaurant's owner and SousShift AI and never sold.",
-   "tags": [
-    "privacy",
-    "data",
-    "record",
-    "safe",
-    "visit log"
-   ]
-  },
-  {
-   "q": "What languages does the app support?",
-   "a": "The app has 12 languages. Look for the language option in the app.",
-   "tags": [
-    "language",
-    "spanish",
-    "translate",
-    "español",
-    "languages"
-   ]
-  },
-  {
-   "q": "Is there a kid mode?",
-   "a": "The games can run in a kid mode that hides some adult games. I don't have more details, so ask staff.",
-   "tags": [
-    "kid",
-    "kids",
-    "children",
-    "family",
-    "kid mode"
-   ]
-  },
-  {
-   "q": "Are kids welcome?",
-   "a": "Melody is family-friendly by day. I don't have the evening or late-night age policy, so please call (310) 670-1994.",
+   "q": "Is Melody kid friendly?",
+   "a": "I don't have an age policy for evenings or late nights, so please call (310) 670-1994. The app's games hide adult games in kid mode.",
    "tags": [
     "kids",
     "children",
     "family",
     "age",
-    "21",
-    "late"
+    "21+",
+    "kid mode"
    ]
   },
   {
-   "q": "Is there a dress code or a dog policy?",
-   "a": "I don't have those details. Ask staff or call (310) 670-1994.",
+   "q": "Do I need to download the app?",
+   "a": "No download. Open it from Instagram @melodylax or scan the QR on your table. It runs in your phone's browser and you can add it to your home screen.",
    "tags": [
-    "dress code",
-    "dogs",
-    "pets",
-    "policy",
-    "rules"
+    "download",
+    "install",
+    "app",
+    "home screen",
+    "qr",
+    "instagram"
    ]
   },
   {
-   "q": "Do you take credit cards?",
-   "a": "Melody lists American Express, Discover, Mastercard and Visa. Ask your server if you have questions.",
+   "q": "Is there a digital rewards card?",
+   "a": "Yes. Your gold Melody Rewards card shows your card ID, points, next reward and a QR code. Apple and Google Wallet buttons aren't turned on yet.",
    "tags": [
-    "payment",
     "card",
-    "credit",
-    "visa",
-    "mastercard",
-    "amex"
+    "wallet",
+    "digital card",
+    "qr",
+    "apple wallet",
+    "google wallet"
    ]
   },
   {
-   "q": "I have a problem with my points or my order. Who can help?",
-   "a": "Ask your server or a manager, or call (310) 670-1994.",
+   "q": "What languages does the app support?",
+   "a": "The app has 12 languages.",
+   "tags": [
+    "language",
+    "spanish",
+    "translate",
+    "languages"
+   ]
+  },
+  {
+   "q": "How do I get help from staff?",
+   "a": "Ask your server or bartender, or call (310) 670-1994.",
    "tags": [
     "help",
     "staff",
-    "problem",
+    "server",
     "support",
-    "complaint",
-    "points"
+    "contact"
    ]
   },
   {
-   "q": "What is the L.A. Times story about Melody?",
-   "a": "Melody was featured in the L.A. Times, in a story about the food and culture around LAX. Tap Read the story in the app.",
+   "q": "What does the app do with my location?",
+   "a": "Only if you turn on nearby alerts, and only while the app is open. It's never sold or used for ads, and you can turn it off in the app or your phone settings.",
    "tags": [
-    "la times",
-    "press",
-    "story",
-    "featured",
-    "news",
-    "history"
+    "privacy",
+    "location",
+    "data",
+    "tracking",
+    "safe"
    ]
   },
   {
-   "q": "How long has Melody been open?",
-   "a": "Since 1952. It's called the closest bar to LAX.",
+   "q": "Who sees my information?",
+   "a": "Only the restaurant's owner and SousShift AI, and it's never sold or used for ads.",
    "tags": [
-    "history",
-    "since",
-    "1952",
-    "about",
-    "old"
-   ]
-  },
-  {
-   "q": "Do I need to pay or buy anything to play games or join?",
-   "a": "No purchase is necessary to join, play games or enter free Football Squares.",
-   "tags": [
-    "purchase",
-    "free",
-    "no purchase",
-    "join",
-    "play"
+    "privacy",
+    "data",
+    "info",
+    "sold",
+    "ads"
    ]
   }
  ],
- "updated": "2026-11-16T05:56:03+00:00",
- "source_commit": "1c54614",
+ "updated": "2026-12-05T00:23:08+00:00",
+ "source_commit": "168fd77",
  "app": "melody-lax"
 }

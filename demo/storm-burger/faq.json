@@ -1,47 +1,35 @@
 {
- "name": "StormBurger",
+ "name": "Storm Burger",
  "phone": "",
  "facts": [
-  "Two StormBurger locations are open: Inglewood and Long Beach. A third, in Compton, is coming soon.",
-  "Inglewood: 1500 N La Brea Ave, Inglewood, CA 90302. Open Sun–Thu 10:30 AM–12 AM and Fri–Sat 10:30 AM–1 AM.",
-  "Long Beach: 5801 Cherry Ave, Long Beach, CA 90805. Open Mon–Wed 10:30 AM–10 PM and Thu–Sun 10:30 AM–11 PM.",
-  "Compton (coming soon): 336 W Alondra Blvd, Compton, CA 90220.",
-  "You earn 20 reward points for every $1 you spend.",
+  "Two StormBurger locations are open: Inglewood (1500 N La Brea Ave, Inglewood, CA 90302) and Long Beach (5801 Cherry Ave, Long Beach, CA 90805). Compton (336 W Alondra Blvd, Compton, CA 90220) is coming soon.",
+  "Inglewood hours: Sun–Thu 10:30 AM–12 AM, Fri–Sat 10:30 AM–1 AM.",
+  "Long Beach hours: Mon–Wed 10:30 AM–10 PM, Thu–Sun 10:30 AM–11 PM.",
+  "Rewards earn 20 points per $1 spent.",
   "Reward ladder: 1,000 pts = Free fries, 1,800 = Free shake, 3,000 = Free Classic StormBurger, 4,500 = Free combo.",
-  "Bonus points: 50 for a daily visit check-in, 100 for your first order, 200 for your birthday, 250 for in-app feedback.",
-  "The Daily Spin is free: one spin per member per day (Los Angeles time), and every slice wins something.",
-  "Storm Run is the app's driving game. It has 10 levels of 90 seconds each and you get 5 lives.",
-  "Storm Run is free to play with no account. You only need a free account to save a score or claim a prize.",
-  "Swipe left or right (or tap a side of the screen) to change lanes. On a computer, use the ◀ ▶ arrow keys.",
-  "Every hit costs half a life, so 10 hits total the truck.",
-  "Coins are +10. Food is +30 to +60. Flying cows, stop signs and lightning cost −100 and half a life.",
-  "Sample weekly prize: the top score from Monday through Sunday close wins a Free Double Classic StormBurger Combo.",
-  "Score prizes in one run: 400 = free house sauce, 600 = free fries or onion rings, 800 = free milkshake, 1,000 = free Classic StormBurger.",
-  "The weekly board resets every Monday. Ties go to the score posted first.",
-  "Prizes are samples. StormBurger picks the real ones.",
-  "Only one game prize at a time per member, and prizes must be used within 3 days.",
-  "Daily Spin food prizes and discounts are good for 3 days at either location, one reward per visit.",
-  "Combos include fries and a soft drink. Swap fries for onion rings (+$2.00) or the drink for a milkshake (+$2.00).",
+  "Bonus points: 50 for a daily check-in with your QR, 100 for your first order, 200 for your birthday, 250 for in-app feedback.",
+  "Storm Run is a free driving game. You don't need an account to play, and you can play as often as you like.",
+  "Storm Run has 10 levels of 90 seconds each. You have 5 lives, and every hit costs half a life.",
+  "Game prizes (one run): 400 pts = Free house sauce, 600 = Free fries or onion rings, 800 = Free milkshake, 1,000 = Free Classic StormBurger.",
+  "The weekly top score wins a Free Double Classic StormBurger Combo. The board resets every Monday.",
+  "Game prizes must be used within 3 days, and you can hold one prize at a time.",
+  "The Daily Spin is free, with one spin per member per day (Los Angeles time). Every slice wins something.",
+  "Food prizes and discounts are good for 3 days at either location. You can use one reward per visit, and rewards can't be combined.",
+  "Combos come with fries and a soft drink. Upgrade fries to onion rings for +$2.00, or the drink to a milkshake for +$2.00.",
   "Sauces are homemade and cost $1.00 each.",
-  "The Order Inglewood and Order Long Beach buttons are at the top of the app, and each location has a Directions button.",
-  "One free member account per person and per phone. It needs a name, phone number and email.",
-  "You must be 13 or older to play for prizes. Players under 18 need a parent's or guardian's permission.",
+  "Joining is free and needs a name, a phone number and an email. You get one account per person and per phone.",
+  "Players must be 13 or older. Players under 18 need a parent's or guardian's permission.",
   "Your info is used only for your rewards account and is never sold.",
-  "Marketing texts and emails are opt-in. Reply STOP or unsubscribe any time.",
-  "Staff can help at the counter. The app shows no phone number for StormBurger.",
-  "The app can be translated into many languages using the 🌐 menu.",
-  "You can add the app to your Home Screen from your browser.",
-  "Near a StormBurger, the app offers: show it at the counter for double stars on today's order.",
-  "StormBurger's Instagram is @stormburger.",
-  "Refer a friend: you get 150 points when they join, plus 100 for their first order and 25 for each order after.",
-  "Your friend gets 50 points and free fries when they join with your code."
+  "The app can be translated into 12 languages through the 🌐 language button.",
+  "No purchase is necessary to play the game or spin the wheel.",
+  "Winners may be asked to show their prize code on their phone at the counter."
  ],
  "suggested": [
   "What are your hours?",
-  "How do points work?",
-  "What rewards can I get?",
-  "How do I play Storm Run and win prizes?",
-  "How does the Daily Spin work?",
+  "How do I earn points?",
+  "What do rewards cost?",
+  "How do I play Storm Run?",
+  "What can I win in the game?",
   "Where are you located?"
  ],
  "qa": [
@@ -53,78 +41,73 @@
     "open",
     "close",
     "time",
+    "schedule",
     "when"
    ]
   },
   {
-   "q": "What time does the Inglewood location open and close?",
-   "a": "Inglewood is open 10:30 AM to 12 AM Sunday through Thursday, and 10:30 AM to 1 AM on Friday and Saturday.",
+   "q": "What time do you open?",
+   "a": "Both locations open at 10:30 AM every day.",
+   "tags": [
+    "open",
+    "opening",
+    "hours",
+    "time",
+    "morning"
+   ]
+  },
+  {
+   "q": "How late are you open in Inglewood?",
+   "a": "Inglewood is open until 12 AM Sunday through Thursday and until 1 AM Friday and Saturday.",
    "tags": [
     "inglewood",
-    "hours",
-    "open",
+    "late",
     "close",
-    "late night"
+    "hours",
+    "night"
    ]
   },
   {
-   "q": "What time does the Long Beach location open and close?",
-   "a": "Long Beach is open 10:30 AM to 10 PM Monday through Wednesday, and 10:30 AM to 11 PM Thursday through Sunday.",
+   "q": "How late are you open in Long Beach?",
+   "a": "Long Beach closes at 10 PM Monday–Wednesday and 11 PM Thursday–Sunday.",
    "tags": [
     "long beach",
-    "hours",
-    "open",
-    "close"
-   ]
-  },
-  {
-   "q": "Are you open late?",
-   "a": "Inglewood is open until 12 AM Sunday–Thursday and until 1 AM on Friday and Saturday. Long Beach closes at 10 PM Monday–Wednesday and 11 PM Thursday–Sunday.",
-   "tags": [
     "late",
-    "midnight",
+    "close",
     "hours",
-    "close"
+    "night"
    ]
   },
   {
-   "q": "Are you open on Sunday?",
-   "a": "Yes. Inglewood is open Sunday 10:30 AM to 12 AM, and Long Beach is open Sunday 10:30 AM to 11 PM.",
+   "q": "Are you open on weekends?",
+   "a": "Yes. Inglewood is open Fri–Sat 10:30 AM–1 AM and Sunday 10:30 AM–12 AM. Long Beach is open Sat and Sun 10:30 AM–11 PM.",
    "tags": [
+    "weekend",
+    "saturday",
     "sunday",
-    "hours",
-    "open",
-    "weekend"
-   ]
-  },
-  {
-   "q": "Are you open on Monday?",
-   "a": "Yes. Inglewood is open 10:30 AM to 12 AM and Long Beach is open 10:30 AM to 10 PM.",
-   "tags": [
-    "monday",
     "hours",
     "open"
    ]
   },
   {
-   "q": "Are you open on Friday and Saturday?",
-   "a": "Yes. Inglewood is open 10:30 AM to 1 AM both days. Long Beach is open 10:30 AM to 11 PM both days.",
+   "q": "Are you open on holidays?",
+   "a": "I don't have holiday hours. Please ask staff at the location.",
    "tags": [
-    "friday",
-    "saturday",
-    "weekend",
-    "hours"
+    "holiday",
+    "hours",
+    "open",
+    "closed"
    ]
   },
   {
    "q": "Where are you located?",
-   "a": "Inglewood: 1500 N La Brea Ave, Inglewood, CA 90302. Long Beach: 5801 Cherry Ave, Long Beach, CA 90805. A Compton spot is coming soon.",
+   "a": "Inglewood: 1500 N La Brea Ave, Inglewood, CA 90302. Long Beach: 5801 Cherry Ave, Long Beach, CA 90805.",
    "tags": [
     "address",
     "location",
     "where",
-    "directions",
-    "find"
+    "find",
+    "directions"
    ]
   },
   {
@@ -133,8 +116,8 @@
    "tags": [
     "inglewood",
     "address",
-    "la brea",
-    "location"
+    "location",
+    "where"
    ]
   },
   {
@@ -143,52 +126,45 @@
    "tags": [
     "long beach",
     "address",
-    "cherry ave",
-    "location"
+    "location",
+    "where"
    ]
   },
   {
    "q": "Is there a Compton location?",
-   "a": "Compton is coming soon at 336 W Alondra Blvd, Compton, CA 90220. I don't have an opening date.",
+   "a": "Compton is coming soon, at 336 W Alondra Blvd, Compton, CA 90220. I don't have an opening date.",
    "tags": [
     "compton",
+    "new",
     "coming soon",
-    "new location",
+    "location",
     "alondra"
    ]
   },
   {
    "q": "How do I get directions?",
-   "a": "Tap the 📍 Directions button under the location you want, either Inglewood or Long Beach.",
+   "a": "Tap the 📍 Directions button under your location in the app.",
    "tags": [
     "directions",
     "map",
     "navigate",
-    "gps"
+    "gps",
+    "how to get there"
    ]
   },
   {
    "q": "Where can I park?",
-   "a": "I don't have parking details. Please ask staff at the location.",
+   "a": "I don't have parking details. Please ask staff or call the location.",
    "tags": [
     "parking",
     "park",
     "lot",
-    "drive-thru"
-   ]
-  },
-  {
-   "q": "Do you have a drive-thru?",
-   "a": "I don't have that detail. Please ask staff at your location.",
-   "tags": [
-    "drive thru",
-    "drive-thru",
-    "drive through"
+    "car"
    ]
   },
   {
    "q": "What is your phone number?",
-   "a": "The app doesn't show a phone number for StormBurger. Please ask staff at the counter.",
+   "a": "I don't have a phone number to share. Ask staff at the counter for the best way to reach the location.",
    "tags": [
     "phone",
     "call",
@@ -197,112 +173,206 @@
    ]
   },
   {
-   "q": "How do I contact StormBurger?",
-   "a": "Ask staff at the counter. You can also find StormBurger on Instagram at @stormburger.",
+   "q": "Do you have a happy hour?",
+   "a": "I don't have any happy hour details. Please ask staff.",
    "tags": [
-    "contact",
-    "help",
-    "instagram",
-    "staff"
+    "happy hour",
+    "deal",
+    "discount",
+    "specials",
+    "time"
+   ]
+  },
+  {
+   "q": "Do you have daily specials?",
+   "a": "I don't have daily specials listed. The app does show holiday specials on set dates, and you can ask staff what's on today.",
+   "tags": [
+    "specials",
+    "daily",
+    "deal",
+    "today",
+    "offer"
+   ]
+  },
+  {
+   "q": "What holiday specials do you have?",
+   "a": "Thunder Night Combo (Oct 20–31), Gobble Burger (Nov 20–28), Holiday Shake Stack (Dec 15–25), New Year BBQ Combo (Dec 29–Jan 1), Burgers for Two (Feb 7–14), Lucky Strips Combo (Mar 14–17), Cinco Spicy Combo (May 1–5) and Fourth of July Classic (Jul 1–4).",
+   "tags": [
+    "holiday",
+    "specials",
+    "christmas",
+    "thanksgiving",
+    "valentines",
+    "july 4",
+    "deal"
+   ]
+  },
+  {
+   "q": "What is the Holiday Shake Stack?",
+   "a": "A Double Classic StormBurger with a Mix Shake (vanilla + chocolate). It runs Dec 15–25.",
+   "tags": [
+    "christmas",
+    "holiday shake stack",
+    "special",
+    "december",
+    "shake"
+   ]
+  },
+  {
+   "q": "What is the New Year BBQ Combo?",
+   "a": "A Bacon BBQ Burger Combo to kick off the year. It runs Dec 29–Jan 1.",
+   "tags": [
+    "new year",
+    "bbq",
+    "special",
+    "combo",
+    "bacon"
+   ]
+  },
+  {
+   "q": "What is Burgers for Two?",
+   "a": "Two Classic StormBurgers and one Chocolate Shake with two straws. It runs Feb 7–14.",
+   "tags": [
+    "valentines",
+    "burgers for two",
+    "special",
+    "february",
+    "shake"
+   ]
+  },
+  {
+   "q": "What is the Gobble Burger?",
+   "a": "A Turkey Burger with Onion Rings, the Thanksgiving-week burger (Nov 20–28).",
+   "tags": [
+    "thanksgiving",
+    "gobble",
+    "turkey",
+    "special",
+    "november"
+   ]
+  },
+  {
+   "q": "What is the Thunder Night Combo?",
+   "a": "A Jalapeño Lightning Burger Combo with Thunder sauce on the side (Oct 20–31). There was a code, BOO.",
+   "tags": [
+    "halloween",
+    "thunder night",
+    "special",
+    "october",
+    "jalapeno"
+   ]
+  },
+  {
+   "q": "What is the Lucky Strips Combo?",
+   "a": "A Chicken Strips Combo with Honey Mustard and Avocado Crema. It runs Mar 14–17.",
+   "tags": [
+    "st patricks",
+    "lucky strips",
+    "chicken strips",
+    "special",
+    "march"
+   ]
+  },
+  {
+   "q": "What is the Cinco Spicy Combo?",
+   "a": "A Spicy Chicken Sandwich Combo with Avocado Crema for dipping. It runs May 1–5.",
+   "tags": [
+    "cinco de mayo",
+    "spicy chicken",
+    "special",
+    "may"
+   ]
+  },
+  {
+   "q": "What is the Fourth of July Classic?",
+   "a": "A Classic StormBurger Combo plus a Vanilla Shake. It runs Jul 1–4.",
+   "tags": [
+    "july 4",
+    "fourth of july",
+    "classic",
+    "special",
+    "shake"
    ]
   },
   {
    "q": "How do I order?",
-   "a": "Tap ⚡ Order Inglewood or ⚡ Order Long Beach at the top of the app. You can also build your own burger or chicken sandwich in the app's builder.",
+   "a": "Tap ⚡ Order Inglewood or ⚡ Order Long Beach in the app. You can also build your own burger or chicken sandwich and place the order.",
    "tags": [
     "order",
     "ordering",
+    "how to order",
     "online",
     "pickup"
    ]
   },
   {
-   "q": "Can I order from my table with a QR code?",
-   "a": "I don't have details on table QR ordering. Use the order buttons in the app, or ask staff.",
+   "q": "Can I order from my table?",
+   "a": "I don't have table-ordering or table QR details. Please ask staff.",
    "tags": [
     "table",
     "qr",
     "order",
+    "dine in",
     "scan"
    ]
   },
   {
-   "q": "How do I pay?",
-   "a": "I don't have payment details. Please ask staff at your location.",
+   "q": "Can I pay in the app?",
+   "a": "I don't have payment details. Please ask staff how to pay for your order.",
    "tags": [
     "pay",
     "payment",
     "card",
+    "checkout",
     "cash"
    ]
   },
   {
-   "q": "Can I build my own burger?",
-   "a": "Yes. The app has a \"Build your burger\" section where you pick your patties, cheese, toppings and extras and see the price add up. Then you place the order.",
+   "q": "Do you deliver?",
+   "a": "I don't have delivery details. The app has order buttons for Inglewood and Long Beach, and staff can tell you more.",
    "tags": [
-    "build",
-    "custom",
-    "burger",
-    "builder",
-    "order"
+    "delivery",
+    "deliver",
+    "door dash",
+    "uber eats"
    ]
   },
   {
-   "q": "What does the burger builder start at?",
-   "a": "The smash burger base is $2.74 for a brioche bun and Storm sauce. Patties and extras are added on top.",
-   "tags": [
-    "build",
-    "price",
-    "base",
-    "burger"
-   ]
-  },
-  {
-   "q": "How much do patties and extras cost in the builder?",
-   "a": "A 4oz smash patty is $2.50 (up to 3). American or Swiss cheese is $0.75 each, bacon is $2.00, and jalapeños are $1.00. Lettuce, tomato, onion, pickles and onion straws are free.",
-   "tags": [
-    "extras",
-    "patty",
-    "cheese",
-    "bacon",
-    "price",
-    "toppings"
-   ]
-  },
-  {
-   "q": "Can I build a chicken sandwich?",
-   "a": "Yes. Use the 🐔 Chicken sandwich tab in the builder. The base is $2.00 for a brioche bun and mayo, and the crispy fillet is $4.99. A spicy Thunder fillet is also $4.99.",
-   "tags": [
-    "chicken",
-    "sandwich",
-    "build",
-    "spicy",
-    "thunder"
-   ]
-  },
-  {
-   "q": "What is on the menu?",
-   "a": "The app lists combos, burgers, a chicken sandwich, a Kids Burger, a Turkey Burger, milkshakes and homemade sauces. Scroll to \"The menu\" in the app to see everything.",
+   "q": "What's on the menu?",
+   "a": "Combos, burgers, a Kids Burger, a Turkey Burger, a Chicken Sandwich, a Mix Shake, and homemade sauces. Scroll the menu section in the app to see them all.",
    "tags": [
     "menu",
     "food",
+    "items",
     "what do you sell",
-    "items"
+    "burgers"
+   ]
+  },
+  {
+   "q": "What combos do you have?",
+   "a": "Classic StormBurger Combo ($11.99), Jalapeño Lightning Burger Combo ($13.99), Kids Combo ($11.99) and Chicken Sandwich Combo ($12.99). All come with fries and a soft drink.",
+   "tags": [
+    "combo",
+    "combos",
+    "price",
+    "meal",
+    "menu"
    ]
   },
   {
    "q": "How much is the Classic StormBurger Combo?",
-   "a": "$11.99, with the Classic StormBurger, fries and a soft drink.",
+   "a": "$11.99, with fries and a soft drink.",
    "tags": [
     "classic",
     "combo",
     "price",
-    "burger"
+    "cost",
+    "how much"
    ]
   },
   {
    "q": "What is the Jalapeño Lightning Burger?",
-   "a": "It has homemade avocado crema, Storm sauce, a 4oz patty, Swiss cheese, grilled onions and jalapeños. It's $6.99, or $13.99 as a combo.",
+   "a": "A 4oz patty with homemade avocado crema, Storm sauce, Swiss cheese, grilled onions and jalapeños. It's $6.99 alone, or $13.99 as a combo.",
    "tags": [
     "jalapeno",
     "lightning",
@@ -312,50 +382,73 @@
    ]
   },
   {
-   "q": "Do you have a kids menu?",
-   "a": "Yes. The Kids Burger (4oz patty, American cheese) is $5.99. The Kids Combo adds fries and a soft drink for $11.99.",
+   "q": "What is in the Turkey Burger?",
+   "a": "Two 2oz turkey patties with lettuce, tomato, cheese, onions, pickles and burger sauce. It's $6.99.",
+   "tags": [
+    "turkey",
+    "burger",
+    "price",
+    "ingredients"
+   ]
+  },
+  {
+   "q": "What is the Kids Burger?",
+   "a": "A 4oz patty with American cheese for $5.99. The Kids Combo adds fries and a soft drink for $11.99.",
    "tags": [
     "kids",
-    "children",
-    "kid",
-    "menu",
-    "price"
+    "child",
+    "burger",
+    "price",
+    "combo"
    ]
   },
   {
    "q": "Do you have a chicken sandwich?",
-   "a": "Yes. The Chicken Sandwich Combo is $12.99 with fries and a soft drink.",
+   "a": "Yes. The Chicken Sandwich Combo is $12.99 with fries and a soft drink. You can also build your own chicken sandwich in the app, with a crispy or spicy (Thunder) fillet.",
    "tags": [
     "chicken",
     "sandwich",
-    "combo",
-    "price"
-   ]
-  },
-  {
-   "q": "Do you have a turkey burger?",
-   "a": "Yes. The Turkey Burger has two 2oz turkey patties, lettuce, tomato, cheese, onions, pickles and burger sauce. It's $6.99.",
-   "tags": [
-    "turkey",
-    "burger",
-    "price"
+    "spicy",
+    "price",
+    "combo"
    ]
   },
   {
    "q": "Do you have milkshakes?",
-   "a": "Yes. The Mix Shake (\"Why not both?\") is $4.99. Vanilla and chocolate shakes are also available.",
+   "a": "Yes. The Mix Shake ($4.99, vanilla and chocolate together) is on the menu, and the game prizes mention vanilla, chocolate or mix.",
    "tags": [
     "shake",
     "milkshake",
     "vanilla",
     "chocolate",
     "mix",
-    "price"
+    "drink"
+   ]
+  },
+  {
+   "q": "Do you have onion rings?",
+   "a": "Yes. You can upgrade your combo fries to onion rings for +$2.00.",
+   "tags": [
+    "onion rings",
+    "rings",
+    "upgrade",
+    "sides"
+   ]
+  },
+  {
+   "q": "Can I upgrade my combo?",
+   "a": "Yes. Fries to onion rings is +$2.00, and a soft drink to a milkshake is +$2.00.",
+   "tags": [
+    "upgrade",
+    "combo",
+    "onion rings",
+    "shake",
+    "extra"
    ]
   },
   {
    "q": "What sauces do you have?",
-   "a": "Homemade sauces are $1.00 each, including Storm (the signature burger sauce), BBQ, Honey Mustard and Spicy Mayo. Thunder and Ranch also show up in the app.",
+   "a": "Homemade sauces at $1.00 each, including Storm, BBQ, Honey Mustard and Spicy Mayo. Thunder, Ranch and Avocado Crema are also mentioned in the app.",
    "tags": [
     "sauce",
     "storm",
@@ -367,114 +460,72 @@
    ]
   },
   {
-   "q": "What does a combo include?",
-   "a": "All combos come with fries and a soft drink.",
+   "q": "Can I build my own burger?",
+   "a": "Yes. The \"Build your burger\" tool lets you tap or drag toppings onto your burger and watch the price update. Then tap Grill it and place your order.",
    "tags": [
-    "combo",
-    "fries",
-    "drink",
-    "includes"
+    "build",
+    "custom",
+    "burger",
+    "toppings",
+    "builder"
    ]
   },
   {
-   "q": "Can I upgrade to onion rings or a shake?",
-   "a": "Yes. Upgrade fries to onion rings for +$2.00, or your drink to a milkshake for +$2.00.",
+   "q": "How much does the build-your-own burger cost?",
+   "a": "The base (brioche bun and Storm sauce) is $2.74. A smash patty is $2.50 (up to 3). American or Swiss cheese is $0.75, bacon is $2.00 and jalapeños are $1.00. Lettuce, tomato, onion, pickles and onion straws are free.",
    "tags": [
-    "upgrade",
-    "onion rings",
-    "shake",
-    "combo",
-    "extra"
+    "build",
+    "price",
+    "patty",
+    "bacon",
+    "cheese",
+    "toppings",
+    "cost"
    ]
   },
   {
-   "q": "Do you have onion rings?",
-   "a": "Yes, onion rings are on the menu. They also show up as a combo upgrade (+$2.00) and as a game prize.",
+   "q": "How much does the build-your-own chicken sandwich cost?",
+   "a": "The base (brioche bun and mayo) is $2.00. A crispy or spicy Thunder fillet is $4.99. Swiss and kale slaw are $0.50 each, bacon is $2.00 and jalapeños are $1.00.",
    "tags": [
-    "onion rings",
-    "rings",
-    "sides"
+    "build",
+    "chicken",
+    "price",
+    "fillet",
+    "spicy",
+    "cost"
    ]
   },
   {
-   "q": "Do you have lemonade?",
-   "a": "Lemonade appears in the Storm Run game. I don't have its price or menu details, so please ask staff.",
+   "q": "Do you have vegetarian options?",
+   "a": "I don't have vegetarian or allergy details. Please ask staff.",
    "tags": [
-    "lemonade",
-    "drink",
-    "beverage"
+    "vegetarian",
+    "vegan",
+    "allergy",
+    "gluten",
+    "dietary"
    ]
   },
   {
-   "q": "Do you have chicken strips?",
-   "a": "Chicken strips appear in the game and in the seasonal specials. I don't have regular menu details, so please ask staff.",
+   "q": "Are the menu photos real?",
+   "a": "The app says the food photos are AI-generated previews of StormBurger's real menu items.",
    "tags": [
-    "chicken strips",
-    "strips",
-    "tenders"
+    "photos",
+    "pictures",
+    "images",
+    "menu"
    ]
   },
   {
-   "q": "Do you have holiday specials?",
-   "a": "Yes, the app lists seasonal specials. Next up is the Gobble Burger (a Turkey Burger with Onion Rings) from Nov 20 to Nov 28.",
-   "tags": [
-    "specials",
-    "holiday",
-    "thanksgiving",
-    "gobble",
-    "seasonal"
-   ]
-  },
-  {
-   "q": "What specials are coming up?",
-   "a": "Gobble Burger Nov 20–28, Holiday Shake Stack Dec 15–25, New Year BBQ Combo Dec 29–Jan 1, Burgers for Two Feb 7–14, Lucky Strips Combo Mar 14–17, Cinco Spicy Combo May 1–5, and Fourth of July Classic Jul 1–4.",
-   "tags": [
-    "specials",
-    "holiday",
-    "calendar",
-    "deals",
-    "seasonal"
-   ]
-  },
-  {
-   "q": "What is the Holiday Shake Stack?",
-   "a": "It's a Double Classic StormBurger with a Mix Shake (vanilla and chocolate), available Dec 15–25.",
-   "tags": [
-    "christmas",
-    "holiday",
-    "shake stack",
-    "special"
-   ]
-  },
-  {
-   "q": "What is the Burgers for Two special?",
-   "a": "Two Classic StormBurgers and one Chocolate Shake with two straws, available Feb 7–14.",
-   "tags": [
-    "valentines",
-    "burgers for two",
-    "special",
-    "couple"
-   ]
-  },
-  {
-   "q": "Do you have a happy hour?",
-   "a": "I don't have happy hour details. Please ask staff.",
-   "tags": [
-    "happy hour",
-    "deals",
-    "discount"
-   ]
-  },
-  {
-   "q": "How do I join StormBurger Rewards?",
-   "a": "Create a free member account with your name, phone number and email. The app also shows a join card, and you can join when you save a game prize or score.",
+   "q": "How do I join the rewards program?",
+   "a": "Joining is free. Sign up in the app with your name, phone number and email. The app confirms your phone number with a text code.",
    "tags": [
     "join",
     "sign up",
-    "signup",
     "register",
-    "member",
-    "account"
+    "account",
+    "rewards",
+    "member"
    ]
   },
   {
@@ -482,730 +533,624 @@
    "a": "No. Storm Run is free to play with no account. You only need a free member account to save your score or claim a prize.",
    "tags": [
     "account",
-    "play",
+    "sign up",
     "game",
+    "play",
     "free",
-    "sign up"
-   ]
-  },
-  {
-   "q": "Is it free to join?",
-   "a": "Yes. The member account and the game are free, and no purchase is necessary to play, spin or win.",
-   "tags": [
-    "free",
-    "join",
-    "cost",
-    "member"
+    "required"
    ]
   },
   {
    "q": "Can I have more than one account?",
-   "a": "No. It's one free member account per person and per phone. Scores made with multiple accounts are disqualified.",
+   "a": "No. It's one free member account per person and per phone.",
    "tags": [
-    "account",
     "multiple",
+    "accounts",
     "phone",
-    "rules"
+    "limit"
    ]
   },
   {
    "q": "How old do I have to be?",
-   "a": "You must be 13 or older. Players under 18 need a parent's or guardian's permission.",
+   "a": "You must be 13 or older. If you're under 18, you need a parent's or guardian's permission.",
    "tags": [
     "age",
     "kids",
-    "13",
     "minor",
+    "13",
     "parent",
-    "eligibility"
+    "permission"
    ]
   },
   {
-   "q": "How do I earn points?",
-   "a": "You earn 20 points per $1 you spend, plus bonuses like a daily visit check-in, a first-order bonus, a birthday bonus, in-app feedback and referrals. The Daily Spin can also give you points.",
+   "q": "What do I get for joining?",
+   "a": "The app's join offer is Free fries with your next burger.",
+   "tags": [
+    "join",
+    "welcome",
+    "offer",
+    "free fries",
+    "bonus"
+   ]
+  },
+  {
+   "q": "How do points work?",
+   "a": "You earn 20 points for every $1 you spend. Trade points for rewards in the app.",
    "tags": [
     "points",
-    "earn",
-    "stars",
     "pts",
-    "how"
+    "ratio",
+    "per dollar",
+    "how many points",
+    "earn",
+    "stars"
    ]
   },
   {
    "q": "How many points do I get per dollar?",
-   "a": "You earn 20 points for every $1 you spend.",
+   "a": "20 points per $1.",
    "tags": [
     "ratio",
     "per dollar",
     "points",
     "how many points",
-    "20"
+    "pts",
+    "stars"
    ]
   },
   {
-   "q": "How many points do I get for visiting?",
-   "a": "You get 50 bonus points for showing your QR on a new day (once a day), on top of the points for your purchase.",
+   "q": "How do I earn points without buying?",
+   "a": "Check in with your QR (50 points a day), spin the Daily Spin wheel, share the app with friends, celebrate your birthday (200 points) and leave in-app feedback (250 points).",
    "tags": [
-    "visit",
-    "check-in",
-    "qr",
-    "points",
-    "50"
+    "earn",
+    "free points",
+    "bonus",
+    "ways to earn",
+    "points"
    ]
   },
   {
-   "q": "Is there a bonus for my first order?",
-   "a": "Yes. Your very first order earns a 100-point bonus.",
+   "q": "How do I get my points added after a purchase?",
+   "a": "Show your member QR or code to the cashier, or enter the code from your receipt in the app.",
+   "tags": [
+    "scan",
+    "qr",
+    "cashier",
+    "receipt",
+    "add points",
+    "earn"
+   ]
+  },
+  {
+   "q": "Do I get a check-in bonus?",
+   "a": "Yes. Showing your QR on a visit earns 50 bonus points, once per day.",
+   "tags": [
+    "check in",
+    "visit",
+    "bonus",
+    "50 points",
+    "qr",
+    "daily"
+   ]
+  },
+  {
+   "q": "Is there a first-order bonus?",
+   "a": "Yes. Your very first order earns 100 bonus points.",
    "tags": [
     "first order",
     "bonus",
-    "100",
-    "new member",
-    "welcome"
+    "100 points",
+    "new member"
    ]
   },
   {
-   "q": "How do I get my points added after I pay?",
-   "a": "Show your member QR or code to the cashier so they can add your purchase. You can also type the code from your receipt.",
-   "tags": [
-    "points",
-    "qr",
-    "code",
-    "cashier",
-    "receipt",
-    "scan"
-   ]
-  },
-  {
-   "q": "What can I get with my points?",
-   "a": "1,000 points = Free fries, 1,800 = Free shake, 3,000 = Free Classic StormBurger, 4,500 = Free combo.",
+   "q": "What do rewards cost?",
+   "a": "1,000 points = Free fries. 1,800 = Free shake. 3,000 = Free Classic StormBurger. 4,500 = Free combo.",
    "tags": [
     "rewards",
-    "reward",
-    "prize",
+    "cost",
+    "points",
+    "tiers",
     "free",
-    "redeem",
-    "cost"
+    "prize",
+    "ladder"
    ]
   },
   {
    "q": "How many points for free fries?",
-   "a": "1,000 points gets you Free fries.",
+   "a": "1,000 points.",
    "tags": [
-    "fries",
-    "free",
+    "free fries",
     "1000",
-    "reward",
-    "points"
+    "points",
+    "reward"
    ]
   },
   {
    "q": "How many points for a free shake?",
-   "a": "1,800 points gets you a Free shake.",
+   "a": "1,800 points.",
    "tags": [
-    "shake",
-    "free",
+    "free shake",
     "1800",
+    "points",
     "reward",
-    "points"
+    "milkshake"
    ]
   },
   {
-   "q": "How many points for a free burger?",
-   "a": "3,000 points gets you a Free Classic StormBurger.",
+   "q": "How many points for a free Classic StormBurger?",
+   "a": "3,000 points.",
    "tags": [
-    "burger",
+    "free burger",
     "classic",
-    "free",
     "3000",
-    "reward",
-    "points"
+    "points",
+    "reward"
    ]
   },
   {
    "q": "How many points for a free combo?",
-   "a": "4,500 points gets you a Free combo.",
+   "a": "4,500 points.",
    "tags": [
-    "combo",
-    "free",
+    "free combo",
     "4500",
-    "reward",
-    "points"
+    "points",
+    "reward"
    ]
   },
   {
    "q": "How do I redeem a reward?",
-   "a": "Pick a reward in the app once you have enough points, then show it at StormBurger so staff can apply it.",
+   "a": "Open your rewards in the app and pick a reward you have enough points for. Show it at the counter at StormBurger.",
    "tags": [
     "redeem",
-    "use",
-    "reward",
+    "use reward",
     "claim",
-    "how"
+    "counter",
+    "points",
+    "free"
    ]
   },
   {
    "q": "Do points expire?",
-   "a": "I don't have expiry details for points. Game and spin food prizes must be used within 3 days. Please ask staff about points.",
+   "a": "I don't have information on point expiration. Please ask staff.",
    "tags": [
     "expire",
-    "expiry",
+    "expiration",
     "points",
     "how long"
    ]
   },
   {
    "q": "Do points have cash value?",
-   "a": "No. Points have no cash value and can only be traded for the rewards listed in the app.",
+   "a": "No. Points have no cash value, and they can only be traded for the rewards listed in the app.",
    "tags": [
     "cash",
     "value",
     "points",
-    "exchange"
+    "exchange",
+    "money"
    ]
   },
   {
-   "q": "Is there a birthday reward?",
-   "a": "Yes. You get 200 bonus points for your birthday when your birthday is on your member account.",
-   "tags": [
-    "birthday",
-    "bday",
-    "bonus",
-    "200",
-    "club"
-   ]
-  },
-  {
-   "q": "Can I earn points for giving feedback?",
-   "a": "Yes. In-app feedback earns 250 points. Google or Yelp reviews don't earn points or prizes.",
-   "tags": [
-    "feedback",
-    "review",
-    "points",
-    "250",
-    "google"
-   ]
-  },
-  {
-   "q": "Is there a referral program?",
-   "a": "Yes. When a friend joins with your code you earn 150 points. You also earn 100 points on their first order and 25 on each order after that.",
-   "tags": [
-    "referral",
-    "refer",
-    "friend",
-    "share",
-    "invite"
-   ]
-  },
-  {
-   "q": "What does my friend get when I refer them?",
-   "a": "Your friend gets 50 points and a free fries when they join with your code.",
-   "tags": [
-    "referral",
-    "friend",
-    "fries",
-    "gift",
-    "invite"
-   ]
-  },
-  {
-   "q": "Are there loyalty levels or tiers?",
-   "a": "I don't have details on member levels. Your points go toward the rewards ladder (fries at 1,000 up to a free combo at 4,500).",
+   "q": "Are there levels or tiers?",
+   "a": "The app has a reward ladder (Free fries, Free shake, Free Classic StormBurger, Free combo) based on your points. I don't have details on any visit-based member levels, so ask staff.",
    "tags": [
     "levels",
     "tiers",
     "vip",
-    "status"
+    "status",
+    "member",
+    "ladder"
    ]
   },
   {
-   "q": "Is there a bonus when I'm near the restaurant?",
-   "a": "Yes. If you allow location, the app can tell you when you're nearby and show an offer: show it at the counter for double stars on today's order. Your location stays on your phone.",
+   "q": "Is there a birthday reward?",
+   "a": "Yes. The app gives you 200 bonus points for your birthday. Add your birthday to your member account.",
+   "tags": [
+    "birthday",
+    "bday",
+    "200",
+    "bonus",
+    "club"
+   ]
+  },
+  {
+   "q": "Can I refer a friend?",
+   "a": "Yes. When a friend joins with your code you earn 150 points, and they get a Free fries welcome gift. You earn more as they order: 100 points on their first order, then 25 points for each order after that.",
+   "tags": [
+    "refer",
+    "referral",
+    "friend",
+    "invite",
+    "share",
+    "bonus"
+   ]
+  },
+  {
+   "q": "How do I share the app with friends?",
+   "a": "Use the referral code in your rewards account. When a friend joins with it, you both get a gift.",
+   "tags": [
+    "share",
+    "referral",
+    "code",
+    "friend",
+    "invite"
+   ]
+  },
+  {
+   "q": "Do I get points for a review?",
+   "a": "Yes, for feedback you give right in the app: 250 points, once per member, with any star rating. Google doesn't allow points for Google reviews, so that one is just a favor.",
+   "tags": [
+    "review",
+    "feedback",
+    "250",
+    "google",
+    "points",
+    "rating"
+   ]
+  },
+  {
+   "q": "Is there a location bonus when I'm nearby?",
+   "a": "If you're near StormBurger and share your location, the app can show a heads-up with directions. It mentions double stars on today's order at the counter, so ask staff.",
    "tags": [
     "nearby",
     "location",
+    "bonus",
     "double stars",
-    "bonus",
-    "close"
-   ]
-  },
-  {
-   "q": "Is there an early-bird bonus?",
-   "a": "I don't have early-bird details. The visit check-in gives 50 points once a day.",
-   "tags": [
-    "early bird",
-    "bonus",
-    "morning"
-   ]
-  },
-  {
-   "q": "What is the Daily Spin?",
-   "a": "It's a free wheel you can spin once a day as a member, and every slice wins something. Prizes include points, free house sauce, free fries, $2 off any burger and 10% off your order.",
-   "tags": [
-    "spin",
-    "daily spin",
-    "wheel",
-    "free",
-    "prize"
-   ]
-  },
-  {
-   "q": "How often can I spin the wheel?",
-   "a": "Once per member per day, by Los Angeles time. Spins are never sold and can't be earned by buying anything.",
-   "tags": [
-    "spin",
-    "daily",
-    "once",
-    "limit",
-    "how often"
-   ]
-  },
-  {
-   "q": "What can I win on the Daily Spin?",
-   "a": "+100 points (30%), +200 points (20%), +150 points (15%), free house sauce (15%), $2 off any burger (8%), free fries (7%) and 10% off your order (5%).",
-   "tags": [
-    "spin",
-    "odds",
-    "chance",
-    "prizes",
-    "wheel"
-   ]
-  },
-  {
-   "q": "Do spin prizes expire?",
-   "a": "Food prizes and discounts from the spin are good for 3 days at Inglewood or Long Beach. It's one reward per visit and they can't be combined with other rewards.",
-   "tags": [
-    "spin",
-    "expire",
-    "3 days",
-    "prize",
-    "redeem"
+    "near me",
+    "alert"
    ]
   },
   {
    "q": "What is Storm Run?",
-   "a": "It's StormBurger's driving game. You steer a food truck from Inglewood to Long Beach, grabbing coins and StormBurger food while dodging lightning, flying cows, stop signs, police and tornadoes.",
+   "a": "A free driving game in the app. Drive the StormBurger truck from Inglewood to Long Beach, grab coins and food, and dodge lightning, cops, tornadoes, flying cows and stop signs.",
    "tags": [
     "storm run",
     "game",
     "play",
+    "drive",
     "truck",
-    "what"
+    "what is"
    ]
   },
   {
    "q": "How do I play Storm Run?",
-   "a": "Swipe left or right on the road to change lanes, or tap the left or right side to move one lane. On a computer, use the ◀ ▶ arrow keys. Grab food and coins, and dodge everything else.",
+   "a": "Swipe left or right on the road to change lanes, or tap the left or right side to move one lane. Grab coins and food for points and dodge the hazards.",
    "tags": [
-    "storm run",
+    "play",
     "controls",
     "how to play",
     "swipe",
+    "tap",
     "lanes",
     "game"
    ]
   },
   {
-   "q": "How long is a game?",
-   "a": "A run has 10 levels of 90 seconds each. You have 5 lives, and the first 10 seconds are calm so you can get the feel of it.",
+   "q": "What are the controls on a computer?",
+   "a": "Use the ◀ ▶ arrow keys to change lanes.",
    "tags": [
-    "game",
-    "levels",
-    "time",
-    "90 seconds",
-    "lives",
-    "length"
-   ]
-  },
-  {
-   "q": "How do lives work in Storm Run?",
-   "a": "You have 5 lives and every hit costs half a life, so 10 hits total the truck. Pit stops can repair it.",
-   "tags": [
-    "lives",
-    "hit",
-    "damage",
-    "game",
-    "half life"
-   ]
-  },
-  {
-   "q": "How does scoring work in Storm Run?",
-   "a": "Coins are +10 and food is +30 to +60. Flying cows, stop signs and lightning cost −100 and half a life. You also get a level bonus of 100 points times the new level number.",
-   "tags": [
-    "score",
-    "scoring",
-    "points",
-    "game",
-    "coins",
-    "food"
-   ]
-  },
-  {
-   "q": "How many points is each food worth in the game?",
-   "a": "Classic StormBurger and Turkey Burger +60, Chicken Sandwich and Chicken Strips +50, Vanilla Shake and Lemonade +40, Fries and Onion Rings +30.",
-   "tags": [
-    "food",
-    "score",
-    "burger",
-    "fries",
-    "points",
-    "game"
-   ]
-  },
-  {
-   "q": "What should I dodge in Storm Run?",
-   "a": "Dodge lightning (move off the glowing target), flying cows, stop signs, police cars (▲ arrows show their lane), roadblocks, spike strips, the drive-thru line and tornadoes. Tornadoes always come with a warning and a red lane.",
-   "tags": [
-    "hazards",
-    "dodge",
-    "lightning",
-    "cops",
-    "tornado",
-    "cow",
-    "game"
-   ]
-  },
-  {
-   "q": "What happens if a tornado hits me?",
-   "a": "A tornado hit costs about 25% of your score, at least 200 points. A \"TORNADO WARNING\" and a red lane show first so you can move.",
-   "tags": [
-    "tornado",
-    "penalty",
-    "score",
-    "warning",
-    "game"
-   ]
-  },
-  {
-   "q": "What is the Jordan High pit stop?",
-   "a": "On some levels you can pull into the Jordan High pit bay. The run pauses and you tap ingredients in order to build burgers for the students. Each burger gives +75 points and repairs +1 life.",
-   "tags": [
-    "pit stop",
-    "kitchen",
-    "jordan high",
-    "repair",
-    "game",
-    "panthers"
-   ]
-  },
-  {
-   "q": "What are Antidote Drizzle coins?",
-   "a": "They're gold coins worth +25 each. Catch 5 in a run and a review billboard appears on the road. Drive through its golden ▶ to find Antidote's StormBurger review for a +500 bonus.",
-   "tags": [
-    "antidote",
-    "drizzle",
-    "review",
-    "billboard",
-    "bonus",
-    "game"
-   ]
-  },
-  {
-   "q": "Can I turn the sound off in the game?",
-   "a": "Yes. Tap the 🔊 Sound button on the game screen to turn sound on or off. A 🎵 button switches between songs.",
-   "tags": [
-    "sound",
-    "music",
-    "mute",
-    "volume",
-    "game"
+    "keyboard",
+    "arrow keys",
+    "computer",
+    "controls",
+    "pc"
    ]
   },
   {
    "q": "Can I play with a game controller?",
-   "a": "Yes. A controller connects through your browser. Left and right on the stick or D-pad change lanes.",
+   "a": "Yes. Xbox, PlayStation, Switch Pro and similar controllers work in most browsers. Press any button to wake it, and use left/right on the stick or D-pad to change lanes.",
    "tags": [
     "controller",
     "gamepad",
     "xbox",
     "playstation",
+    "tesla"
+   ]
+  },
+  {
+   "q": "How long is a game?",
+   "a": "The in-game guide says 10 levels of 90 seconds each. The first 10 seconds are calm so you can get the feel of the controls.",
+   "tags": [
+    "time",
+    "how long",
+    "levels",
+    "90 seconds",
+    "game length"
+   ]
+  },
+  {
+   "q": "How many lives do I have?",
+   "a": "5 lives. Every hit takes half a life, so 10 hits totals the truck.",
+   "tags": [
+    "lives",
+    "hits",
+    "damage",
+    "game over",
+    "health"
+   ]
+  },
+  {
+   "q": "How do I score points in the game?",
+   "a": "Coins are +10. Food is +30 to +60. Each Antidote Drizzle coin is +25. You also get a level bonus when you finish each level.",
+   "tags": [
+    "score",
+    "points",
+    "scoring",
+    "coins",
+    "food",
     "game"
    ]
   },
   {
-   "q": "Can I switch between 3D and 2D in the game?",
-   "a": "Yes. Open the game menu's Settings and choose View: 3D chase cam or Classic 2D. You can also change Graphics quality there.",
+   "q": "How much is each food worth in the game?",
+   "a": "Classic StormBurger +60, Turkey Burger +60, Chicken Sandwich +50, Chicken Strips +50, Vanilla Shake +40, Lemonade +40, Fries +30 and Onion Rings +30.",
    "tags": [
-    "3d",
-    "2d",
-    "settings",
-    "graphics",
-    "view",
-    "game"
+    "food",
+    "score",
+    "burger",
+    "fries",
+    "shake",
+    "points",
+    "values"
    ]
   },
   {
-   "q": "How often can I play Storm Run?",
-   "a": "As often as you like. It's free and there's no limit on plays.",
+   "q": "What should I dodge in the game?",
+   "a": "Lightning, police cars, flying cows, stop signs, tornadoes, spike strips and roadblocks. Cows, stop signs and lightning each cost half a life and 100 points.",
    "tags": [
-    "play",
-    "limit",
-    "free",
+    "hazards",
+    "dodge",
+    "lightning",
+    "cow",
+    "stop sign",
+    "police",
+    "tornado",
+    "avoid"
+   ]
+  },
+  {
+   "q": "How does lightning work?",
+   "a": "A glowing target appears on the road before lightning lands. Move out of that lane in time or you lose half a life and 100 points.",
+   "tags": [
+    "lightning",
+    "glow",
+    "warning",
+    "dodge",
+    "bolt"
+   ]
+  },
+  {
+   "q": "What happens if a tornado hits me?",
+   "a": "A tornado hit costs you a big chunk of points (25% of your score, at least 200). A TORNADO WARNING and a red lane show first, so move out of the red lane.",
+   "tags": [
+    "tornado",
+    "twister",
+    "warning",
+    "red lane",
+    "penalty"
+   ]
+  },
+  {
+   "q": "What is the Jordan High pit stop?",
+   "a": "On some levels you can pull in to the Jordan High kitchen. Tap the ingredients in the order the ticket shows to build burgers. Each burger is +75 points and repairs the truck (+1 life).",
+   "tags": [
+    "pit stop",
+    "jordan high",
+    "kitchen",
+    "repair",
+    "panthers",
+    "lives"
+   ]
+  },
+  {
+   "q": "What are Antidote Drizzle coins?",
+   "a": "Gold coins with Antidote's logo. Catch 5 (+25 each) and a billboard with Antidote's StormBurger review appears. Drive through its golden ▶ for a +500 bonus.",
+   "tags": [
+    "antidote",
+    "drizzle",
+    "coin",
+    "review",
+    "billboard",
+    "bonus",
+    "500"
+   ]
+  },
+  {
+   "q": "How often can I play?",
+   "a": "As often as you like. Storm Run is free with no daily limit.",
+   "tags": [
     "how often",
-    "game"
+    "limit",
+    "daily",
+    "free",
+    "play again",
+    "unlimited"
    ]
   },
   {
-   "q": "What prizes can I win in Storm Run?",
-   "a": "One run over 400 points wins a free house sauce, 600 a free fries or onion rings, 800 a free milkshake, and 1,000 a free Classic StormBurger. These are sample prizes, and StormBurger picks the real ones.",
+   "q": "What can I win in the game?",
+   "a": "One run over 400 = Free house sauce, 600 = Free fries or onion rings, 800 = Free milkshake, 1,000 = Free Classic StormBurger. The top weekly score wins a Free Double Classic StormBurger Combo.",
    "tags": [
     "prizes",
-    "score",
     "win",
-    "game",
+    "rewards",
     "free",
+    "score",
+    "game",
     "tiers"
    ]
   },
   {
-   "q": "How do I win a free Classic StormBurger from the game?",
-   "a": "Score over 1,000 points in a single run.",
+   "q": "What score do I need for a free burger?",
+   "a": "Score 1,000 or more in one run to win a Free Classic StormBurger.",
    "tags": [
     "1000",
+    "free burger",
     "classic",
-    "burger",
-    "free",
-    "game",
+    "score",
     "prize"
    ]
   },
   {
-   "q": "How do I win a free milkshake from the game?",
-   "a": "Score 800 or more in one run. You can pick vanilla, chocolate or mix.",
+   "q": "What score do I need for a free milkshake?",
+   "a": "800 points in one run. You can pick vanilla, chocolate or mix.",
    "tags": [
     "800",
     "milkshake",
     "shake",
-    "free",
-    "game",
+    "score",
     "prize"
    ]
   },
   {
-   "q": "How do I win free fries or onion rings from the game?",
-   "a": "Score 600 or more in one run. It comes with any order.",
+   "q": "What score do I need for free fries?",
+   "a": "600 points in one run for free fries or an upgrade to onion rings, with any order.",
    "tags": [
     "600",
     "fries",
     "onion rings",
-    "free",
-    "game",
+    "score",
     "prize"
    ]
   },
   {
-   "q": "How do I win a free house sauce from the game?",
-   "a": "Score 400 or more in one run. Pick Storm, Thunder, Ranch and more.",
+   "q": "What score do I need for a free sauce?",
+   "a": "400 points in one run for a free house sauce (Storm, Thunder, Ranch and more).",
    "tags": [
     "400",
     "sauce",
     "free",
-    "game",
+    "score",
     "prize"
    ]
   },
   {
-   "q": "How do I claim a game prize?",
-   "a": "After your run, tap Save my prize and join with your name, phone and email. Your code shows in the app. Show it at StormBurger to redeem within 3 days.",
+   "q": "Are the game prizes real?",
+   "a": "The app calls the prize list \"sample prizes\" and says StormBurger picks the real ones. Ask staff to confirm what's currently offered.",
+   "tags": [
+    "sample",
+    "prizes",
+    "real",
+    "confirm",
+    "game"
+   ]
+  },
+  {
+   "q": "How do I claim my game prize?",
+   "a": "After your run, tap Save my prize and join or sign in with your name, phone and email. You'll get a code to show at StormBurger.",
    "tags": [
     "claim",
     "prize",
     "code",
-    "redeem",
     "save",
+    "redeem",
     "game"
    ]
   },
   {
-   "q": "Can I win more than one game prize?",
-   "a": "Only one prize at a time per member. If you already have one waiting, use it first and then your next win saves.",
+   "q": "How long do I have to use a game prize?",
+   "a": "3 days. You can hold one prize at a time, so use it before your next win saves.",
    "tags": [
+    "expire",
+    "3 days",
     "prize",
-    "one at a time",
-    "limit",
-    "game"
+    "use",
+    "one at a time"
    ]
   },
   {
    "q": "How does the weekly leaderboard work?",
-   "a": "The highest score from Monday through Sunday close is the weekly champion. The board resets every Monday, and ties go to the score posted first.",
+   "a": "The highest score from Monday through Sunday close wins the weekly prize. The board resets every Monday, and ties go to the score posted first.",
    "tags": [
     "leaderboard",
     "weekly",
     "champion",
     "board",
     "top score",
-    "reset"
+    "monday",
+    "sunday"
    ]
   },
   {
    "q": "What does the weekly champion win?",
-   "a": "A Free Double Classic StormBurger Combo for the top score by Sunday close. It's a sample prize, and StormBurger picks the real one.",
+   "a": "A Free Double Classic StormBurger Combo.",
    "tags": [
     "champion",
     "weekly",
     "prize",
-    "double",
+    "double classic",
     "combo",
     "winner"
    ]
   },
   {
-   "q": "When does the weekly board reset?",
-   "a": "Every Monday.",
+   "q": "When does the weekly board close?",
+   "a": "Sunday close. The app's countdown says Sunday 11:00 PM (Los Angeles time), and the board resets Monday.",
    "tags": [
-    "reset",
-    "monday",
-    "weekly",
-    "board",
-    "leaderboard"
-   ]
-  },
-  {
-   "q": "When are weekly prizes picked?",
-   "a": "The weekly top score is decided at Sunday close, and the board starts fresh Monday. I don't have more detail on how winners are contacted, so ask staff.",
-   "tags": [
-    "weekly",
-    "prize",
-    "winner",
-    "picked",
+    "close",
     "sunday",
-    "contest"
+    "11 pm",
+    "deadline",
+    "weekly",
+    "reset",
+    "when"
    ]
   },
   {
-   "q": "Is my best score saved?",
-   "a": "Your best score is saved on your phone, shown as \"Your best\" on the game screen. To rank on the weekly board, save your score with a member account.",
+   "q": "When are weekly prizes picked up?",
+   "a": "I don't have a set pickup time. Winners show their prize code on their phone at the counter, and prizes are good for 3 days.",
+   "tags": [
+    "pickup",
+    "prize",
+    "when",
+    "winner",
+    "code",
+    "counter"
+   ]
+  },
+  {
+   "q": "Where can I see last week's champions?",
+   "a": "The app has a weekly champion card showing last week's top 3 and a countdown to this week's close.",
+   "tags": [
+    "champions",
+    "last week",
+    "top 3",
+    "winners",
+    "card"
+   ]
+  },
+  {
+   "q": "Does my best score save?",
+   "a": "Yes. Your best score is saved on your phone and shown as \"Your best\" under the game.",
    "tags": [
     "best score",
     "saved",
-    "phone",
-    "leaderboard"
+    "high score",
+    "phone"
    ]
   },
   {
-   "q": "Do I have to buy something to play or win?",
-   "a": "No. No purchase or payment of any kind is necessary to play Storm Run, spin the Daily Spin, or win, and a purchase doesn't improve your chances.",
-   "tags": [
-    "purchase",
-    "buy",
-    "free",
-    "no purchase",
-    "contest"
-   ]
-  },
-  {
-   "q": "Can cheating disqualify me?",
-   "a": "Yes. Scores made with cheats, scripts, bots or multiple accounts are disqualified.",
+   "q": "Can I cheat or use bots?",
+   "a": "No. Scores made with cheats, scripts, bots or multiple accounts are disqualified.",
    "tags": [
     "cheat",
-    "rules",
-    "bots",
+    "bot",
     "disqualified",
+    "rules",
     "fair"
    ]
   },
   {
-   "q": "What is the video that plays during a break?",
-   "a": "After about 90 seconds of total play, a short \"Halftime\" video with Antidote's StormBurger review may play. You can skip it or tap to watch the full review on YouTube.",
+   "q": "Does buying food help me win?",
+   "a": "No. No purchase is needed to play or win, and buying doesn't improve your chances. Game prizes depend only on your score.",
    "tags": [
-    "halftime",
-    "review",
-    "video",
-    "antidote",
-    "break"
-   ]
-  },
-  {
-   "q": "Is there trivia or sports in the app?",
-   "a": "I don't have any trivia or sports features listed for StormBurger. The app has the menu, the Storm Run game, the Daily Spin and rewards.",
-   "tags": [
-    "trivia",
-    "sports",
-    "halftime",
-    "features"
-   ]
-  },
-  {
-   "q": "What languages does the app support?",
-   "a": "Use the 🌐 menu to translate the app. The list includes English, Spanish, Chinese (Simplified and Traditional), Korean, Tagalog, Vietnamese, Armenian, Persian, Japanese, Thai and Russian.",
-   "tags": [
-    "language",
-    "translate",
-    "spanish",
-    "español",
-    "korean",
-    "chinese",
-    "languages"
-   ]
-  },
-  {
-   "q": "How do I add the app to my phone's Home Screen?",
-   "a": "On iPhone, tap Share, then Add to Home Screen, then Add. On Android, tap Install app, or use the ⋮ menu and choose Add to Home screen.",
-   "tags": [
-    "install",
-    "home screen",
-    "add to home",
-    "app",
-    "iphone",
-    "android",
-    "wallet"
-   ]
-  },
-  {
-   "q": "Is there a wallet card?",
-   "a": "I don't have wallet card details. You can add the app to your Home Screen so your rewards are one tap away.",
-   "tags": [
-    "wallet",
-    "card",
-    "apple wallet",
-    "google wallet",
-    "install"
-   ]
-  },
-  {
-   "q": "Is there a kid mode?",
-   "a": "I don't have a kid mode listed. The menu has a Kids Burger and Kids Combo, and players under 18 need a parent's or guardian's permission for prizes.",
-   "tags": [
-    "kid mode",
-    "kids",
-    "children",
-    "parent",
-    "safe"
-   ]
-  },
-  {
-   "q": "Is my information private?",
-   "a": "Your information is used only for your rewards account and is never sold. Texts and emails are opt-in and you can stop them anytime by replying STOP or unsubscribing.",
-   "tags": [
-    "privacy",
-    "data",
-    "safe",
-    "personal",
-    "stop",
-    "unsubscribe"
-   ]
-  },
-  {
-   "q": "Does the app track my location?",
-   "a": "Only if you allow it, to show how close you are to a StormBurger. Your location stays on your phone.",
-   "tags": [
-    "location",
-    "privacy",
-    "gps",
-    "nearby",
-    "track"
-   ]
-  },
-  {
-   "q": "How do I stop marketing texts?",
-   "a": "Reply STOP to any text, or unsubscribe from emails.",
-   "tags": [
-    "stop",
-    "unsubscribe",
-    "texts",
-    "sms",
-    "opt out"
+    "purchase",
+    "necessary",
+    "chance",
+    "skill",
+    "fair",
+    "rules"
    ]
   },
   {
@@ -1214,34 +1159,231 @@
    "tags": [
     "employees",
     "staff",
+    "eligible",
+    "rules",
+    "win"
+   ]
+  },
+  {
+   "q": "What is the Daily Spin?",
+   "a": "A free daily wheel in the app. You get one spin per member per day (Los Angeles time), and every slice wins something.",
+   "tags": [
+    "spin",
+    "wheel",
+    "daily",
+    "free",
+    "prize"
+   ]
+  },
+  {
+   "q": "What can I win on the Daily Spin?",
+   "a": "+100 points (30%), +200 points (20%), +150 points (15%), free house sauce (15%), $2 off any burger (8%), free fries (7%), or 10% off your order (5%).",
+   "tags": [
+    "spin",
+    "odds",
     "prizes",
+    "wheel",
+    "chance",
+    "points"
+   ]
+  },
+  {
+   "q": "How long do spin prizes last?",
+   "a": "Food prizes and discounts are good for 3 days at either location, with one reward per visit. They can't be combined with other rewards or exchanged for cash.",
+   "tags": [
+    "spin",
+    "expire",
+    "3 days",
+    "use",
+    "discount",
     "rules"
    ]
   },
   {
-   "q": "Where can I see StormBurger's posts?",
-   "a": "The app has an Instagram section with their latest posts and reels from @stormburger.",
+   "q": "Do I pay to spin?",
+   "a": "No. Spins are always free and are never sold.",
    "tags": [
-    "instagram",
-    "social",
-    "posts",
-    "reels",
-    "follow"
+    "spin",
+    "free",
+    "cost",
+    "buy",
+    "tokens"
    ]
   },
   {
-   "q": "Who can I ask if the app doesn't answer my question?",
-   "a": "Ask staff at the counter at your StormBurger location.",
+   "q": "Are there game tokens?",
+   "a": "Tokens are not turned on right now, so you don't need them to play. Storm Run is free.",
+   "tags": [
+    "tokens",
+    "coins",
+    "play cost",
+    "free"
+   ]
+  },
+  {
+   "q": "Can I turn the sound off?",
+   "a": "Yes. Tap the 🔊 Sound on button to switch sound off or on.",
+   "tags": [
+    "sound",
+    "music",
+    "mute",
+    "audio",
+    "volume"
+   ]
+  },
+  {
+   "q": "Can I change the music?",
+   "a": "Yes. Tap the 🎵 song button to switch between the game songs, Energy and Cheat Code.",
+   "tags": [
+    "music",
+    "song",
+    "energy",
+    "cheat code",
+    "switch"
+   ]
+  },
+  {
+   "q": "Can I change the game view?",
+   "a": "Yes. In Settings you can choose a 3D chase cam or the Classic 2D view, and pick a Graphics level. Smooth is recommended.",
+   "tags": [
+    "3d",
+    "2d",
+    "view",
+    "graphics",
+    "settings",
+    "quality"
+   ]
+  },
+  {
+   "q": "Is there a kid mode?",
+   "a": "I don't see a kid mode in the app. The menu has a Kids Burger and Kids Combo, and under-18 players need a parent's permission.",
+   "tags": [
+    "kid",
+    "kids",
+    "child",
+    "mode",
+    "parent"
+   ]
+  },
+  {
+   "q": "What languages does the app support?",
+   "a": "Tap the 🌐 button to translate the page into English, Español, 简体中文, 繁體中文, 한국어, Tagalog, Tiếng Việt, Հայերեն, فارسی, 日本語, ไทย or Русский.",
+   "tags": [
+    "language",
+    "spanish",
+    "translate",
+    "español",
+    "chinese",
+    "korean",
+    "languages"
+   ]
+  },
+  {
+   "q": "How do I add the app to my phone?",
+   "a": "Tap 📲 Add to Home Screen. On iPhone use Share, then Add to Home Screen, then Add. On Android use the ⋮ menu, then Add to Home screen or Install.",
+   "tags": [
+    "install",
+    "home screen",
+    "add app",
+    "a2hs",
+    "iphone",
+    "android",
+    "wallet"
+   ]
+  },
+  {
+   "q": "Is there a wallet card?",
+   "a": "I don't have a wallet card. You can add the app to your Home Screen to keep your rewards one tap away.",
+   "tags": [
+    "wallet",
+    "card",
+    "apple wallet",
+    "google wallet",
+    "home screen"
+   ]
+  },
+  {
+   "q": "Does StormBurger have Instagram?",
+   "a": "Yes, @stormburger. The app shows their latest posts and reels.",
+   "tags": [
+    "instagram",
+    "social",
+    "follow",
+    "reels",
+    "ig"
+   ]
+  },
+  {
+   "q": "Where can I read reviews?",
+   "a": "Tap the review button in the app to write a Google review or read reviews on Google. Honest reviews only.",
+   "tags": [
+    "review",
+    "google",
+    "reviews",
+    "rating",
+    "write"
+   ]
+  },
+  {
+   "q": "What is the halftime video?",
+   "a": "After about 90 seconds of total play, your next run may open with a short break showing Antidote The Foodie's review of StormBurger. You can skip it or watch the full review on YouTube.",
+   "tags": [
+    "halftime",
+    "antidote",
+    "review",
+    "video",
+    "break",
+    "skip"
+   ]
+  },
+  {
+   "q": "Will I get texts from you?",
+   "a": "Only if you opt in. Texts about your own rewards are separate from the optional \"Text me deals\" box, which is unchecked by default. Reply STOP anytime to opt out.",
+   "tags": [
+    "text",
+    "sms",
+    "marketing",
+    "opt out",
+    "stop",
+    "consent"
+   ]
+  },
+  {
+   "q": "How do you use my information?",
+   "a": "It's used only for your rewards account and is never sold.",
+   "tags": [
+    "privacy",
+    "data",
+    "info",
+    "personal",
+    "sold",
+    "safe"
+   ]
+  },
+  {
+   "q": "Is my location shared?",
+   "a": "If you turn on location to see how close you are, it stays on your phone.",
+   "tags": [
+    "location",
+    "privacy",
+    "nearby",
+    "gps",
+    "share"
+   ]
+  },
+  {
+   "q": "Who can I ask for help?",
+   "a": "Ask staff at the counter. I don't have a phone number or email to share.",
    "tags": [
     "help",
     "staff",
-    "ask",
     "support",
+    "contact",
     "question"
    ]
   }
  ],
- "updated": "2026-11-16T01:42:59+00:00",
- "source_commit": "58990a6",
+ "updated": "2026-12-05T00:27:42+00:00",
+ "source_commit": "168fd77",
  "app": "storm-burger"
 }

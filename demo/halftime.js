@@ -147,15 +147,29 @@
   }
 
   /* ---------- the break ---------- */
-  var hushed = [], wasRunning = [];
+  var hushed = [], wasRunning = [], isHushed = false, media = [];
+  /* game music is often a new Audio() that is never put on the page (songswitch.js), so querySelectorAll misses it: remember every
+     element that plays, and while the review is up, any game sound that tries to start (next song, sfx) waits until it closes. */
+  var MP = W.HTMLMediaElement && W.HTMLMediaElement.prototype;
+  if (MP && !MP.play.__ht) { var op = MP.play; MP.play = function () {
+      if (media.indexOf(this) < 0) media.push(this);
+      if (isHushed && this !== v && !(el && el.contains(this))) { if (hushed.indexOf(this) < 0) hushed.push(this); return Promise.resolve(); }
+      return op.apply(this, arguments); }; MP.play.__ht = 1; }
+  var AP = W.AudioContext && W.AudioContext.prototype;
+  if (AP && AP.resume && !AP.resume.__ht) { var orr = AP.resume; AP.resume = function () {
+      if (isHushed && ctxs.indexOf(this) >= 0) { if (wasRunning.indexOf(this) < 0) wasRunning.push(this); return Promise.resolve(); }
+      return orr.apply(this, arguments); }; AP.resume.__ht = 1; }
   function hush() {
-    hushed = [].filter.call(D.querySelectorAll("audio,video"), function (m) { return m !== v && !m.paused && !m.ended; });
+    hushed = [].filter.call(D.querySelectorAll("audio,video"), function (m) { return m !== v && !m.paused && !m.ended; })
+      .concat(media.filter(function (m) { return m !== v && !m.paused && !m.ended && !m.isConnected; }));
+    isHushed = true;
     hushed.forEach(function (m) { try { m.pause(); } catch (e) {} });
     wasRunning = ctxs.filter(function (c) { return c.state === "running"; });
     wasRunning.forEach(function (c) { try { c.suspend(); } catch (e) {} });
     try { W.RadioAvatar && W.RadioAvatar.clear && W.RadioAvatar.clear(); } catch (e) {}
   }
   function unhush() {
+    isHushed = false;
     wasRunning.forEach(function (c) { try { c.resume(); } catch (e) {} });
     hushed.forEach(function (m) { try { var p = m.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} });
     hushed = []; wasRunning = [];

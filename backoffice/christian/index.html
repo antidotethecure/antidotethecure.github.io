@@ -150,7 +150,7 @@ var DAY=864e5, NAMES={"melody-bar-grill":"Melody Bar & Grill","nalu-vida":"Nalu 
 // "noe": Noe's own staff login (2026-11-09, Melody only, job Manager (general) like Sami; Christian narrows it in 🔐 Team access).
 // "sammy": Sami's own manager login (login id stays "sammy"; display name Sami since 10-18) (Melody only, job Manager (general)); her switches are set in 🔐 Team access.
 // Staff who requested access themselves log in with their email ("Staff: log in with your email"), not from this list.
-var LOGINS=[["christian","Christian"],["antidote","Antidote"],["melody-manager","Melody Management (manager)"],["sammy","Sami (Melody manager)"],["noe","Noe (Melody staff)"],["allie","Allie (Melody staff)"],["chyna","Chyna (Melody bartender)"],["carla","Carla (Melody bartender)"],["carlos","Carlos (Melody bartender)"]];
+var LOGINS=[["christian","Christian"],["antidote","Antidote"],["melody-manager","Melody Management (manager)"],["sammy","Sami (Melody manager)"],["noe","Noe (Melody staff)"],["allie","Allie (Melody staff)"],["chyna","Chyna (Melody bartender)"],["carla","Carla (Melody bartender)"],["carlos","Carlos (Melody bartender)"],["jennifer","Jennifer (Melody bartender)"],["briana","Briana (Melody bartender)"]];
 var ROLE="owner", MYSLUGS=["melody-bar-grill","nalu-vida"], MGR=false, PERMS={}, JOB="", STAFFMODE=false;
 // 🔐 TEAM ACCESS: keep JOBS + PERM keys in sync with Code.gs (JOBS / PERM_KEYS). The SERVER enforces every switch;
 // the page only hides what a login can't use. Owners (Christian, Antidote) always have everything.
@@ -692,7 +692,7 @@ function allTodos(){ var man=(DATA.todos||[]).map(function(t){ return {id:t.id,s
 // 🍸 BARTENDER BOARD (Antidote, 2026-12-04): each bartender has a personal QR (bt/<id>.jpg → sousshift.com/melody/?s=bt-<id>).
 // New members who joined after scanning it count for them that month (server: Code.gs btBoard, names + counts only).
 // Most new members in the month wins the cash bonus; Christian checks the list before paying. Login name → QR id via BT_ALIAS.
-var BT=[["chyna","Chyna"],["carla","Carla"],["noe","Noe"],["alley","Alley"],["carlos","Carlos"]], BT_ALIAS={allie:"alley"};
+var BT=[["chyna","Chyna"],["carla","Carla"],["noe","Noe"],["alley","Alley"],["carlos","Carlos"],["jennifer","Jennifer"],["briana","Briana"]], BT_ALIAS={allie:"alley"};
 function btMonth(t){ return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit"}).format(t).slice(0,7); }
 function drawBT(){ var box=$("btboard"); if(!box||!DATA) return; box.hidden=MYSLUGS.indexOf("melody-bar-grill")<0; if(box.hidden) return;
   var M=(DATA.bt&&DATA.bt.months)||{}, now=new Date(DATA.now||Date.now()), mo=btMonth(now), pm=new Date(now.getFullYear(),now.getMonth(),0), prev=btMonth(pm);

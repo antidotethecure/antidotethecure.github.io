@@ -49,7 +49,7 @@ food: [
   ["Black Bean Soup (Bowl)",14.00,"Olive oil garlic toast.","black-bean-soup","steam"],
   ["Black Bean Soup (Cup)",9.75,"Olive oil garlic toast.","black-bean-soup","steam"]]},
  {id:"tt-elevated",name:"Taco Tuesday: Elevated Taco Specials",note:"Tuesdays only, 11 AM to midnight. Larger, loaded tacos, $6.99 each.",day:"Tue",only:"Tuesdays only",items:[
-  ["Baja Shrimp Taco Melt",6.99,"Garlic shrimp, melted cheddar & Jack, lettuce, tomato, cilantro and jalapeño ranch, wrapped in a cheese quesadilla.","","none"],
+  ["Baja Shrimp Taco Melt",6.99,"Garlic shrimp, melted cheddar & Jack, lettuce, tomato, cilantro and jalapeño ranch, wrapped in a cheese quesadilla.","baja-shrimp-melt","steam"],
   ["Smash Burger Taco",6.99,"Angus beef, grilled onions, cheddar & Jack, chipotle cream, lettuce, tomato, pickle and cilantro in a flour tortilla.","","none"],
   ["Sweet & Spicy Fried Chicken Taco",6.99,"Fried chicken tossed in honey hot sauce with red onion, lettuce, tomato and cilantro dressing in a flour tortilla.","","none"]]},
  {id:"tt-classics",name:"Taco Tuesday Classics",note:"Tuesdays only, 11 AM to midnight. Your Melody favorites, $4 each.",day:"Tue",only:"Tuesdays only",items:[

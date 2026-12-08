@@ -128,7 +128,7 @@ window.SSAI_REWARDS={
   if(wk.flagUrl&&q.get("rewards")==null) fetch(wk.flagUrl,{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(!j) return; if(typeof j.rewardsActive==="boolean") on=j.rewardsActive; if(j.prize) wk.prize=String(j.prize).slice(0,60); if(window.GameMenu) GameMenu.refresh(); }).catch(function(){});
 })();</script>
 <script src="../christian-live.js?v=pc2" data-slug="melody-bar-grill"></script>
-<script src="menu-data.js?v=mg3"></script>
+<script src="menu-data.js?v=mg4"></script>
 <meta name="description" content="Melody Bar & Grill by LAX: drinks and food menu, Melody Rewards points, the Just Landed deal, and the Melody flight game.">
 <meta name="theme-color" content="#1a0a0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">

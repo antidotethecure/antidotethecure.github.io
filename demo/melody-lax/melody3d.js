@@ -25,8 +25,19 @@ function hasWebGL() { try { const c = document.createElement("canvas"); return !
 
 if (M && MODE !== "off") {
   if (!hasWebGL()) STATUS.reason = "no WebGL";
-  else boot().catch(e => { try { LOADBAR && LOADBAR.done(); } catch (x) {} STATUS.reason = "boot failed: " + (e && e.message || e); console.warn("[melody3d] staying 2D:", e); try { M.on(false); } catch (x) {} });
+  else nearGame(() => boot().catch(e => { try { LOADBAR && LOADBAR.done(); } catch (x) {} STATUS.reason = "boot failed: " + (e && e.message || e); console.warn("[melody3d] staying 2D:", e); try { M.on(false); } catch (x) {} }));
 }
+/* SPEED (Antidote 2026-12-08: "frozen for the first 10 seconds"): the game sits below the fold, so the 3D world (models, crowd,
+   shader warm-up = several seconds of locked screen on a phone) only starts once the guest scrolls within ~a screen of it.
+   Until then the 2D game draws as before. While the game is off screen and not being played, the 3D world isn't drawn. */
+function nearGame(go) {
+  const box = document.querySelector(".cvwrap");
+  if (!box || !window.IntersectionObserver || Q.get("render") === "3d") return go();
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: "900px 0px" });
+  io.observe(box);
+}
+let GAMEVIS = true;
+{ const box = document.querySelector(".cvwrap"); if (box && window.IntersectionObserver) new IntersectionObserver(es => { GAMEVIS = es[es.length - 1].isIntersecting; }).observe(box); }
 
 /* PREVIEW STATUS BADGE (2026-10-16): mode 3D/2D · tier · fps · the exact boot error / fallback reason / systems that switched
    themselves off. On during the preview phase; ?debug=0 hides it, ?debug=1 forces it. Tap it to copy the text. */
@@ -1067,7 +1078,9 @@ async function boot() {
   // frame budget probe: which part of a slow frame (>28 ms) took the time; window.__M3SPK (read by the perf harness / ?debug)
   const SPK = window.__M3SPK = [], PT = { n: 0, k: [], v: [], t: 0 }; function pt(k) { const t = performance.now(); if (PT.n === 0) PT.t0 = PT.t; PT.k[PT.n] = k; PT.v[PT.n] = t - (PT.n ? PT.t : PT.s); PT.n++; PT.t = t; }
   function render(now, dt) {
-    const G = M.G(); if (G.running && !G.dying) FLYT.s += Math.min(.05, (dt || 16) / 1000); if (!APEXREQ && G.running && M.NL && G.lvl >= M.NL() - 1) apexPreload(); if (WARMQ === 2 || (WARMQ && !G.running)) { WARMQ = 0; if (!Q.get("nowarm")) warm(now, G); } const T0 = performance.now(); PT.n = 0; PT.s = T0; lateSprites();
+    // off screen, not playing: skip the 3D frame (the fps probe restarts so the gap never counts as slow)
+    const G = M.G(); if (!GAMEVIS && !G.running && !WARMQ && !document.getElementById("mpv") && !document.fullscreenElement) { fpsT = 0; fpsN = 0; return; }
+    if (G.running && !G.dying) FLYT.s += Math.min(.05, (dt || 16) / 1000); if (!APEXREQ && G.running && M.NL && G.lvl >= M.NL() - 1) apexPreload(); if (WARMQ === 2 || (WARMQ && !G.running)) { WARMQ = 0; if (!Q.get("nowarm")) warm(now, G); } const T0 = performance.now(); PT.n = 0; PT.s = T0; lateSprites();
     BATCHES.forEach(b => b.begin()); TRC.begin(); SLUG.n = 0; poolsBegin(); ROTORS.n = 0; cardN = 0; kitN = 0; birdN = [0, 0]; for (const k in BOSSM) BOSSM[k].userData.used = 0;
     drawGround(now, G);
     drawCars(G);

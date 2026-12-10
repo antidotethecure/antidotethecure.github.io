@@ -5,11 +5,11 @@
   "Melody Bar & Grill is at 9132 S Sepulveda Blvd, Los Angeles, CA 90045 (Westchester), about 5 minutes from LAX.",
   "Open since 1952.",
   "Happy hour is 3–6 every day.",
-  "Margaritas are $6 on Tuesdays.",
+  "Margaritas are $8 on Taco Tuesday, and Casamigos margaritas or shots are $12.",
   "Monday: half off burgers, 11–3.",
-  "Tuesday: $4 classic tacos, $6.99 elevated tacos and $6 margaritas.",
+  "Tuesday: $4 classic tacos, $6.99 elevated tacos and $8 margaritas.",
   "Thursday: half off sandwiches, 11–3.",
-  "Friday: $3 sliders, 11–3.",
+  "Friday: $4 sliders, 11–3.",
   "Karaoke, live bands, DJs, trivia and every game on the TVs happen every week.",
   "Melody Rewards is free to join, with 100 welcome points.",
   "Earn 10 points per $1 on eligible purchases, before tip.",
@@ -122,7 +122,7 @@
   },
   {
    "q": "What are the weekly specials?",
-   "a": "Mon: half off burgers 11–3. Tue: $4 classic tacos, $6.99 elevated tacos and $6 margaritas. Thu: half off sandwiches 11–3. Fri: $3 sliders 11–3. Happy hour is 3–6 daily.",
+   "a": "Mon: half off burgers 11–3. Tue: $4 classic tacos, $6.99 elevated tacos and $8 margaritas. Thu: half off sandwiches 11–3. Fri: $4 sliders 11–3. Happy hour is 3–6 daily.",
    "tags": [
     "specials",
     "deals",
@@ -144,7 +144,7 @@
   },
   {
    "q": "What's the Tuesday special?",
-   "a": "Taco Tuesday: $4 classic tacos, $6.99 elevated tacos and $6 margaritas. Taco Tuesday runs 11 AM to midnight.",
+   "a": "Taco Tuesday: $4 classic tacos, $6.99 elevated tacos and $8 margaritas. Taco Tuesday runs 11 AM to midnight.",
    "tags": [
     "tuesday",
     "taco",
@@ -176,7 +176,7 @@
   },
   {
    "q": "What's the Friday special?",
-   "a": "Fridays are $3 sliders from 11 to 3.",
+   "a": "Fridays are $4 sliders from 11 to 3.",
    "tags": [
     "friday",
     "sliders",
@@ -218,8 +218,8 @@
    ]
   },
   {
-   "q": "Are margaritas $6 every day?",
-   "a": "No, the $6 house margarita price is on Tuesdays.",
+   "q": "Are margaritas $8 every day?",
+   "a": "No, the $8 margarita price is on Taco Tuesday.",
    "tags": [
     "margarita",
     "$6",

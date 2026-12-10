@@ -128,7 +128,7 @@ window.SSAI_REWARDS={
   if(wk.flagUrl&&q.get("rewards")==null) fetch(wk.flagUrl,{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(!j) return; if(typeof j.rewardsActive==="boolean") on=j.rewardsActive; if(j.prize) wk.prize=String(j.prize).slice(0,60); if(window.GameMenu) GameMenu.refresh(); }).catch(function(){});
 })();</script>
 <script src="../christian-live.js?v=pc2" data-slug="melody-bar-grill"></script>
-<script src="menu-data.js?v=mg3"></script>
+<script src="menu-data.js?v=mp1"></script>
 <meta name="description" content="Melody Bar & Grill by LAX: drinks and food menu, Melody Rewards points, the Just Landed deal, and the Melody flight game.">
 <meta name="theme-color" content="#1a0a0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -235,6 +235,7 @@ body .gm-mbtn.mute{background:rgba(14,17,30,.86);border-color:rgba(255,255,255,.
 .chips a{flex:none;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--edge);border-radius:999px;padding:7px 13px;font-weight:700;font-size:14px}
 .cat{margin-top:20px;scroll-margin-top:56px}
 .cat h3{font-family:var(--display);font-weight:900;font-size:24px;margin:0 0 8px;color:var(--cream)}
+.barlist{margin:14px 0 0}.barlist h3{font-family:var(--display);font-weight:900;font-size:22px;margin:0 0 8px;color:var(--cream)}.barlist details{border-top:1px solid rgba(255,255,255,.1)}.barlist summary{cursor:pointer;padding:11px 2px;font-weight:700;color:var(--cream)}.barlist ul{list-style:none;margin:0 0 10px;padding:0}.barlist li{display:flex;justify-content:space-between;gap:12px;padding:4px 2px;font-size:14.5px;color:var(--dim)}.barlist li span{white-space:nowrap;color:var(--cream)}
 .cat .note{color:var(--dim);font-size:13.5px;margin:-4px 0 10px}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
 .item{position:relative;background:var(--panel);border:1px solid var(--edge);border-radius:16px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
@@ -451,8 +452,9 @@ a.btn[href="#seat"],h2#seat,h2#seat+p.sub,h2#seat+p.sub+.seat,#obar,#sheet,.add,
 
 <div class="menuonly" id="menuonly">📋 Browse the menu here. Order and pay with your server, and you still earn points on every check.</div>
 <h2 id="drinks"><small>Tap a drink to pour it</small>Drinks</h2>
-<p class="sub">Happy hour 3–6 daily · $6 margaritas on Tuesdays.</p>
+<p class="sub">Happy hour 3–6 daily · $8 margaritas on Taco Tuesday.</p>
 <div id="drinkhost"></div>
+<div id="barhost"></div>
 
 <h2 id="food"><small>Fresh from the kitchen</small>Food</h2>
 <nav class="chips" id="chips" aria-label="Menu sections"></nav>
@@ -501,7 +503,7 @@ a.btn[href="#seat"],h2#seat,h2#seat+p.sub,h2#seat+p.sub+.seat,#obar,#sheet,.add,
 <h2 id="visit"><small>Come through</small>Visit Melody</h2>
 <div class="info">
   <div class="card"><b>Address</b>9132 S Sepulveda Blvd<br>Los Angeles, CA 90045<div class="btns" style="justify-content:flex-start"><a class="btn hot" href="https://www.google.com/maps/dir/?api=1&amp;destination=9132+S+Sepulveda+Blvd+Los+Angeles+CA+90045" target="_blank" rel="noopener">📍 Directions</a><a class="btn" href="tel:+13106701994">📞 Call</a></div></div>
-  <div class="card"><b>Happy hour &amp; specials</b><span id="hhlines">Happy hour 3–6 daily<br>Mon: half off burgers 11–3<br>Tue: $4 classic tacos, $6.99 elevated tacos &amp; $6 margaritas<br>Thu: half off sandwiches 11–3<br>Fri: $3 sliders 11–3</span></div>
+  <div class="card"><b>Happy hour &amp; specials</b><span id="hhlines">Happy hour 3–6 daily<br>Mon: half off burgers 11–3<br>Tue: $4 classic tacos, $6.99 elevated tacos, $8 margaritas &amp; $12 Casamigos margs<br>Thu: half off sandwiches 11–3<br>Fri: $4 sliders 11–3</span></div>
   <div class="card"><b>Every week</b>Karaoke · live bands · DJs · trivia · every game on the TVs</div>
 </div>
 
@@ -574,6 +576,7 @@ function card(it,drink){
 }
 function ctl(name,q){ return LOCK[name]?'<button type="button" class="add" disabled>'+esc(LOCK[name])+'</button>':q?'<div class="qty"><button type="button" data-m="'+esc(name)+'" aria-label="Remove one">−</button><span>'+q+' in order</span><button type="button" data-a="'+esc(name)+'" aria-label="Add one">+</button></div>':'<button type="button" class="add" data-a="'+esc(name)+'">+ Add</button>'; }
 $("drinkhost").innerHTML='<div class="items">'+DRINKS.map(function(d){return card(d,true);}).join("")+'</div>';
+if(MENU.bar) $("barhost").innerHTML='<div class="barlist"><h3>Full bar menu</h3>'+MENU.bar.map(function(g){ return '<details><summary>'+esc(g[0])+' ('+g[1].length+')</summary><ul>'+g[1].map(function(x){ return '<li>'+esc(x[0])+'<span>'+esc(x[1])+'</span></li>'; }).join("")+'</ul></details>'; }).join("")+'</div>';
 $("chips").innerHTML=FOOD.map(function(c){return '<a href="#cat-'+c.id+'">'+esc(c.name)+'</a>';}).join("");
 $("foodhost").innerHTML=FOOD.map(function(c){
   return '<section class="cat" id="cat-'+c.id+'"><h3>'+esc(c.name)+'</h3>'+(c.note?'<p class="note">'+esc(c.note)+'</p>':'')+'<div class="items">'+c.items.map(function(it){return card(it,false);}).join("")+'</div></section>';

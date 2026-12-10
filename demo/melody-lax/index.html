@@ -21,7 +21,7 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/utils/BufferGeometryUtils.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/libs/meshopt_decoder.module.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/environments/RoomEnvironment.js">
-<link rel="modulepreload" href="melody3d.js?v=fs16">
+<link rel="modulepreload" href="melody3d.js?v=fs17">
 <link rel="modulepreload" href="air3d.js?v=ex3">
 <link rel="modulepreload" href="world3d.js?v=ex2.fd2">
 <link rel="modulepreload" href="beach3d.js?v=dx1">
@@ -395,7 +395,7 @@ a.btn[href="#seat"],h2#seat,h2#seat+p.sub,h2#seat+p.sub+.seat,#obar,#sheet,.add,
 <section class="msec" id="sec-games" data-tab="games">
 <h2 id="play"><small>Play &amp; earn points</small>Fly the Melody approach</h2>
 <p class="sub">A night dogfight over LA. <b>Campaign:</b> 10 levels that follow a real SoCal route in six parts: take off from LAX, fly down Hollywood, out to Venice Beach and Nalu Vida, pass Melody and the stadium in Inglewood, ride the 105 freeway into Compton, then Long Beach and the Queen Mary for the finale, each a little harder, with six bosses (an Army gunship, the Super Jet, a big jet and its escorts, a rocket ship, an army base and a final flock of white birds), then land back at LAX. <b>Survival:</b> no finish line, it just keeps getting harder: how long can you last? Catch Melody's food as it floats by. Drag anywhere on the game and the plane glides to your finger; tap ⚡ for a speed boost and grab the hourglass for slow-mo. Prefer a calm flight? Pause and turn combat off. <span data-rw="off"><b>BETA:</b> weekly prizes switch on soon; the boards are live now.</span><span data-rw="on" hidden><b>Weekly challenge:</b> the top Campaign score and the longest Survival time each week win <span data-rw-prize>Free Melody Fries</span>, and every run earns Melody Rewards points (up to 100 a day).</span></p>
-<div id="versushost"></div>
+
 <div class="gamebox">
   <div class="hud">
     <span>Score <span class="sc" id="score">0</span></span>
@@ -460,7 +460,7 @@ a.btn[href="#seat"],h2#seat,h2#seat+p.sub,h2#seat+p.sub+.seat,#obar,#sheet,.add,
 <nav class="chips" id="chips" aria-label="Menu sections"></nav>
 <div id="menu"></div>
 <div id="foodhost"></div>
-<div id="buildhost"></div>
+
 
 </section>
 
@@ -577,7 +577,7 @@ function card(it,drink){
 function ctl(name,q){ return LOCK[name]?'<button type="button" class="add" disabled>'+esc(LOCK[name])+'</button>':q?'<div class="qty"><button type="button" data-m="'+esc(name)+'" aria-label="Remove one">−</button><span>'+q+' in order</span><button type="button" data-a="'+esc(name)+'" aria-label="Add one">+</button></div>':'<button type="button" class="add" data-a="'+esc(name)+'">+ Add</button>'; }
 $("drinkhost").innerHTML='<div class="items">'+DRINKS.map(function(d){return card(d,true);}).join("")+'</div>';
 if(MENU.bar) $("barhost").innerHTML='<div class="barlist"><h3>Full bar menu</h3>'+MENU.bar.map(function(g){ return '<details><summary>'+esc(g[0])+' ('+g[1].length+')</summary><ul>'+g[1].map(function(x){ return '<li>'+esc(x[0])+'<span>'+esc(x[1])+'</span></li>'; }).join("")+'</ul></details>'; }).join("")+'</div>';
-$("chips").innerHTML=FOOD.map(function(c){return '<a href="#cat-'+c.id+'">'+esc(c.name)+'</a>';}).join("")+'<a href="#build">Build your mac</a>';
+$("chips").innerHTML=FOOD.map(function(c){return '<a href="#cat-'+c.id+'">'+esc(c.name)+'</a>';}).join("");
 $("foodhost").innerHTML=FOOD.map(function(c){
   return '<section class="cat" id="cat-'+c.id+'"><h3>'+esc(c.name)+'</h3>'+(c.note?'<p class="note">'+esc(c.note)+'</p>':'')+'<div class="items">'+c.items.map(function(it){return card(it,false);}).join("")+'</div></section>';
 }).join("");
@@ -2914,7 +2914,7 @@ $("points").innerHTML='<div class="ptsh">Catch these (score)</div><div class="pt
   '<div class="ptsh">Melody Rewards points'+(window.MELODY_REWARDS_ON&&MELODY_REWARDS_ON()?"":" (BETA: switching on soon)")+'</div><div class="pts">'+row('<span class="e">⭐</span>',"1 point per "+GPC.perScore+" score"+(window.MELODY_REWARDS_ON&&MELODY_REWARDS_ON()?"":", once rewards are on"),GPC.dailyCap+"/day")+row('<span class="e">📺</span>',"Watch 1 minute of Antidote's food review at halftime",'<span class="ptglow">+100</span>')+row('<span class="e">⭐</span>',"Tell us how we did (any rating)",'<span class="ptglow">+100</span>')+row('<span class="e">⏱️</span>',"Survival ranks by time","time")+'</div>';
 })();
 </script>
-<script type="module" src="melody3d.js?v=fs16"></script>
+<script type="module" src="melody3d.js?v=fs17"></script>
 <style id="ms-css">
 /* START SCREEN (gamemenu.js showcase): the food and the weekly prize up front, the live game preview small in the corner */
 .ms{width:100%;max-width:440px;display:flex;flex-direction:column;gap:9px;text-align:left;position:relative}
@@ -3100,47 +3100,12 @@ window.SPORTS_CFG={client:"melody-lax",name:"Melody",title:"LA Scoreboard",regio
     offNote:"🧪 BETA: pick points switch on when Melody turns game rewards on. Picks are just for fun until then."}
 };</script>
 <script src="../sports/teams.js?v=sb1"></script><script src="../sports/sports.js?v=gd1"></script><script src="../sports/squares.js?v=sq2"></script><script src="layout.js?v=tb1"></script><script src="../interim.js?v=mr1"></script><script src="../stampcard.js?v=sc2"></script><script src="../earlybird.js?v=op1"></script><script src="../loyaltycard.js?v=lc1"></script><script src="../locbonus.js?v=lb1"></script>
-<script>/* VENUE VERSUS (demo/versus.js): live battles against everyone at Melody. The server (Cloudflare Durable Object behind
-   /api/versus on the scores site) owns the clock, seed, start, end and results. Nightly 9:00 PM high-score battle + quick battles,
-   "Who wins?" picks, Sky Duel and the Menu Dash race. Prizes stay bragging rights until Christian sets a menu perk (owner admin). */
-window.VERSUS={slug:"melody",name:"Melody Bar & Grill",api:"https://drizzle-bowl-scores.higgsfield.app",mount:"#versushost",ticker:".cvwrap",
-  games:["battle","picks","duel","race"],venue:{lat:33.95418,lng:-118.39602,radiusM:150},
-  theme:{bg:"#0b1220",panel:"#141e34",edge:"#27324d",accent:"#d4af37",accent2:"#f0d375",ink:"#f6f1e4",dim:"#9aa3b5",wine:"#a33645",go:"#3fbf8f",display:"'Playfair Display',Georgia,serif",body:"Barlow,system-ui,-apple-system,sans-serif"},
-  play:{battle:function(o){ return !!(window.__MG&&__MG.versus(o)); },
-    score:function(){ var g=window.__MG&&__MG.get(); return g&&g.vs?g.score:0; },
-    pos:function(){ var g=window.__MG&&__MG.get(); return g&&g.vs?{x:Math.round(g.x),y:Math.round(g.y),a:Math.max(-1,Math.min(1,(g.vx||0)*.12))}:null; },
-    take:function(id){ if(window.__MG) __MG.vsTake(id); }, stop:function(){ if(window.__MG) __MG.vsStop(); }, unlock:function(){ if(window.__MG&&__MG.unlock) __MG.unlock(); },
-    focus:function(){ var c=document.getElementById("cv"); if(c) try{ c.scrollIntoView({block:"center",behavior:"smooth"}); }catch(e){} }},
-  // claiming a perk needs a Rewards member; 21+ comes from the birthday on the account (staff still check ID for drink perks)
-  member:function(){ var m=window.SSAI_GAMEPTS&&SSAI_GAMEPTS.member(); if(!m||!m.id) return null; var adult=false;
-    if(m.bday>=0&&m.bdy&&m.bdd){ var t=new Date(), a=t.getFullYear()-(+m.bdy)-((t.getMonth()<+m.bday||(t.getMonth()===+m.bday&&t.getDate()<+m.bdd))?1:0); adult=a>=21; }
-    return {id:m.id,name:m.name||"",adult:adult}; },
-  join:function(cb){ if(window.SSAI_GATE) SSAI_GATE("prize",function(){ if(cb) cb(); }); },
-  kid:function(){ var k=window.SSAI_KID_MODE; return typeof k==="function"?!!k():!!k; },
-  raceUrl:"../versus/race.html",tvUrl:"../versus/tv.html"};</script>
-<script src="../versus.js?v=vv2"></script>
+<!-- Venue Versus lobby + challenges: off for now (Antidote 2026-12-08, app speed). Turn back on: restore window.VERSUS + ../versus.js from git. -->
 <script>window.NEARBY={name:"Melody Bar & Grill",pin:"✈️",mount:"#rwhost",spots:[{label:"Westchester",lat:33.9487,lng:-118.3918,q:"9132 S Sepulveda Blvd, Los Angeles, CA 90045"}],offer:"Happy hour is 3–6 daily."};</script>
 <script src="../nearby.js?v=rv3"></script>
 <script src="../menu3d.js"></script>
 <script src="realphotos.js?v=rp2"></script>
-<script>window.BUILDER={mode:"plate",accent:"mac & cheese",name:"Melody",img:"img/build/",fire:"img/game/flame.webp",mount:"#buildhost",
-  base:0,fireLabel:"Bake it",fireBusy:"Baking the crust",baseLine:"Creamy fusilli's in. Load it up.",
-  lines:["That's cheesy.","Oh that's a Melody mac.","Load it up.","Chef's kiss.","Now we're talking."],
-  spots:[[0,-.18,.3],[.18,.1,.28],[-.18,.12,.28],[.05,.26,.26],[-.22,-.1,.26],[.24,-.14,.26],[0,.02,.28]],
-  parts:[
-    {id:"mac_base",name:"House mac",price:15,group:"Base",layout:[[0,0,.74,"mac_base"]]},
-    {id:"lobster",name:"Lobster",price:6.5,max:2,group:"Add-ins"},
-    {id:"bacon",name:"Bacon",price:1.25,max:2,group:"Add-ins"},
-    {id:"jalapeno",name:"Jalapeño",price:1,max:1,group:"Add-ins"},
-    {id:"chicken_parm",name:"Chicken parm",price:3.25,max:2,group:"Add-ins"},
-    {id:"beef",name:"Ground beef",price:3.25,max:2,group:"Add-ins"},
-    {id:"mushroom",name:"Mushrooms",price:1.25,max:1,group:"Add-ins"},
-    {id:"onions",name:"Caramelized onion",price:.5,max:1,group:"Toppings"},
-    {id:"spinach",name:"Spinach",price:.25,max:1,group:"Toppings"},
-    {id:"gorgonzola",name:"Gorgonzola",price:.25,max:1,group:"Toppings"},
-    {id:"parmesan",name:"Parmesan crust",price:1,max:1,group:"Toppings"},
-    {id:"parsley",name:"Parsley",price:0,max:1,group:"Toppings"}]};</script>
-<script src="../builder.js"></script>
+<!-- Build-your-own mac & cheese: removed (Antidote 2026-12-08, guests didn't use it; app speed). -->
 <script src="dish3d.js?v=d3d5"></script>
 <script src="../gamelock.js?v=ml2"></script>
 <script>/* Holiday & seasonal specials: SAMPLES from the real menu (no prices invented; the owner sets them on the setup page). See demo/specials.js */

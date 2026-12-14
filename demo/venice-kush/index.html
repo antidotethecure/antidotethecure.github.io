@@ -8,7 +8,7 @@
 <meta name="description" content="Venice Kush on the Venice Beach boardwalk: dab bar, premium prerolls, glass, merch. 21+ only.">
 <meta name="theme-color" content="#0d1a10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=UnifrakturMaguntia&family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=UnifrakturMaguntia&family=Big+Shoulders+Stencil+Display:wght@900&family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{--lime:#b8e04a;--leaf:#3fbf6a;--mint:#5fe0a8;--sun:#ff9a3c;--coral:#ff5a5f;--sky:#3aa8ff;--ink:#0d1a10;--ink2:#14261a;--sand:#f3e2c0;--txt:#f4f8ee;--mut:#a9b8a2}
@@ -253,6 +253,30 @@ footer .script{text-shadow:0 0 6px #b8e04a,0 0 18px #7dff3a}
 .old.big{color:#e3262b!important;text-shadow:0 0 6px #ff5a5f88}
 @keyframes flick{0%,17%,19%,21%,60%,62%,100%{opacity:1}18%,20%{opacity:.3}61%{opacity:.55}}
 section,.gamebox{scroll-margin-top:64px}
+/* Instant Spreads: their white bag + orange stencil banner */
+#spreads{max-width:900px}
+.sp{background:#fbfaf6;color:#1b1b1b;border-radius:22px;overflow:hidden;box-shadow:0 0 0 3px #f26b2a,0 0 28px #f26b2a88,0 0 60px #f26b2a44}
+.sp-top{text-align:center;padding:26px 16px 10px;background:radial-gradient(circle at 50% 0,#fff,#f1ede4)}
+.sp-inst{font:400 22px Anton;letter-spacing:4px}
+.sp-banner{margin:6px auto 0;max-width:620px;background:#ea5a2b;clip-path:polygon(0 8%,50% 0,100% 8%,100% 92%,50% 100%,0 92%);padding:10px 0 4px;animation:flick 8s infinite 1.3s}
+.sp-banner span{font:900 clamp(56px,16vw,110px)/1 'Big Shoulders Stencil Display',Anton,sans-serif;color:#fff;letter-spacing:2px}
+.sp-logo{width:min(220px,58%);margin:14px auto 0;display:block;filter:drop-shadow(0 6px 10px #0004);animation:bob 3s ease-in-out infinite}
+.sp-grid{display:grid;gap:18px;padding:18px 20px;align-items:center}
+@media(min-width:700px){.sp-grid{grid-template-columns:1fr 1.1fr}}
+.sp-bag{width:100%;border-radius:16px;box-shadow:0 10px 24px #0003}
+.sp-price{font:400 64px Anton;color:#ea5a2b;line-height:1}.sp-price small{font:700 15px Inter;color:#666;margin-left:8px}
+.sp-line{margin:8px 0;color:#333;line-height:1.5}
+.sp-steps{margin:10px 0 0 20px;display:grid;gap:4px;color:#333;font-weight:600}
+.sp-btn{margin-top:14px;border:0;border-radius:999px;background:#ea5a2b;color:#fff;font:800 16px Inter;padding:13px 20px;cursor:pointer;box-shadow:0 4px 0 #a33a16}
+.sp-btn.on{background:#1b1b1b;box-shadow:0 4px 0 #000}
+.sp-warn{display:block;margin-top:8px;color:#a33a16;font-weight:700}
+.sp-build{margin:0 20px 18px;padding:16px;border:2px dashed #ea5a2b88;border-radius:16px}
+.sp-build h3{font:400 26px Anton;color:#ea5a2b}
+.sp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.sp-chips button{border:2px solid #ea5a2b;background:#fff;color:#ea5a2b;font:800 14px Inter;border-radius:999px;padding:8px 14px;cursor:pointer}
+.sp-chips button.on{background:#ea5a2b;color:#fff}
+.sp-out{font-weight:700;min-height:24px}
+.sp-foot{background:#1b1b1b;color:#fff;text-align:center;padding:14px;font:700 14px Inter}.sp-foot a{color:#ff9a5c}
 </style>
 </head>
 <body>
@@ -296,7 +320,7 @@ section,.gamebox{scroll-margin-top:64px}
 </header>
 
 <nav id="nav">
-  <a href="#dab">🔥 Dab Bar</a><a href="#menu">🌿 Prerolls</a><a href="#game">🎮 Game</a><a href="#rewards">🎁 Rewards</a><a href="#shop">🛍 Shop</a><a href="#hunnid">🌹 4Hunnid</a><a href="#inside">📸 Inside</a><a href="#connect">📲 Connect</a><a href="#visit">📍 Visit</a>
+  <a href="#dab">🔥 Dab Bar</a><a href="#menu">🌿 Prerolls</a><a href="#game">🎮 Game</a><a href="#rewards">🎁 Rewards</a><a href="#shop">🛍 Shop</a><a href="#spreads">🍜 Spreads</a><a href="#hunnid">🌹 4Hunnid</a><a href="#inside">📸 Inside</a><a href="#connect">📲 Connect</a><a href="#visit">📍 Visit</a>
 </nav>
 
 <section id="dab">
@@ -385,6 +409,34 @@ section,.gamebox{scroll-margin-top:64px}
   </div>
   <div id="stampmount"></div>
   <div id="rwhost"></div>
+</section>
+
+<section id="spreads">
+  <div class="sp reveal">
+    <div class="sp-top">
+      <div class="sp-inst">INSTANT</div>
+      <div class="sp-banner"><span>SPREADS</span></div>
+      <img class="sp-logo" src="img/breakbread_logo.png" alt="Break Bread, Everybody Eats - Instant Spreads" loading="lazy" decoding="async">
+    </div>
+    <div class="sp-grid">
+      <img class="sp-bag" src="img/spreads_bag.jpg" alt="Instant Spreads The Original Mix bag" loading="lazy" decoding="async">
+      <div>
+        <div class="sp-price">$10<small>a bag</small></div>
+        <p class="sp-line"><b>The Original Mix</b> · chicken flavor · 6 oz. No crushing. No mess. Just add hot water.</p>
+        <ol class="sp-steps">
+          <li>Open the bag</li><li>Add boiling water inside, as much as you like</li><li>Seal it back up, let it stand 3 to 5 minutes</li><li>Stir and enjoy</li>
+        </ol>
+        <button class="sp-btn" id="spTimer">♨ Start my 3:00 timer</button>
+        <small class="sp-warn">Caution: hot. Handle with care. Never microwave the bag.</small>
+      </div>
+    </div>
+    <div class="sp-build">
+      <h3>Build your spread</h3>
+      <div class="sp-chips" id="spChips"></div>
+      <div id="spOut" class="sp-out">Tap the add-ins you like.</div>
+    </div>
+    <div class="sp-foot">Break bread. Everybody eats. Tag <a href="https://instagram.com/instantspreads" target="_blank" rel="noopener">@instantspreads</a> · grab a bag at the Venice Kush counter.</div>
+  </div>
 </section>
 
 <section id="hunnid">
@@ -592,6 +644,18 @@ $$('section[id]').forEach(s=>nio.observe(s));
 function htab(id){$$('.htabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));$$('.hpane').forEach(p=>p.classList.toggle('on',p.id===id))}
 $$('.htabs button').forEach(b=>b.onclick=()=>htab(b.dataset.t));$$('.hbtn').forEach(b=>b.onclick=()=>htab(b.dataset.go));
 
+
+// ---- Instant Spreads: build-your-spread + steep timer ----
+(function(){
+ const ADD=['🧀 Squeeze cheese','🌶️ Sliced jalapeños','🥩 Beef sticks','🫘 Chili beans','🔥 Hot sauce','🥚 Mayo','🟡 Mustard','🍘 Crackers','🌮 Tortilla (burrito)'];
+ const box=$('#spChips'),out=$('#spOut'),on=new Set();
+ ADD.forEach(a=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>{on.has(a)?on.delete(a):on.add(a);b.classList.toggle('on');
+  const l=[...on].map(x=>x.slice(x.indexOf(' ')+1).toLowerCase());
+  out.textContent=l.length?`Your spread: Original Mix + ${l.join(', ')}.${on.has('🌮 Tortilla (burrito)')?' Wrap it up to go!':''}`:'Tap the add-ins you like.'};box.appendChild(b)});
+ let iv=0;const btn=$('#spTimer');
+ btn.onclick=()=>{if(iv){clearInterval(iv);iv=0;btn.classList.remove('on');btn.textContent='♨ Start my 3:00 timer';return}
+  let t=180;btn.classList.add('on');const tick=()=>{btn.textContent=t>0?`⏳ ${Math.floor(t/60)}:${String(t%60).padStart(2,'0')} · tap to stop`:'✅ Ready! Stir and enjoy';if(t--<=0){clearInterval(iv);iv=0;btn.classList.remove('on');if(navigator.vibrate)navigator.vibrate([200,100,200])}};tick();iv=setInterval(tick,1000)};
+})();
 // ---- Catch the Kush ----
 if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
 (function(){

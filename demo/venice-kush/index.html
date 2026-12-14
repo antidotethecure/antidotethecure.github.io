@@ -32,8 +32,39 @@ a{color:inherit}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;
- background:linear-gradient(180deg,#ff7e5f 0%,#feb47b 28%,#ffd59e 42%,#3aa8ff 43%,#1b6fb8 70%,#0d1a10 100%)}
-.sun{position:absolute;top:14%;left:50%;width:240px;height:240px;margin-left:-120px;border-radius:50%;background:radial-gradient(#fff6b0,#ffb347 60%,#ff7e5f00 72%);animation:pulse 6s ease-in-out infinite}
+ background:linear-gradient(180deg,#0b0820 0%,#2a1450 22%,#a23a6e 36%,#ff7e5f 42%,#1a4a7a 43%,#0b2540 70%,#0d1a10 100%)}
+.sun{position:absolute;top:30%;left:50%;width:220px;height:220px;margin-left:-110px;border-radius:50%;background:radial-gradient(#ffd27a,#ff7e5f 55%,#ff7e5f00 72%);animation:pulse 6s ease-in-out infinite;opacity:.8}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 10% 8%,#fff,transparent),radial-gradient(1px 1px at 30% 15%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 6%,#fff,transparent),radial-gradient(1px 1px at 72% 18%,#fff,transparent),radial-gradient(1px 1px at 88% 9%,#fff,transparent),radial-gradient(1px 1px at 18% 24%,#fff,transparent),radial-gradient(1px 1px at 64% 26%,#fff,transparent);animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.4}}
+
+/* neon + LED */
+.neon{color:#f3ffd0!important;text-shadow:0 0 4px #fff,0 0 10px var(--lime),0 0 22px var(--lime),0 0 42px #7dff3a,0 0 80px #3fbf6a,4px 6px 0 #0d1a1000!important;animation:flicker 7s infinite}
+@keyframes flicker{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.35}}
+.legal{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;padding:8px 16px;border:2px solid #7dff3a;border-radius:10px;background:#0a1a0acc;box-shadow:0 0 12px #7dff3a,inset 0 0 12px #7dff3a66;font:800 clamp(12px,3.4vw,16px) Inter;letter-spacing:1px;color:#eaffd0;text-shadow:0 0 6px #7dff3a,0 0 14px #7dff3a}
+.cross{position:relative;width:26px;height:26px;flex:none;animation:crossp 2.4s infinite}
+.cross::before,.cross::after{content:"";position:absolute;background:#5dff3a;border-radius:3px;box-shadow:0 0 8px #5dff3a,0 0 18px #5dff3a}
+.cross::before{left:9px;top:0;width:8px;height:26px}.cross::after{top:9px;left:0;width:26px;height:8px}
+@keyframes crossp{50%{filter:brightness(1.6) drop-shadow(0 0 10px #5dff3a)}}
+.open{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;z-index:4;font:800 15px Inter;letter-spacing:3px;color:#ffe0e0;padding:4px 12px;border:2px solid #ff3b5c;border-radius:8px;text-shadow:0 0 6px #ff3b5c,0 0 14px #ff3b5c;box-shadow:0 0 10px #ff3b5c,inset 0 0 8px #ff3b5c88;animation:flicker 9s infinite 2s}
+.ledbar{position:fixed;left:0;right:0;top:0;height:3px;z-index:45;background:linear-gradient(90deg,#7dff3a,#00e5ff,#ff3bd4,#ffcc00,#7dff3a);background-size:200% 100%;animation:chase 3s linear infinite;box-shadow:0 0 10px #7dff3a,0 0 20px #00e5ff88}
+@keyframes chase{to{background-position:-200% 0}}
+nav{box-shadow:0 2px 0 #7dff3a55,0 6px 18px #7dff3a33}
+.led{position:relative;isolation:isolate}
+.led::before{content:"";position:absolute;inset:-2px;border-radius:24px;z-index:-1;padding:2px;background:conic-gradient(from var(--a,0deg),#7dff3a,#00e5ff,#ff3bd4,#ffcc00,#7dff3a);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 4s linear infinite;filter:drop-shadow(0 0 6px #7dff3a)}
+.led::after{content:"";position:absolute;inset:-14px;border-radius:30px;z-index:-2;background:conic-gradient(from var(--a,0deg),#7dff3a55,#00e5ff44,#ff3bd444,#ffcc0044,#7dff3a55);filter:blur(18px);animation:spin 4s linear infinite}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+h2.disp{text-shadow:0 0 18px #7dff3a33}
+h2 .script{text-shadow:0 0 6px #b8e04a,0 0 18px #7dff3a,0 0 36px #3fbf6a}
+.kicker{text-shadow:0 0 10px #ff9a3c}
+.photo{box-shadow:0 0 0 2px #7dff3a66,0 0 30px #7dff3a33,0 20px 50px #0008}
+.tile{box-shadow:0 0 0 1px #00e5ff44,0 0 18px #00e5ff22}
+.tile:hover{box-shadow:0 0 0 2px #ff3bd4,0 0 26px #ff3bd488}
+.mcard{box-shadow:0 0 0 2px #00e5ff,0 0 24px #00e5ff88,0 0 60px #00e5ff33}
+.mcard .p{box-shadow:0 0 12px #ff5a5f,0 0 30px #ff5a5f99}
+.btn.b-lime{box-shadow:0 6px 0 #6f8f1d,0 0 18px #b8e04a99}
+.fab{box-shadow:0 0 16px #b8e04a,0 0 36px #7dff3a88}
+.glowfloor{position:absolute;left:0;right:0;bottom:0;height:22%;z-index:1;background:radial-gradient(ellipse at 50% 100%,#7dff3a33,transparent 70%)}
 @keyframes pulse{50%{transform:scale(1.07)}}
 .palm{position:absolute;bottom:22%;width:46vw;max-width:340px;opacity:.85}
 .palm.l{left:-6vw;animation:sway 7s ease-in-out infinite;transform-origin:20% 100%}
@@ -160,6 +191,7 @@ footer .ss a{color:#7d9174}
 </style>
 </head>
 <body>
+<div class="ledbar" aria-hidden="true"></div>
 <canvas id="buds" aria-hidden="true"></canvas>
 
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
@@ -175,16 +207,19 @@ footer .ss a{color:#7d9174}
 </div>
 
 <header class="hero" id="top">
+  <span class="open">OPEN</span>
   <span class="tapnote">👆 Tap anywhere to make it rain</span>
+  <div class="glowfloor"></div>
   <div class="sun"></div>
   <svg class="palm l" viewBox="0 0 200 300" aria-hidden="true"><path d="M100 300 C96 220 92 160 104 90" stroke="#1b2a17" stroke-width="10" fill="none"/><g fill="#1b2a17"><path d="M104 90 C70 60 30 70 5 100 C40 80 75 82 104 92Z"/><path d="M104 90 C130 55 170 55 198 85 C165 70 135 75 104 92Z"/><path d="M104 90 C90 50 60 25 25 25 C60 40 85 60 102 92Z"/><path d="M104 90 C120 45 150 20 185 20 C150 40 125 60 106 92Z"/><path d="M104 90 C100 50 105 20 120 0 C112 30 110 60 106 92Z"/></g></svg>
   <svg class="palm r" viewBox="0 0 200 300" aria-hidden="true"><path d="M100 300 C96 220 92 160 104 90" stroke="#1b2a17" stroke-width="10" fill="none"/><g fill="#1b2a17"><path d="M104 90 C70 60 30 70 5 100 C40 80 75 82 104 92Z"/><path d="M104 90 C130 55 170 55 198 85 C165 70 135 75 104 92Z"/><path d="M104 90 C90 50 60 25 25 25 C60 40 85 60 102 92Z"/><path d="M104 90 C120 45 150 20 185 20 C150 40 125 60 106 92Z"/></g></svg>
   <div class="waves" aria-hidden="true">
     <svg viewBox="0 0 1200 90" preserveAspectRatio="none"><path d="M0 40 Q75 10 150 40 T300 40 T450 40 T600 40 T750 40 T900 40 T1050 40 T1200 40 V90 H0Z" fill="#5fc4ff"/></svg>
-    <svg viewBox="0 0 1200 90" preserveAspectRatio="none"><path d="M0 50 Q75 25 150 50 T300 50 T450 50 T600 50 T750 50 T900 50 T1050 50 T1200 50 V90 H0Z" fill="#ffffff"/></svg>
+    <svg viewBox="0 0 1200 90" preserveAspectRatio="none"><path d="M0 50 Q75 25 150 50 T300 50 T450 50 T600 50 T750 50 T900 50 T1050 50 T1200 50 V90 H0Z" fill="#ffffff66"/></svg>
   </div>
   <div class="inner">
-    <h1 class="script">VeniceKush</h1>
+    <div class="legal"><span class="cross"></span>LEGAL CANNABIS SOLD HERE 21+</div>
+    <h1 class="script neon">VeniceKush</h1>
     <div class="tag">VENICE BEACH CALIFORNIA</div>
     <div class="tide script">Good Vibes, High Tides</div>
     <div class="cta">
@@ -207,7 +242,7 @@ footer .ss a{color:#7d9174}
   </div>
   <div class="dab">
     <div class="photo reveal"><img src="img/floor.jpg" alt="Inside Venice Kush with the dab bar rig on the wooden counter" loading="lazy"><span class="lbl">The dab bar, inside the shop</span></div>
-    <div class="dabcard reveal">
+    <div class="dabcard led reveal">
       <div class="price"><b>$5</b><span>per dab</span></div>
       <div class="toggle" role="tablist">
         <button class="on" data-v="sativa">Sativa</button><button data-v="indica">Indica</button>
@@ -236,7 +271,7 @@ footer .ss a{color:#7d9174}
   </div>
   <p class="menunote">Menu and prices from the in-store board; they can change, so check at the counter. Lab tested. Top shelf.</p>
 
-  <div class="picker reveal">
+  <div class="picker led reveal">
     <div class="kicker">Pick your beach day</div>
     <div class="opts" id="opts">
       <button data-k="i">🌅 Sunset chill</button><button data-k="h">🛹 Skatepark & friends</button><button data-k="s">🏄 Daytime surf energy</button>
@@ -299,7 +334,7 @@ footer .ss a{color:#7d9174}
   </div>
   <div class="visit">
     <div class="photo reveal"><img src="img/thc.jpg" alt="Venice Kush boardwalk sign at night: seeds, flowers, prerolls, edibles, gummies, lemonade" loading="lazy"><span class="lbl">Follow the sign on Ocean Front Walk</span></div>
-    <div class="vcard reveal">
+    <div class="vcard led reveal">
       <h3 class="disp" style="font-size:30px">Venice Kush</h3>
       <p style="color:var(--mut)">Ocean Front Walk · Venice Beach, California</p>
       <ul>
@@ -333,7 +368,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 // age gate
 const gate=$('#gate');
 try{ if(localStorage.vk21==='1') gate.remove(); }catch(e){}
-$('#yes').onclick=()=>{ try{localStorage.vk21='1'}catch(e){} gate.remove(); burst(innerWidth/2,innerHeight/3,60); };
+$('#yes').onclick=()=>{ try{localStorage.vk21='1'}catch(e){} gate.remove(); burst(innerWidth/2,innerHeight/3,28); };
 $('#no').onclick=()=>{ gate.querySelector('p').textContent='Sorry, you must be 21+ to enter.'; $('#yes').remove(); $('#no').remove(); };
 
 // falling buds + leaves
@@ -342,15 +377,20 @@ function size(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.se
 size(); addEventListener('resize',size);
 const P=[], reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let wind=0, caught=0;
-function spawn(x,y,vy){P.push({x:x??Math.random()*W,y:y??-30,vx:(Math.random()-.5)*1.2,vy:vy??(0.6+Math.random()*1.4),r:9+Math.random()*12,a:Math.random()*6.28,va:(Math.random()-.5)*.05,t:Math.random()<.55?'bud':'leaf',hue:90+Math.random()*50})}
+// real nug cutouts from the shop's own posters
+const NUGS=['img/nug_n1.png','img/nug_n2.png','img/nug_n3.png'].map(src=>{const i=new Image();i.src=src;return i});
+function spawn(x,y,vy){const z=Math.random();/* z = depth: far nugs small, slow, dim */
+ P.push({x:x??Math.random()*W,y:y??-80,vx:(Math.random()-.5)*1.2,vy:vy??(0.5+z*2.2),r:12+z*26,z,a:Math.random()*6.28,va:(Math.random()-.5)*.03,t:Math.random()<.85?'nug':'leaf',img:NUGS[Math.random()*3|0],flip:Math.random()<.5,hue:90+Math.random()*50})}
+function nug(p){const im=p.img;if(!im.complete||!im.naturalWidth)return bud(p);const s=p.r*2/Math.max(im.naturalWidth,im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
+ if(p.flip)ctx.scale(-1,1);ctx.shadowColor='rgba(125,255,58,.55)';ctx.shadowBlur=6+p.z*14;ctx.drawImage(im,-w/2,-h/2,w,h);ctx.shadowBlur=0}
 function leaf(p){ctx.fillStyle=`hsl(${p.hue},60%,42%)`;for(let i=-3;i<=3;i++){ctx.save();ctx.rotate(i*0.42);const l=p.r*(1-Math.abs(i)*0.18);ctx.beginPath();ctx.ellipse(0,-l*.55,l*.16,l*.6,0,0,6.28);ctx.fill();ctx.restore()}ctx.fillStyle='#2b5a24';ctx.fillRect(-1,0,2,p.r*.5)}
 function bud(p){const r=p.r*.55;for(let i=0;i<7;i++){const a=i*0.9,d=r*.45;ctx.fillStyle=`hsl(${p.hue},${45+i*3}%,${30+i*4}%)`;ctx.beginPath();ctx.arc(Math.cos(a)*d,Math.sin(a)*d*1.3,r*.62,0,6.28);ctx.fill()}
  ctx.strokeStyle='#ff9a3c';ctx.lineWidth=1.3;for(let i=0;i<5;i++){const a=i*1.3;ctx.beginPath();ctx.moveTo(Math.cos(a)*r*.3,Math.sin(a)*r*.4);ctx.quadraticCurveTo(Math.cos(a)*r,Math.sin(a)*r,Math.cos(a+.4)*r*1.1,Math.sin(a+.4)*r*1.2);ctx.stroke()}
  ctx.fillStyle='#ffffffaa';for(let i=0;i<6;i++){ctx.fillRect(Math.cos(i*2)*r*.6,Math.sin(i*3)*r*.7,1.4,1.4)}}
 function frame(){ctx.clearRect(0,0,W,H);
- if(!reduce&&P.length<34&&Math.random()<.06)spawn();
- for(let i=P.length-1;i>=0;i--){const p=P[i];p.vx+=(wind-p.vx)*.01;p.x+=p.vx+Math.sin(p.y/60)*.4;p.y+=p.vy;p.a+=p.va;
-  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.globalAlpha=.9;p.t==='bud'?bud(p):leaf(p);ctx.restore();
+ if(!reduce&&P.length<26&&Math.random()<.05)spawn();
+ P.sort((a,b)=>(b.z??1)-(a.z??1));for(let i=P.length-1;i>=0;i--){const p=P[i];p.vx+=(wind-p.vx)*.01;p.x+=p.vx+Math.sin(p.y/60)*.4;p.y+=p.vy;p.a+=p.va;
+  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.globalAlpha=.55+(p.z??1)*.45;p.t==='nug'?nug(p):leaf(p);ctx.restore();
   if(p.y>H+40||p.x<-60||p.x>W+60)P.splice(i,1)}
  requestAnimationFrame(frame)}
 frame();

@@ -190,7 +190,9 @@ footer .ss a{color:#7d9174}
 .counter.show{display:block}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* game */
-.gamebox{box-shadow:0 0 0 2px #7dff3a,0 0 24px #7dff3a66;position:relative;max-width:420px;margin:24px auto 0;border-radius:24px;overflow:hidden;background:#05070f;aspect-ratio:420/680;touch-action:none}
+.gamebox{box-shadow:0 0 0 2px #7dff3a,0 0 24px #7dff3a66;position:relative;width:min(420px,100%,calc(68svh * 420 / 680));margin:24px auto 0;border-radius:24px;overflow:hidden;background:#05070f;aspect-ratio:420/680;touch-action:pan-y}
+.gamebox.playing,.gamebox.playing #gc{touch-action:none}
+#gc{touch-action:pan-y}
 #gc{width:100%;height:100%;display:block}
 .ghud{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;font:400 26px Anton;color:#fff;text-shadow:0 0 8px #7dff3a;pointer-events:none}
 #gCombo{color:var(--sun);text-shadow:0 0 8px var(--sun)}
@@ -638,15 +640,15 @@ if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.protot
   const ht=score+'|'+Math.ceil(left)+'|'+combo;if(ht!==hudTxt){hudTxt=ht;$('#gScore').textContent=score;$('#gTime').textContent=Math.ceil(left);$('#gCombo').textContent=combo>=3?`🔥x${combo}`:''}
   requestAnimationFrame(frame)}
  let shake=0;
- function start(){items=[];pops=[];score=0;combo=0;left=60;spawnT=0;t0=performance.now();run=true;$('#gOver').classList.add('hide');if(!looping){looping=true;last=0;requestAnimationFrame(frame)}}
- function end(){run=false;items=[];let msg=`You caught ${score} points!`;
+ function start(){items=[];pops=[];score=0;combo=0;left=60;spawnT=0;t0=performance.now();run=true;$('#gOver').classList.add('hide');$('#gamebox').classList.add('playing');if(!looping){looping=true;last=0;requestAnimationFrame(frame)}}
+ function end(){run=false;items=[];$('#gamebox').classList.remove('playing');let msg=`You caught ${score} points!`;
   if(score>best){best=score;try{localStorage.vkBest=best}catch(e){}msg+=' New best!'}
   if(window.SSAI_GAMEPTS&&score>0){const r=SSAI_GAMEPTS.award(score,'Catch the Kush');if(r&&r.pts)msg+=` +${r.pts} rewards point${r.pts>1?'s':''}${r.saved?'':' (join Rewards to keep them)'}.`}
   $('#gMsg').textContent=msg;$('#gPlay').textContent='↻ Play again';showBest();$('#gOver').classList.remove('hide');looping=false;if(onScreen){looping=true;requestAnimationFrame(frame)}}
  $('#gPlay').onclick=start;
  const toX=e=>{const r=c.getBoundingClientRect();return (e.clientX-r.left)/r.width*W};
- c.addEventListener('pointerdown',e=>{jar.x=toX(e);c.setPointerCapture(e.pointerId)});
- c.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')jar.x=toX(e)});
+ c.addEventListener('pointerdown',e=>{if(!run)return;jar.x=toX(e);c.setPointerCapture(e.pointerId)});
+ c.addEventListener('pointermove',e=>{if(run&&(e.buttons||e.pointerType==='touch'))jar.x=toX(e)});
  addEventListener('keydown',e=>{if(!run&&(e.key===' '||e.key==='Enter')&&isVisible()){start();e.preventDefault()}if(run&&['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true});
  addEventListener('keyup',e=>keys[e.key]=false);
  function isVisible(){const r=$('#gamebox').getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}

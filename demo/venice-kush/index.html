@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>window.GAMEPAD_CFG={kind:"keys",hint:"Stick or D-pad moves the jar · A plays"};</script><script src="../gamepad.js?v=vk1"></script>
 <title>Venice Kush · Venice Beach</title>
 <meta name="description" content="Venice Kush on the Venice Beach boardwalk: dab bar, premium prerolls, glass, merch. 21+ only.">
 <meta name="theme-color" content="#0d1a10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=UnifrakturMaguntia&family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{--lime:#b8e04a;--leaf:#3fbf6a;--mint:#5fe0a8;--sun:#ff9a3c;--coral:#ff5a5f;--sky:#3aa8ff;--ink:#0d1a10;--ink2:#14261a;--sand:#f3e2c0;--txt:#f4f8ee;--mut:#a9b8a2}
@@ -188,6 +189,48 @@ footer .ss a{color:#7d9174}
 .counter{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;background:#0d1a10d9;border:1px solid #b8e04a55;padding:8px 14px;border-radius:999px;font:800 13px Inter;display:none}
 .counter.show{display:block}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* game */
+.gamebox{position:relative;max-width:420px;margin:24px auto 0;border-radius:24px;overflow:hidden;background:#05070f;aspect-ratio:420/680;touch-action:none}
+#gc{width:100%;height:100%;display:block}
+.ghud{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;font:400 26px Anton;color:#fff;text-shadow:0 0 8px #7dff3a;pointer-events:none}
+#gCombo{color:var(--sun);text-shadow:0 0 8px var(--sun)}
+.gover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;background:#05070fd9;backdrop-filter:blur(3px)}
+.gover.hide{display:none}
+.gmsg{font:700 17px Inter;max-width:300px}
+.glegend{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font:800 13px Inter}
+.glegend span{display:flex;flex-direction:column;align-items:center;gap:2px;background:#ffffff0d;border-radius:10px;padding:6px 4px;color:var(--lime)}
+.glegend span.bad{color:#ff6b6b;font-size:12px}
+.glegend img{width:30px;height:30px;object-fit:contain}
+.gold{color:#ffd23f;font-size:24px;text-shadow:0 0 10px #ffd23f}
+/* punch card */
+.punch{margin-top:24px;background:linear-gradient(140deg,#13261a,#0a120c);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.ptitle{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.ptitle b{font:400 20px Anton;color:var(--sun);text-shadow:0 0 10px var(--sun)}
+.holes{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.holes span{aspect-ratio:1;border-radius:50%;border:2px dashed #b8e04a66;display:grid;place-items:center;font:800 13px Inter;color:#b8e04a88}
+.holes span.on{border:2px solid var(--lime);background:radial-gradient(#2a4a1a,#0d1a10);box-shadow:0 0 12px var(--lime)}
+.holes span.on img{width:78%;height:78%;object-fit:contain}
+.holes span.last{border-color:var(--sun);color:var(--sun);font-size:11px}
+#rwhost,#stampmount{margin-top:16px}
+/* 4hunnid mini site */
+#hunnid{max-width:900px}
+.hn{background:#fff;color:#111;border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px #e3262b,0 0 30px #e3262b88,0 0 70px #e3262b44}
+.hbar{display:flex;align-items:center;gap:6px;background:#1b1b1b;padding:10px 12px}
+.hbar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.hbar i:nth-child(2){background:#febc2e}.hbar i:nth-child(3){background:#28c840}
+.hbar .url{margin-left:10px;flex:1;background:#2c2c2c;color:#bbb;font:600 12px Inter;padding:5px 10px;border-radius:7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.htabs{display:flex;background:#e3262b;padding:8px 8px 0;gap:4px;overflow-x:auto}
+.htabs button{flex:none;border:0;cursor:pointer;background:#b81c20;color:#fff;font:800 14px Inter;padding:10px 16px;border-radius:10px 10px 0 0}
+.htabs button.on{background:#fff;color:#e3262b}
+.hpane{display:none;padding:22px;animation:pop .35s}
+.hpane.on{display:block}
+.hgrid{display:grid;gap:18px;align-items:center}
+@media(min-width:700px){.hgrid{grid-template-columns:1fr 1fr}}
+.hgrid img{width:100%;max-height:420px;object-fit:cover;border-radius:14px}
+.hgrid img.float{object-fit:contain;animation:bob 3s ease-in-out infinite}
+.old{font-family:UnifrakturMaguntia,serif;font-size:30px;line-height:1}
+.old.big{font-size:clamp(48px,12vw,72px);color:#111;margin-bottom:10px}
+.hpane p{line-height:1.55;color:#333}
+.hbtn{margin-top:14px;border:0;background:#e3262b;color:#fff;font:800 15px Inter;padding:12px 18px;border-radius:999px;cursor:pointer;box-shadow:0 4px 0 #8f1418}
 </style>
 </head>
 <body>
@@ -231,7 +274,7 @@ footer .ss a{color:#7d9174}
 </header>
 
 <nav id="nav">
-  <a href="#dab">🔥 Dab Bar</a><a href="#menu">🌿 Prerolls</a><a href="#shop">🛍 Shop</a><a href="#inside">📸 Inside</a><a href="#connect">📲 Connect</a><a href="#visit">📍 Visit</a>
+  <a href="#dab">🔥 Dab Bar</a><a href="#menu">🌿 Prerolls</a><a href="#game">🎮 Game</a><a href="#rewards">🎁 Rewards</a><a href="#shop">🛍 Shop</a><a href="#hunnid">🌹 4Hunnid</a><a href="#inside">📸 Inside</a><a href="#connect">📲 Connect</a><a href="#visit">📍 Visit</a>
 </nav>
 
 <section id="dab">
@@ -287,6 +330,74 @@ footer .ss a{color:#7d9174}
     <p class="lead">Glass, papers, merch and snacks. Tap any tile to see it up close.</p>
   </div>
   <div class="shop" id="shopgrid"></div>
+</section>
+
+<section id="game">
+  <div class="reveal">
+    <div class="kicker">Play & earn points</div>
+    <h2 class="disp">Catch the <span class="script">Kush</span></h2>
+    <p class="lead">Slide the jar and catch the nugs falling over the boardwalk. Dodge the junk: it takes points away. You have 60 seconds.</p>
+  </div>
+  <div class="gamebox led" id="gamebox">
+    <canvas id="gc" width="420" height="680" aria-label="Catch the Kush game"></canvas>
+    <div class="ghud"><span id="gScore">0</span><span id="gCombo"></span><span id="gTime">60</span></div>
+    <div class="gover" id="gOver">
+      <div class="script neon" style="font-size:52px;line-height:1">Catch the Kush</div>
+      <div id="gMsg" class="gmsg">Fill the jar before time runs out.</div>
+      <div class="glegend">
+        <span><img src="img/nug_n3.png" alt="">+10</span><span><img src="img/nug_n2.png" alt="">+20</span><span><img src="img/nug_n1.png" alt="">+30</span><span><b class="gold">✦</b>+100</span>
+        <span class="bad">🦠 −30</span><span class="bad">🚬 −20</span><span class="bad">🗑️ −15</span><span class="bad">🍾 −25</span>
+      </div>
+      <button class="btn b-lime" id="gPlay">▶ Play</button>
+      <small id="gBest" style="color:var(--mut)"></small>
+    </div>
+  </div>
+  <p class="menunote" style="text-align:center">Drag, use the arrow keys, or a controller. Catch nugs in a row for a combo bonus. Each 100 points you score adds 1 rewards point (up to 50 a day).</p>
+</section>
+
+<section id="rewards">
+  <div class="reveal">
+    <div class="kicker">Venice Kush Rewards</div>
+    <h2 class="disp">Come back, <span class="script">save big</span></h2>
+    <p class="lead">Join free. Every 10th visit gets you <b style="color:var(--lime)">50% off</b>, plus points on every dollar for discounts and merch.</p>
+  </div>
+  <div id="stampmount"></div>
+  <div id="rwhost"></div>
+</section>
+
+<section id="hunnid">
+  <div class="hn reveal">
+    <div class="hbar"><i></i><i></i><i></i><span class="url">venicekush · 4hunnid wall</span></div>
+    <div class="htabs" role="tablist">
+      <button class="on" data-t="h0" role="tab">Bompton</button><button data-t="h1" role="tab">Flower</button><button data-t="h2" role="tab">Glass</button><button data-t="h3" role="tab">Music</button>
+    </div>
+    <div class="hpane on" id="h0">
+      <div class="hgrid">
+        <div><div class="old">straight out of</div><div class="old big">Bompton</div>
+          <p>The 4Hunnid wall at Venice Kush brings a little Compton to the boardwalk: red walls, rose and bud art, glass pieces and YG's music right by the counter.</p>
+          <button class="hbtn" data-go="h1">See the flower →</button></div>
+        <img src="img/bompton.jpg" alt="Straight out of Bompton 4Hunnid poster" loading="lazy">
+      </div>
+    </div>
+    <div class="hpane" id="h1">
+      <div class="hgrid">
+        <div><div class="old big">The Flower</div><p>Dense, purple, orange-haired nugs like the one on the poster. Ask the counter what's in the jars today.</p><button class="hbtn" data-go="h2">See the glass →</button></div>
+        <img src="img/nug_n1.png" alt="Purple nug" class="float" loading="lazy">
+      </div>
+    </div>
+    <div class="hpane" id="h2">
+      <div class="hgrid">
+        <div><div class="old big">The Glass</div><p>Hand-blown claw pieces on the red 4Hunnid shelf, one of a kind. Come see them in person.</p><button class="hbtn" data-go="h3">See the music →</button></div>
+        <img src="img/glass.jpg" alt="Green glass pieces on the 4Hunnid shelf" loading="lazy">
+      </div>
+    </div>
+    <div class="hpane" id="h3">
+      <div class="hgrid">
+        <div><div class="old big">Red Friday</div><p>YG's Red Friday on CD, sitting right next to the glass. Grab a copy at the counter.</p><button class="hbtn" data-go="h0">Back to Bompton →</button></div>
+        <img src="img/redfriday.jpg" alt="YG Red Friday CDs" loading="lazy">
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="inside">
@@ -400,7 +511,7 @@ function burst(x,y,n=18){for(let i=0;i<n;i++){spawn(x+(Math.random()-.5)*40,y+(M
 // gravity: give upward pieces a fall
 setInterval(()=>P.forEach(p=>{if(p.vy<2.2)p.vy+=.25}),40);
 // tap: catch a falling bud if close, else burst
-addEventListener('pointerdown',e=>{if(e.target.closest('a,button,input,.strip,#lb,#gate'))return;
+addEventListener('pointerdown',e=>{if(e.target.closest('a,button,input,select,textarea,label,.strip,#lb,#gate,#gamebox,#hunnid,#rewards,[class^="lc-"],[class^="ir-"]'))return;
  const hit=P.findIndex(p=>Math.hypot(p.x-e.clientX,p.y-e.clientY)<p.r+14);
  if(hit>-1){P.splice(hit,1);caught++;const c=$('#count');c.textContent=`🌿 ${caught} bud${caught>1?'s':''} caught`;c.classList.add('show');burst(e.clientX,e.clientY,8)}else burst(e.clientX,e.clientY)});
 addEventListener('pointermove',e=>wind=(e.clientX/W-.5)*3);
@@ -447,6 +558,82 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('.reveal').forEach(el=>io.observe(el));
 const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 $$('section[id]').forEach(s=>nio.observe(s));
+// ---- 4hunnid tabs ----
+function htab(id){$$('.htabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));$$('.hpane').forEach(p=>p.classList.toggle('on',p.id===id))}
+$$('.htabs button').forEach(b=>b.onclick=()=>htab(b.dataset.t));$$('.hbtn').forEach(b=>b.onclick=()=>htab(b.dataset.go));
+
+// ---- Catch the Kush ----
+(function(){
+ const c=$('#gc'),g=c.getContext('2d'),W=420,H=680;
+ const NI=['img/nug_n3.png','img/nug_n2.png','img/nug_n1.png'].map(s=>{const i=new Image();i.src=s;return i});
+ const GOOD=[{img:0,pts:10,w:46},{img:1,pts:20,w:50},{img:2,pts:30,w:52}],
+       BAD=[{e:'🦠',pts:-30},{e:'🚬',pts:-20},{e:'🗑️',pts:-15},{e:'🍾',pts:-25}];
+ let jar={x:W/2,w:92},items=[],pops=[],score=0,combo=0,t0=0,left=60,run=false,keys={},spawnT=0,last=0;
+ let best=0;try{best=+localStorage.vkBest||0}catch(e){}
+ const showBest=()=>$('#gBest').textContent=best?`Your best: ${best}`:'';showBest();
+ function spawn(){const el=(60-left)/60, r=Math.random();let it;
+  if(r<.04)it={gold:true,pts:100,w:54,img:2};else if(r<.26+el*.14){const b=BAD[Math.random()*4|0];it={...b,w:40}}else it={...GOOD[Math.random()<.5?0:Math.random()<.65?1:2]};
+  it.x=30+Math.random()*(W-60);it.y=-40;it.vy=2.2+el*3.2+Math.random()*1.2;it.a=Math.random()*6;it.va=(Math.random()-.5)*.08;items.push(it)}
+ function drawBg(){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0b0820');gr.addColorStop(.45,'#3a1650');gr.addColorStop(.62,'#ff7e5f');gr.addColorStop(.63,'#0b2e52');gr.addColorStop(1,'#05070f');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.save();g.font='400 46px Yellowtail';g.textAlign='center';g.shadowColor='#7dff3a';g.shadowBlur=18;g.fillStyle='#eaffc8';g.globalAlpha=.25+.1*Math.sin(Date.now()/300);g.fillText('VeniceKush',W/2,H*.4);g.restore();
+  g.fillStyle='#e8d3a6';g.fillRect(0,H-46,W,46);g.fillStyle='#7dff3a';g.shadowColor='#7dff3a';g.shadowBlur=12;g.fillRect(0,H-48,W,3);g.shadowBlur=0}
+ function drawJar(){const x=jar.x,w=jar.w,h=96,y=H-46-h,fill=Math.min(1,score/1500);
+  g.save();g.fillStyle='#b8e04a';g.shadowColor='#b8e04a';g.shadowBlur=10;g.fillRect(x-w/2+6,y-14,w-12,16);g.shadowBlur=0;
+  g.fillStyle='rgba(180,240,255,.18)';g.strokeStyle='rgba(220,250,255,.85)';g.lineWidth=3;g.beginPath();g.roundRect(x-w/2,y,w,h,14);g.fill();g.stroke();
+  g.save();g.beginPath();g.roundRect(x-w/2+3,y+3,w-6,h-6,12);g.clip();const fh=(h-6)*fill;g.fillStyle='#3e7a26';g.fillRect(x-w/2,y+h-fh,w,fh);
+  for(let i=0;i<fill*14;i++){const im=NI[i%3];if(im.complete)g.drawImage(im,x-w/2+((i*29)%(w-20)),y+h-14-(i/14)*fh*.9,20,20)}g.restore();
+  g.fillStyle='#0d1a10';g.fillRect(x-w/2+12,y+34,w-24,24);g.fillStyle='#b8e04a';g.font='400 16px Yellowtail';g.textAlign='center';g.fillText('VeniceKush',x,y+51);
+  g.fillStyle='rgba(255,255,255,.35)';g.fillRect(x-w/2+8,y+8,6,h-20);g.restore()}
+ function drawItem(it){g.save();g.translate(it.x,it.y);g.rotate(it.a);
+  if(it.e){g.font='38px serif';g.textAlign='center';g.textBaseline='middle';g.shadowColor='#ff3b3b';g.shadowBlur=14;g.fillText(it.e,0,0)}
+  else{const im=NI[it.img];if(im.complete&&im.naturalWidth){const s=it.w/Math.max(im.naturalWidth,im.naturalHeight);g.shadowColor=it.gold?'#ffd23f':'#7dff3a';g.shadowBlur=it.gold?30:12;
+   if(it.gold){g.filter='sepia(1) saturate(4) brightness(1.3)'}g.drawImage(im,-im.naturalWidth*s/2,-im.naturalHeight*s/2,im.naturalWidth*s,im.naturalHeight*s);g.filter='none'}}
+  g.restore()}
+ function frame(ts){const dt=Math.min(32,ts-(last||ts))/16.7;last=ts;
+  if(run){left=Math.max(0,60-(ts-t0)/1000);if(left<=0)return end();
+   const sp=9*dt;if(keys.ArrowLeft||keys.a)jar.x-=sp;if(keys.ArrowRight||keys.d)jar.x+=sp;jar.x=Math.max(jar.w/2,Math.min(W-jar.w/2,jar.x));
+   spawnT-=dt;if(spawnT<=0){spawn();spawnT=Math.max(9,26-(60-left)/3)}}
+  drawBg();
+  const jy=H-46-96;
+  for(let i=items.length-1;i>=0;i--){const it=items[i];it.y+=it.vy*dt;it.a+=it.va*dt;drawItem(it);
+   if(it.y>jy-6&&it.y<jy+30&&Math.abs(it.x-jar.x)<jar.w/2){items.splice(i,1);
+    if(it.pts>0){combo++;const bonus=combo>=5?Math.floor(combo/5)*5:0;score+=it.pts+bonus;pops.push({x:it.x,y:jy,t:`+${it.pts+bonus}`,c:it.gold?'#ffd23f':'#b8e04a',l:40});if(navigator.vibrate)navigator.vibrate(12)}
+    else{combo=0;score=Math.max(0,score+it.pts);pops.push({x:it.x,y:jy,t:`${it.pts}`,c:'#ff4d4d',l:40});shake=10;if(navigator.vibrate)navigator.vibrate([40,30,40])}}
+   else if(it.y>H+40){items.splice(i,1);if(it.pts>0)combo=0}}
+  drawJar();
+  pops=pops.filter(p=>{p.y-=1.4*dt;p.l-=dt;g.globalAlpha=Math.max(0,p.l/40);g.font='400 28px Anton';g.textAlign='center';g.fillStyle=p.c;g.shadowColor=p.c;g.shadowBlur=10;g.fillText(p.t,p.x,p.y);g.globalAlpha=1;g.shadowBlur=0;return p.l>0});
+  if(shake>0){c.style.transform=`translate(${(Math.random()-.5)*shake}px,0)`;shake--;if(!shake)c.style.transform=''}
+  $('#gScore').textContent=score;$('#gTime').textContent=Math.ceil(left);$('#gCombo').textContent=combo>=3?`🔥x${combo}`:'';
+  requestAnimationFrame(frame)}
+ let shake=0;
+ function start(){items=[];pops=[];score=0;combo=0;left=60;spawnT=0;t0=performance.now();run=true;$('#gOver').classList.add('hide')}
+ function end(){run=false;items=[];let msg=`You caught ${score} points!`;
+  if(score>best){best=score;try{localStorage.vkBest=best}catch(e){}msg+=' New best!'}
+  if(window.SSAI_GAMEPTS&&score>0){const r=SSAI_GAMEPTS.award(score,'Catch the Kush');if(r&&r.pts)msg+=` +${r.pts} rewards point${r.pts>1?'s':''}${r.saved?'':' (join Rewards to keep them)'}.`}
+  $('#gMsg').textContent=msg;$('#gPlay').textContent='↻ Play again';showBest();$('#gOver').classList.remove('hide');requestAnimationFrame(frame)}
+ $('#gPlay').onclick=start;
+ const toX=e=>{const r=c.getBoundingClientRect();return (e.clientX-r.left)/r.width*W};
+ c.addEventListener('pointerdown',e=>{jar.x=toX(e);c.setPointerCapture(e.pointerId)});
+ c.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')jar.x=toX(e)});
+ addEventListener('keydown',e=>{if(!run&&(e.key===' '||e.key==='Enter')&&isVisible()){start();e.preventDefault()}if(run&&['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true});
+ addEventListener('keyup',e=>keys[e.key]=false);
+ function isVisible(){const r=$('#gamebox').getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}
+ window.__VK={start,get running(){return run}};
+ requestAnimationFrame(frame);
+})();
 </script>
+<script>/* Venice Kush Rewards: same program as Melody/Nalu Vida (crm.js simple + interim + stamp card + rewards card).
+   California: no free cannabis goods as rewards (Bus. & Prof. Code 26153), so the ladder is discounts + merch only. */
+window.SSAI_REWARDS={perDollar:10,join:100,birthday:250,referral:100,game:{perScore:100,dailyCap:50},maxValue:40,
+  tiers:[[250,"$5 off your purchase",{button:"App Reward - $5 Off",type:"fixed",amount:5}],
+    [500,"Free pack of papers or a lighter",{button:"App Reward - Free Papers/Lighter",type:"item",max:5}],
+    [1000,"$20 off your purchase",{button:"App Reward - $20 Off",type:"fixed",amount:20}],
+    [1500,"Free Venice Kush tee",{button:"App Reward - Free Tee",type:"item",max:40}]],
+  stamps:{on:true,mount:"#stampmount",need:10,minSpend:20,reward:"50% off your next visit (up to $40)",toast:{button:"App Reward - Stamp Card 50% Off",type:"percent",percent:50,max:40}},
+  card:{prefix:"VKS",logo:"img/nug_n1.png",theme:{a:"#060d08",b:"#14361c",c:"#2a5a1a",gold:"#b8e04a",ink:"#f4f8ee"},wallet:{apple:false,google:false,appleUrl:"",googleUrl:""}},
+  mode:"interim",interim:{passMinutes:10,codePrefix:"VK",logo:"img/nug_n1.png",claimCap:500,claimsPerDay:1,claimDaysBack:1,redeemsPerDay:1,photoMaxPx:900,api:""}};
+window.CRM_CFG={name:"Venice Kush",mount:"#rwhost",simple:window.SSAI_REWARDS,game:"Catch the Kush",customerOnly:true};window.SSAI_CUSTOMER_ONLY=true;
+window.GAME_FS={box:"#gamebox",bg:"#05070f"};</script>
+<script src="../crm.js?v=vk1"></script><script src="../interim.js?v=vk1"></script><script src="../stampcard.js?v=vk1"></script><script src="../loyaltycard.js?v=vk1"></script><script src="../fullscreen.js?v=vk1"></script>
 </body>
 </html>

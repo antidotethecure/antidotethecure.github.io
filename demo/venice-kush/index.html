@@ -5,7 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>window.GAMEPAD_CFG={kind:"keys",hint:"Stick or D-pad moves the jar · A plays"};</script>
 <title>Venice Kush · Venice Beach</title>
-<meta name="description" content="Venice Kush on the Venice Beach boardwalk: dab bar, premium prerolls, glass, merch. 21+ only.">
+<meta name="description" content="Venice Kush on the Venice Beach boardwalk: $5 dab bar, premium prerolls, Catch the Kush game, rewards (10 visits = 50% off), 4Hunnid wall, Instant Spreads. 21+ only.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Venice Kush">
+<meta property="og:title" content="Venice Kush · Venice Beach California">
+<meta property="og:description" content="$5 dab bar, premium prerolls, Catch the Kush game, rewards (10 visits = 50% off), the 4Hunnid wall with a free YG Red Friday CD, and Instant Spreads. 21+ only.">
+<meta property="og:url" content="https://sousshift.com/demo/venice-kush/">
+<meta property="og:image" content="https://sousshift.com/demo/venice-kush/img/og.jpg?v=2">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sousshift.com/demo/venice-kush/img/og.jpg?v=2">
 <meta name="theme-color" content="#0d1a10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=UnifrakturMaguntia&family=Big+Shoulders+Stencil+Display:wght@900&family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -536,16 +545,16 @@ section,footer{background:transparent}
     </div>
     <div class="hpane" id="h3">
       <div class="hgrid">
-        <div><div class="old big">Red Friday</div><p>YG's <b>Red Friday</b> on CD, in the sleeve, right on the 4Hunnid shelf.</p>
-          <div class="cdbuy"><div><b>YG · Red Friday (CD)</b><small id="cdPrice">Price at the counter</small></div><button class="hbtn" id="cdBuy">🛒 Buy the CD</button></div>
+        <div><div class="old big">Red Friday</div><p>YG's <b>Red Friday</b> on CD. <b>Free promo</b>: get a copy with any 4Hunnid purchase.</p>
+          <div class="cdbuy"><div><b>YG · Red Friday (CD)</b><small id="cdPrice">🎁 FREE with any 4Hunnid purchase</small></div><button class="hbtn" id="cdBuy">🎁 Get the free CD</button></div>
           <button class="hbtn ghost" data-go="h0">Back to Bompton →</button></div>
         <img src="img/cd_redfriday.jpg" alt="YG Red Friday CD in its sleeve" loading="lazy" decoding="async" class="cdimg">
       </div>
     </div>
   </div>
-  <div id="cdSheet" class="cdsheet" role="dialog" aria-label="Buy the Red Friday CD"><div class="cdin">
-    <img src="img/cd_redfriday.jpg" alt=""><h3>YG · Red Friday (CD)</h3><p>Hold a copy and pick it up at Venice Kush on Ocean Front Walk.</p>
-    <a class="hbtn" href="https://ig.me/m/venicekush.brand" target="_blank" rel="noopener">💬 Message to hold one</a>
+  <div id="cdSheet" class="cdsheet" role="dialog" aria-label="Free Red Friday CD promo"><div class="cdin">
+    <img src="img/cd_redfriday.jpg" alt=""><h3>YG · Red Friday (CD)</h3><p><b>Free promo.</b> Buy anything from the 4Hunnid brand at Venice Kush and the CD comes with it, while supplies last.</p>
+    <a class="hbtn" href="https://ig.me/m/venicekush.brand" target="_blank" rel="noopener">💬 Ask about 4Hunnid products</a>
     <a class="hbtn ghost" href="https://maps.google.com/?q=Venice+Kush+Ocean+Front+Walk+Venice+CA" target="_blank" rel="noopener">📍 Pick up at the counter</a>
     <button class="hbtn ghost" id="cdClose">Close</button></div></div>
 </section>
@@ -703,7 +712,7 @@ $$('#opts button').forEach(b=>b.onclick=()=>{$$('#opts button').forEach(x=>x.cla
  $('#pick').innerHTML=`Try a <b>${a}</b> 1g ($15) or a <b>${c}</b> infused ($10). ${T[k][0]} lane.`;burst(innerWidth/2,innerHeight/2,14)});
 
 // shop tiles
-const SHOP=[['glass.jpg','Hand-blown glass','Claw pieces, spoons, bubblers','From $10'],['counter.jpg','The glass case','Carts, grinders, scales, trays','$10–$45'],['shelf.jpg','Papers & wraps','RAW, Zig-Zag, Elements, OCB, Vibes','$4–$10'],['merch.jpg','Venice Kush tees','Black and grey, S to XXL',''],['spreads.jpg','Instant Spreads','Just add hot water. Break bread.','$10'],['prerolls.jpg','Preroll menu','1g and 0.7g infused','$10–$15'],['cd_redfriday.jpg','YG · Red Friday CD','Tap to buy · 4Hunnid shelf','CD'],['bompton.jpg','Straight out of Bompton','The 4Hunnid wall','Art'],['poster.jpg','Flower wall','Top shelf, lab tested','']];
+const SHOP=[['glass.jpg','Hand-blown glass','Claw pieces, spoons, bubblers','From $10'],['counter.jpg','The glass case','Carts, grinders, scales, trays','$10–$45'],['shelf.jpg','Papers & wraps','RAW, Zig-Zag, Elements, OCB, Vibes','$4–$10'],['merch.jpg','Venice Kush tees','Black and grey, S to XXL',''],['spreads.jpg','Instant Spreads','Just add hot water. Break bread.','$10'],['prerolls.jpg','Preroll menu','1g and 0.7g infused','$10–$15'],['cd_redfriday.jpg','YG · Red Friday CD','Free with any 4Hunnid purchase','FREE'],['bompton.jpg','Straight out of Bompton','The 4Hunnid wall','Art'],['poster.jpg','Flower wall','Top shelf, lab tested','']];
 const g=$('#shopgrid');SHOP.forEach(([f,t,s,p])=>{const d=document.createElement('div');d.className='tile reveal';d.innerHTML=`<img src="img/${f}" alt="${t}" loading="lazy" decoding="async">${p?`<span class="pr">${p}</span>`:''}<div class="t"><b>${t}</b><small>${s}</small></div>`;d.onclick=()=>f==='cd_redfriday.jpg'?$('#cdSheet').classList.add('open'):openLB('img/'+f,t);g.appendChild(d)});
 
 // inside strip

@@ -239,6 +239,18 @@ body #stampcard .sc-s.on{border-color:#46d6a0;background:#46d6a0;color:#0b1f16;b
 body #stampcard .sc-s.wait{color:#e8ff5a;border-color:#e8ff5a;background:#e8ff5a22}
 body #stampcard .sc-f{color:#b6dcc8}
 body #stampcard button{background:#46d6a0;color:#0b1f16;box-shadow:0 4px 0 #1c7a57,0 0 16px #e8ff5a66}
+/* every sign flickers like a real LED/neon tube (opacity only = cheap on phones) */
+.legal,.tag,.tide,h2 .script,.kicker,.price b,.mcard .p,footer .script,.old.big{animation:flick 6s infinite;will-change:opacity}
+.legal{animation-duration:5s;animation-delay:.7s}.tag{animation-duration:8s;animation-delay:1.9s}.tide{animation-duration:6.5s;animation-delay:3.1s}
+#menu h2 .script{animation-delay:1.2s}#shop h2 .script{animation-delay:2.4s}#game h2 .script{animation-delay:.4s}#rewards h2 .script{animation-delay:3.3s}#inside h2 .script{animation-delay:1.7s}#connect h2 .script{animation-delay:2.9s}#visit h2 .script{animation-delay:.9s}
+.kicker{animation-duration:9s;animation-delay:2s}.mcard .p{animation-duration:7s}.price b{animation-duration:5.5s;animation-delay:1s}
+.tag{box-shadow:0 0 10px #7dff3a,0 0 24px #7dff3a66;border:1px solid #7dff3a}
+.tide{text-shadow:0 0 6px #fff,0 0 14px #ff9a3c,0 0 30px #ff5a5f!important}
+.price b{text-shadow:0 0 8px #b8e04a,0 0 22px #7dff3a}
+footer .script{text-shadow:0 0 6px #b8e04a,0 0 18px #7dff3a}
+.old.big{color:#e3262b!important;text-shadow:0 0 6px #ff5a5f88}
+@keyframes flick{0%,17%,19%,21%,60%,62%,100%{opacity:1}18%,20%{opacity:.3}61%{opacity:.55}}
+section,.gamebox{scroll-margin-top:64px}
 </style>
 </head>
 <body>
@@ -292,7 +304,7 @@ body #stampcard button{background:#46d6a0;color:#0b1f16;box-shadow:0 4px 0 #1c7a
     <p class="lead">Pull up to the wood bar, pick sativa or indica, and the staff sets you up on the glass rig. Five dollars a dab, right on Ocean Front Walk.</p>
   </div>
   <div class="dab">
-    <div class="photo reveal"><img src="img/floor.jpg" alt="Inside Venice Kush with the dab bar rig on the wooden counter" loading="lazy"><span class="lbl">The dab bar, inside the shop</span></div>
+    <div class="photo reveal"><img src="img/floor.jpg" alt="Inside Venice Kush with the dab bar rig on the wooden counter" loading="lazy" decoding="async"><span class="lbl">The dab bar, inside the shop</span></div>
     <div class="dabcard led reveal">
       <div class="price"><b>$5</b><span>per dab</span></div>
       <div class="toggle" role="tablist">
@@ -384,25 +396,25 @@ body #stampcard button{background:#46d6a0;color:#0b1f16;box-shadow:0 4px 0 #1c7a
         <div><div class="old">straight out of</div><div class="old big">Bompton</div>
           <p>The 4Hunnid wall at Venice Kush brings a little Compton to the boardwalk: red walls, rose and bud art, glass pieces and YG's music right by the counter.</p>
           <button class="hbtn" data-go="h1">See the flower →</button></div>
-        <img src="img/bompton.jpg" alt="Straight out of Bompton 4Hunnid poster" loading="lazy">
+        <img src="img/bompton.jpg" alt="Straight out of Bompton 4Hunnid poster" loading="lazy" decoding="async">
       </div>
     </div>
     <div class="hpane" id="h1">
       <div class="hgrid">
         <div><div class="old big">The Flower</div><p>Dense, purple, orange-haired nugs like the one on the poster. Ask the counter what's in the jars today.</p><button class="hbtn" data-go="h2">See the glass →</button></div>
-        <img src="img/nug_n1.png" alt="Purple nug" class="float" loading="lazy">
+        <img src="img/nug_n1.png" alt="Purple nug" class="float" loading="lazy" decoding="async">
       </div>
     </div>
     <div class="hpane" id="h2">
       <div class="hgrid">
         <div><div class="old big">The Glass</div><p>Hand-blown claw pieces on the red 4Hunnid shelf, one of a kind. Come see them in person.</p><button class="hbtn" data-go="h3">See the music →</button></div>
-        <img src="img/glass.jpg" alt="Green glass pieces on the 4Hunnid shelf" loading="lazy">
+        <img src="img/glass.jpg" alt="Green glass pieces on the 4Hunnid shelf" loading="lazy" decoding="async">
       </div>
     </div>
     <div class="hpane" id="h3">
       <div class="hgrid">
         <div><div class="old big">Red Friday</div><p>YG's Red Friday on CD, sitting right next to the glass. Grab a copy at the counter.</p><button class="hbtn" data-go="h0">Back to Bompton →</button></div>
-        <img src="img/redfriday.jpg" alt="YG Red Friday CDs" loading="lazy">
+        <img src="img/redfriday.jpg" alt="YG Red Friday CDs" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
@@ -452,7 +464,7 @@ body #stampcard button{background:#46d6a0;color:#0b1f16;box-shadow:0 4px 0 #1c7a
     <h2 class="disp">Come <span class="script">Through</span></h2>
   </div>
   <div class="visit">
-    <div class="photo reveal"><img src="img/thc.jpg" alt="Venice Kush boardwalk sign at night: seeds, flowers, prerolls, edibles, gummies, lemonade" loading="lazy"><span class="lbl">Follow the sign on Ocean Front Walk</span></div>
+    <div class="photo reveal"><img src="img/thc.jpg" alt="Venice Kush boardwalk sign at night: seeds, flowers, prerolls, edibles, gummies, lemonade" loading="lazy" decoding="async"><span class="lbl">Follow the sign on Ocean Front Walk</span></div>
     <div class="vcard led reveal">
       <h3 class="disp" style="font-size:30px">Venice Kush</h3>
       <p style="color:var(--mut)">Ocean Front Walk · Venice Beach, California</p>
@@ -554,11 +566,11 @@ $$('#opts button').forEach(b=>b.onclick=()=>{$$('#opts button').forEach(x=>x.cla
 
 // shop tiles
 const SHOP=[['glass.jpg','Hand-blown glass','Claw pieces, spoons, bubblers','From $10'],['counter.jpg','The glass case','Carts, grinders, scales, trays','$10–$45'],['shelf.jpg','Papers & wraps','RAW, Zig-Zag, Elements, OCB, Vibes','$4–$10'],['merch.jpg','Venice Kush tees','Black and grey, S to XXL',''],['spreads.jpg','Instant Spreads','Just add hot water. Break bread.','$10'],['prerolls.jpg','Preroll menu','1g and 0.7g infused','$10–$15'],['bompton.jpg','Straight out of Bompton','The 4Hunnid wall','Art'],['poster.jpg','Flower wall','Top shelf, lab tested','']];
-const g=$('#shopgrid');SHOP.forEach(([f,t,s,p])=>{const d=document.createElement('div');d.className='tile reveal';d.innerHTML=`<img src="img/${f}" alt="${t}" loading="lazy">${p?`<span class="pr">${p}</span>`:''}<div class="t"><b>${t}</b><small>${s}</small></div>`;d.onclick=()=>openLB('img/'+f,t);g.appendChild(d)});
+const g=$('#shopgrid');SHOP.forEach(([f,t,s,p])=>{const d=document.createElement('div');d.className='tile reveal';d.innerHTML=`<img src="img/${f}" alt="${t}" loading="lazy" decoding="async">${p?`<span class="pr">${p}</span>`:''}<div class="t"><b>${t}</b><small>${s}</small></div>`;d.onclick=()=>openLB('img/'+f,t);g.appendChild(d)});
 
 // inside strip
 const IN=[['sign.jpg','The sign over the boardwalk'],['mural.jpg','Welcome wall + Buddha fountain'],['floor.jpg','The full floor and dab bar'],['worldfamous.jpg','"World Famous" since 2025'],['counter.jpg','The glass case'],['bompton.jpg','Straight out of Bompton'],['glass.jpg','Glass on the red wall'],['merch.jpg','Merch cubbies'],['qr.jpg','Review us: Google + Yelp'],['thc.jpg','THC sold here →']];
-const st=$('#strip');IN.forEach(([f,c])=>{const fg=document.createElement('figure');fg.innerHTML=`<img src="img/${f}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption>`;fg.onclick=()=>openLB('img/'+f,c);st.appendChild(fg)});
+const st=$('#strip');IN.forEach(([f,c])=>{const fg=document.createElement('figure');fg.innerHTML=`<img src="img/${f}" alt="${c}" loading="lazy" decoding="async"><figcaption>${c}</figcaption>`;fg.onclick=()=>openLB('img/'+f,c);st.appendChild(fg)});
 const lb=$('#lb');function openLB(src,alt){lb.querySelector('img').src=src;lb.querySelector('img').alt=alt;lb.classList.add('open')}
 lb.onclick=()=>lb.classList.remove('open');addEventListener('keydown',e=>e.key==='Escape'&&lb.classList.remove('open'));
 
@@ -571,7 +583,7 @@ $('#stars').onclick=()=>window.open('https://g.page/r/CVgp_iOtDr-YEBM/review','_
 
 // reveal + nav highlight
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-$$('.reveal').forEach(el=>io.observe(el));
+$$('.reveal').forEach(el=>io.observe(el));setTimeout(()=>$$('.reveal').forEach(el=>el.classList.add('in')),2500);
 const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 $$('section[id]').forEach(s=>nio.observe(s));
 // ---- 4hunnid tabs ----
@@ -579,6 +591,7 @@ function htab(id){$$('.htabs button').forEach(b=>b.classList.toggle('on',b.datas
 $$('.htabs button').forEach(b=>b.onclick=()=>htab(b.dataset.t));$$('.hbtn').forEach(b=>b.onclick=()=>htab(b.dataset.go));
 
 // ---- Catch the Kush ----
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
 (function(){
  const c=$('#gc'),g=c.getContext('2d'),W=420,H=680;
  const NI=['img/nug_n3.png','img/nug_n2.png','img/nug_n1.png'].map(s=>{const i=new Image();i.src=s;return i});
@@ -653,6 +666,6 @@ window.SSAI_REWARDS={perDollar:10,join:100,birthday:250,referral:100,game:{perSc
   mode:"interim",interim:{passMinutes:10,codePrefix:"VK",logo:"img/nug_n1.png",claimCap:500,claimsPerDay:1,claimDaysBack:1,redeemsPerDay:1,photoMaxPx:900,api:""}};
 window.CRM_CFG={name:"Venice Kush",mount:"#rwhost",simple:window.SSAI_REWARDS,game:"Catch the Kush",customerOnly:true};window.SSAI_CUSTOMER_ONLY=true;
 window.GAME_FS={box:"#gamebox",bg:"#05070f"};</script>
-<script src="../crm.js?v=vk1"></script><script src="../interim.js?v=vk1"></script><script src="../stampcard.js?v=vk1"></script><script src="../loyaltycard.js?v=vk1"></script><script src="../fullscreen.js?v=vk1"></script>
+<script defer src="../crm.js?v=vk1"></script><script defer src="../interim.js?v=vk1"></script><script defer src="../stampcard.js?v=vk1"></script><script defer src="../loyaltycard.js?v=vk1"></script><script defer src="../fullscreen.js?v=vk1"></script>
 </body>
 </html>

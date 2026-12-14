@@ -500,9 +500,9 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 
 // age gate
 const gate=$('#gate');
-try{ if(localStorage.vk21==='1') gate.remove(); }catch(e){}
 $('#yes').onclick=()=>{ try{localStorage.vk21='1'}catch(e){} gate.remove(); burst(innerWidth/2,innerHeight/3,28); };
 $('#no').onclick=()=>{ gate.querySelector('p').textContent='Sorry, you must be 21+ to enter.'; $('#yes').remove(); $('#no').remove(); };
+try{ if(localStorage.vk21==='1') gate.remove(); }catch(e){}
 
 // falling buds + leaves
 const cv=$('#buds'), ctx=cv.getContext('2d'); let W,H,DPR=Math.min(devicePixelRatio||1,1.5);

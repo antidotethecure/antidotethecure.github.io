@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.GAMEPAD_CFG={kind:"keys",hint:"Stick or D-pad moves the jar · A plays"};</script><script src="../gamepad.js?v=vk1"></script>
+<script>window.GAMEPAD_CFG={kind:"keys",hint:"Stick or D-pad moves the jar · A plays"};</script><script defer src="../gamepad.js?v=vk1"></script>
 <title>Venice Kush · Venice Beach</title>
 <meta name="description" content="Venice Kush on the Venice Beach boardwalk: dab bar, premium prerolls, glass, merch. 21+ only.">
 <meta name="theme-color" content="#0d1a10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=UnifrakturMaguntia&family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{--lime:#b8e04a;--leaf:#3fbf6a;--mint:#5fe0a8;--sun:#ff9a3c;--coral:#ff5a5f;--sky:#3aa8ff;--ink:#0d1a10;--ink2:#14261a;--sand:#f3e2c0;--txt:#f4f8ee;--mut:#a9b8a2}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -39,7 +39,7 @@ a{color:inherit}
 @keyframes twinkle{50%{opacity:.4}}
 
 /* neon + LED */
-.neon{color:#f3ffd0!important;text-shadow:0 0 4px #fff,0 0 10px var(--lime),0 0 22px var(--lime),0 0 42px #7dff3a,0 0 80px #3fbf6a,4px 6px 0 #0d1a1000!important;animation:flicker 7s infinite}
+.neon{color:#f3ffd0!important;text-shadow:0 0 4px #fff,0 0 10px var(--lime),0 0 22px var(--lime),0 0 42px #7dff3a,0 0 80px #3fbf6a,4px 6px 0 #0d1a1000!important;animation:flicker 7s infinite;will-change:opacity}
 @keyframes flicker{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.35}}
 .legal{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;padding:8px 16px;border:2px solid #7dff3a;border-radius:10px;background:#0a1a0acc;box-shadow:0 0 12px #7dff3a,inset 0 0 12px #7dff3a66;font:800 clamp(12px,3.4vw,16px) Inter;letter-spacing:1px;color:#eaffd0;text-shadow:0 0 6px #7dff3a,0 0 14px #7dff3a}
 .cross{position:relative;width:26px;height:26px;flex:none;animation:crossp 2.4s infinite}
@@ -52,7 +52,7 @@ a{color:inherit}
 nav{box-shadow:0 2px 0 #7dff3a55,0 6px 18px #7dff3a33}
 .led{position:relative;isolation:isolate}
 .led::before{content:"";position:absolute;inset:-2px;border-radius:24px;z-index:-1;padding:2px;background:conic-gradient(from var(--a,0deg),#7dff3a,#00e5ff,#ff3bd4,#ffcc00,#7dff3a);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 4s linear infinite;filter:drop-shadow(0 0 6px #7dff3a)}
-.led::after{content:"";position:absolute;inset:-14px;border-radius:30px;z-index:-2;background:conic-gradient(from var(--a,0deg),#7dff3a55,#00e5ff44,#ff3bd444,#ffcc0044,#7dff3a55);filter:blur(18px);animation:spin 4s linear infinite}
+.led::after{content:"";position:absolute;inset:-14px;border-radius:30px;z-index:-2;background:conic-gradient(from var(--a,0deg),#7dff3a55,#00e5ff44,#ff3bd444,#ffcc0044,#7dff3a55);filter:blur(18px)}
 @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes spin{to{--a:360deg}}
 h2.disp{text-shadow:0 0 18px #7dff3a33}
@@ -85,7 +85,7 @@ h2 .script{text-shadow:0 0 6px #b8e04a,0 0 18px #7dff3a,0 0 36px #3fbf6a}
 .tapnote{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:4;font-size:12px;background:#0d1a10aa;padding:6px 12px;border-radius:999px}
 
 /* nav */
-nav{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#0d1a10e6;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff12;scrollbar-width:none}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#0d1a10f2;border-bottom:1px solid #ffffff12;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav a{flex:none;text-decoration:none;font:700 13px Inter;padding:8px 14px;border-radius:999px;background:#ffffff0d}
 nav a.on{background:var(--lime);color:var(--ink)}
@@ -190,11 +190,11 @@ footer .ss a{color:#7d9174}
 .counter.show{display:block}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* game */
-.gamebox{position:relative;max-width:420px;margin:24px auto 0;border-radius:24px;overflow:hidden;background:#05070f;aspect-ratio:420/680;touch-action:none}
+.gamebox{box-shadow:0 0 0 2px #7dff3a,0 0 24px #7dff3a66;position:relative;max-width:420px;margin:24px auto 0;border-radius:24px;overflow:hidden;background:#05070f;aspect-ratio:420/680;touch-action:none}
 #gc{width:100%;height:100%;display:block}
 .ghud{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;font:400 26px Anton;color:#fff;text-shadow:0 0 8px #7dff3a;pointer-events:none}
 #gCombo{color:var(--sun);text-shadow:0 0 8px var(--sun)}
-.gover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;background:#05070fd9;backdrop-filter:blur(3px)}
+.gover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;background:#05070fe6}
 .gover.hide{display:none}
 .gmsg{font:700 17px Inter;max-width:300px}
 .glegend{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font:800 13px Inter}
@@ -231,6 +231,26 @@ footer .ss a{color:#7d9174}
 .old.big{font-size:clamp(48px,12vw,72px);color:#111;margin-bottom:10px}
 .hpane p{line-height:1.55;color:#333}
 .hbtn{margin-top:14px;border:0;background:#e3262b;color:#fff;font:800 15px Inter;padding:12px 18px;border-radius:999px;cursor:pointer;box-shadow:0 4px 0 #8f1418}
+/* stamp card in the Venice Kush mural colors: mint script, black outline, neon yellow glow */
+body #stampcard{background:linear-gradient(140deg,#0b1f16,#123b2a 60%,#0a1410);color:#effff6;border:2px solid #111;box-shadow:0 0 0 3px #e8ff5a,0 0 22px #e8ff5a88,0 0 50px #46d6a044;max-width:none}
+body #stampcard h3{color:#46d6a0;text-shadow:0 0 8px #46d6a0}
+body #stampcard .sc-s{border-color:#46d6a088;color:#46d6a099}
+body #stampcard .sc-s.on{border-color:#46d6a0;background:#46d6a0;color:#0b1f16;box-shadow:0 0 12px #e8ff5a}
+body #stampcard .sc-s.wait{color:#e8ff5a;border-color:#e8ff5a;background:#e8ff5a22}
+body #stampcard .sc-f{color:#b6dcc8}
+body #stampcard button{background:#46d6a0;color:#0b1f16;box-shadow:0 4px 0 #1c7a57,0 0 16px #e8ff5a66}
+/* every sign flickers like a real LED/neon tube (opacity only = cheap on phones) */
+.legal,.tag,.tide,h2 .script,.kicker,.price b,.mcard .p,footer .script,.old.big{animation:flick 6s infinite;will-change:opacity}
+.legal{animation-duration:5s;animation-delay:.7s}.tag{animation-duration:8s;animation-delay:1.9s}.tide{animation-duration:6.5s;animation-delay:3.1s}
+#menu h2 .script{animation-delay:1.2s}#shop h2 .script{animation-delay:2.4s}#game h2 .script{animation-delay:.4s}#rewards h2 .script{animation-delay:3.3s}#inside h2 .script{animation-delay:1.7s}#connect h2 .script{animation-delay:2.9s}#visit h2 .script{animation-delay:.9s}
+.kicker{animation-duration:9s;animation-delay:2s}.mcard .p{animation-duration:7s}.price b{animation-duration:5.5s;animation-delay:1s}
+.tag{box-shadow:0 0 10px #7dff3a,0 0 24px #7dff3a66;border:1px solid #7dff3a}
+.tide{text-shadow:0 0 6px #fff,0 0 14px #ff9a3c,0 0 30px #ff5a5f!important}
+.price b{text-shadow:0 0 8px #b8e04a,0 0 22px #7dff3a}
+footer .script{text-shadow:0 0 6px #b8e04a,0 0 18px #7dff3a}
+.old.big{color:#e3262b!important;text-shadow:0 0 6px #ff5a5f88}
+@keyframes flick{0%,17%,19%,21%,60%,62%,100%{opacity:1}18%,20%{opacity:.3}61%{opacity:.55}}
+section,.gamebox{scroll-margin-top:64px}
 </style>
 </head>
 <body>
@@ -284,7 +304,7 @@ footer .ss a{color:#7d9174}
     <p class="lead">Pull up to the wood bar, pick sativa or indica, and the staff sets you up on the glass rig. Five dollars a dab, right on Ocean Front Walk.</p>
   </div>
   <div class="dab">
-    <div class="photo reveal"><img src="img/floor.jpg" alt="Inside Venice Kush with the dab bar rig on the wooden counter" loading="lazy"><span class="lbl">The dab bar, inside the shop</span></div>
+    <div class="photo reveal"><img src="img/floor.jpg" alt="Inside Venice Kush with the dab bar rig on the wooden counter" loading="lazy" decoding="async"><span class="lbl">The dab bar, inside the shop</span></div>
     <div class="dabcard led reveal">
       <div class="price"><b>$5</b><span>per dab</span></div>
       <div class="toggle" role="tablist">
@@ -338,7 +358,7 @@ footer .ss a{color:#7d9174}
     <h2 class="disp">Catch the <span class="script">Kush</span></h2>
     <p class="lead">Slide the jar and catch the nugs falling over the boardwalk. Dodge the junk: it takes points away. You have 60 seconds.</p>
   </div>
-  <div class="gamebox led" id="gamebox">
+  <div class="gamebox" id="gamebox">
     <canvas id="gc" width="420" height="680" aria-label="Catch the Kush game"></canvas>
     <div class="ghud"><span id="gScore">0</span><span id="gCombo"></span><span id="gTime">60</span></div>
     <div class="gover" id="gOver">
@@ -376,25 +396,25 @@ footer .ss a{color:#7d9174}
         <div><div class="old">straight out of</div><div class="old big">Bompton</div>
           <p>The 4Hunnid wall at Venice Kush brings a little Compton to the boardwalk: red walls, rose and bud art, glass pieces and YG's music right by the counter.</p>
           <button class="hbtn" data-go="h1">See the flower →</button></div>
-        <img src="img/bompton.jpg" alt="Straight out of Bompton 4Hunnid poster" loading="lazy">
+        <img src="img/bompton.jpg" alt="Straight out of Bompton 4Hunnid poster" loading="lazy" decoding="async">
       </div>
     </div>
     <div class="hpane" id="h1">
       <div class="hgrid">
         <div><div class="old big">The Flower</div><p>Dense, purple, orange-haired nugs like the one on the poster. Ask the counter what's in the jars today.</p><button class="hbtn" data-go="h2">See the glass →</button></div>
-        <img src="img/nug_n1.png" alt="Purple nug" class="float" loading="lazy">
+        <img src="img/nug_n1.png" alt="Purple nug" class="float" loading="lazy" decoding="async">
       </div>
     </div>
     <div class="hpane" id="h2">
       <div class="hgrid">
         <div><div class="old big">The Glass</div><p>Hand-blown claw pieces on the red 4Hunnid shelf, one of a kind. Come see them in person.</p><button class="hbtn" data-go="h3">See the music →</button></div>
-        <img src="img/glass.jpg" alt="Green glass pieces on the 4Hunnid shelf" loading="lazy">
+        <img src="img/glass.jpg" alt="Green glass pieces on the 4Hunnid shelf" loading="lazy" decoding="async">
       </div>
     </div>
     <div class="hpane" id="h3">
       <div class="hgrid">
         <div><div class="old big">Red Friday</div><p>YG's Red Friday on CD, sitting right next to the glass. Grab a copy at the counter.</p><button class="hbtn" data-go="h0">Back to Bompton →</button></div>
-        <img src="img/redfriday.jpg" alt="YG Red Friday CDs" loading="lazy">
+        <img src="img/redfriday.jpg" alt="YG Red Friday CDs" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
@@ -444,7 +464,7 @@ footer .ss a{color:#7d9174}
     <h2 class="disp">Come <span class="script">Through</span></h2>
   </div>
   <div class="visit">
-    <div class="photo reveal"><img src="img/thc.jpg" alt="Venice Kush boardwalk sign at night: seeds, flowers, prerolls, edibles, gummies, lemonade" loading="lazy"><span class="lbl">Follow the sign on Ocean Front Walk</span></div>
+    <div class="photo reveal"><img src="img/thc.jpg" alt="Venice Kush boardwalk sign at night: seeds, flowers, prerolls, edibles, gummies, lemonade" loading="lazy" decoding="async"><span class="lbl">Follow the sign on Ocean Front Walk</span></div>
     <div class="vcard led reveal">
       <h3 class="disp" style="font-size:30px">Venice Kush</h3>
       <p style="color:var(--mut)">Ocean Front Walk · Venice Beach, California</p>
@@ -483,24 +503,32 @@ $('#yes').onclick=()=>{ try{localStorage.vk21='1'}catch(e){} gate.remove(); burs
 $('#no').onclick=()=>{ gate.querySelector('p').textContent='Sorry, you must be 21+ to enter.'; $('#yes').remove(); $('#no').remove(); };
 
 // falling buds + leaves
-const cv=$('#buds'), ctx=cv.getContext('2d'); let W,H,DPR=Math.min(devicePixelRatio||1,2);
+const cv=$('#buds'), ctx=cv.getContext('2d'); let W,H,DPR=Math.min(devicePixelRatio||1,1.5);
 function size(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
 size(); addEventListener('resize',size);
 const P=[], reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let wind=0, caught=0;
+// glow baked into an offscreen sprite ONCE; per-frame shadowBlur was the main cause of the freezing
+const SPR=new Map();
+function glowSprite(src,color,size,opt={}){const k=src+color+size+(opt.gold||'');if(SPR.has(k))return SPR.get(k);
+ const pad=Math.round(size*.25),cv=document.createElement('canvas');cv.width=cv.height=size+pad*2;const x=cv.getContext('2d');
+ x.shadowColor=color;x.shadowBlur=pad*.8;
+ if(typeof src==='string'&&src.length<=4){x.font=Math.round(size*.8)+'px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(src,cv.width/2,cv.height/2)}
+ else{if(!src.complete||!src.naturalWidth)return null;if(opt.gold)x.filter='sepia(1) saturate(4) brightness(1.3)';const sc=size/Math.max(src.naturalWidth,src.naturalHeight),w=src.naturalWidth*sc,h=src.naturalHeight*sc;x.drawImage(src,(cv.width-w)/2,(cv.height-h)/2,w,h)}
+ SPR.set(typeof src==='string'?k:src.src+k,cv);if(typeof src!=='string')SPR.set(k,cv);return cv}
 // real nug cutouts from the shop's own posters
 const NUGS=['img/nug_n1.png','img/nug_n2.png','img/nug_n3.png'].map(src=>{const i=new Image();i.src=src;return i});
 function spawn(x,y,vy){const z=Math.random();/* z = depth: far nugs small, slow, dim */
- P.push({x:x??Math.random()*W,y:y??-80,vx:(Math.random()-.5)*1.2,vy:vy??(0.5+z*2.2),r:12+z*26,z,a:Math.random()*6.28,va:(Math.random()-.5)*.03,t:Math.random()<.85?'nug':'leaf',img:NUGS[Math.random()*3|0],flip:Math.random()<.5,hue:90+Math.random()*50})}
-function nug(p){const im=p.img;if(!im.complete||!im.naturalWidth)return bud(p);const s=p.r*2/Math.max(im.naturalWidth,im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
- if(p.flip)ctx.scale(-1,1);ctx.shadowColor='rgba(125,255,58,.55)';ctx.shadowBlur=6+p.z*14;ctx.drawImage(im,-w/2,-h/2,w,h);ctx.shadowBlur=0}
+ const np=({x:x??Math.random()*W,y:y??-80,vx:(Math.random()-.5)*1.2,vy:vy??(0.5+z*2.2),r:12+z*26,z,a:Math.random()*6.28,va:(Math.random()-.5)*.03,t:Math.random()<.85?'nug':'leaf',img:NUGS[Math.random()*3|0],flip:Math.random()<.5,hue:90+Math.random()*50});let at=P.findIndex(q=>(q.z??1)<np.z);P.splice(at<0?P.length:at,0,np)}
+function nug(p){const sp=glowSprite(p.img,'rgba(125,255,58,.6)',64);if(!sp)return bud(p);const d=p.r*2*1.5;if(p.flip)ctx.scale(-1,1);ctx.drawImage(sp,-d/2,-d/2,d,d)}
 function leaf(p){ctx.fillStyle=`hsl(${p.hue},60%,42%)`;for(let i=-3;i<=3;i++){ctx.save();ctx.rotate(i*0.42);const l=p.r*(1-Math.abs(i)*0.18);ctx.beginPath();ctx.ellipse(0,-l*.55,l*.16,l*.6,0,0,6.28);ctx.fill();ctx.restore()}ctx.fillStyle='#2b5a24';ctx.fillRect(-1,0,2,p.r*.5)}
 function bud(p){const r=p.r*.55;for(let i=0;i<7;i++){const a=i*0.9,d=r*.45;ctx.fillStyle=`hsl(${p.hue},${45+i*3}%,${30+i*4}%)`;ctx.beginPath();ctx.arc(Math.cos(a)*d,Math.sin(a)*d*1.3,r*.62,0,6.28);ctx.fill()}
  ctx.strokeStyle='#ff9a3c';ctx.lineWidth=1.3;for(let i=0;i<5;i++){const a=i*1.3;ctx.beginPath();ctx.moveTo(Math.cos(a)*r*.3,Math.sin(a)*r*.4);ctx.quadraticCurveTo(Math.cos(a)*r,Math.sin(a)*r,Math.cos(a+.4)*r*1.1,Math.sin(a+.4)*r*1.2);ctx.stroke()}
  ctx.fillStyle='#ffffffaa';for(let i=0;i<6;i++){ctx.fillRect(Math.cos(i*2)*r*.6,Math.sin(i*3)*r*.7,1.4,1.4)}}
 function frame(){ctx.clearRect(0,0,W,H);
- if(!reduce&&P.length<26&&Math.random()<.05)spawn();
- P.sort((a,b)=>(b.z??1)-(a.z??1));for(let i=P.length-1;i>=0;i--){const p=P[i];p.vx+=(wind-p.vx)*.01;p.x+=p.vx+Math.sin(p.y/60)*.4;p.y+=p.vy;p.a+=p.va;
+ if(document.hidden||(window.__VK&&__VK.running)){requestAnimationFrame(frame);return}
+ if(!reduce&&P.length<(W<600?14:24)&&Math.random()<.05)spawn();
+ for(let i=P.length-1;i>=0;i--){const p=P[i];p.vx+=(wind-p.vx)*.01;p.x+=p.vx+Math.sin(p.y/60)*.4;p.y+=p.vy;p.a+=p.va;
   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.globalAlpha=.55+(p.z??1)*.45;p.t==='nug'?nug(p):leaf(p);ctx.restore();
   if(p.y>H+40||p.x<-60||p.x>W+60)P.splice(i,1)}
  requestAnimationFrame(frame)}
@@ -538,24 +566,24 @@ $$('#opts button').forEach(b=>b.onclick=()=>{$$('#opts button').forEach(x=>x.cla
 
 // shop tiles
 const SHOP=[['glass.jpg','Hand-blown glass','Claw pieces, spoons, bubblers','From $10'],['counter.jpg','The glass case','Carts, grinders, scales, trays','$10–$45'],['shelf.jpg','Papers & wraps','RAW, Zig-Zag, Elements, OCB, Vibes','$4–$10'],['merch.jpg','Venice Kush tees','Black and grey, S to XXL',''],['spreads.jpg','Instant Spreads','Just add hot water. Break bread.','$10'],['prerolls.jpg','Preroll menu','1g and 0.7g infused','$10–$15'],['bompton.jpg','Straight out of Bompton','The 4Hunnid wall','Art'],['poster.jpg','Flower wall','Top shelf, lab tested','']];
-const g=$('#shopgrid');SHOP.forEach(([f,t,s,p])=>{const d=document.createElement('div');d.className='tile reveal';d.innerHTML=`<img src="img/${f}" alt="${t}" loading="lazy">${p?`<span class="pr">${p}</span>`:''}<div class="t"><b>${t}</b><small>${s}</small></div>`;d.onclick=()=>openLB('img/'+f,t);g.appendChild(d)});
+const g=$('#shopgrid');SHOP.forEach(([f,t,s,p])=>{const d=document.createElement('div');d.className='tile reveal';d.innerHTML=`<img src="img/${f}" alt="${t}" loading="lazy" decoding="async">${p?`<span class="pr">${p}</span>`:''}<div class="t"><b>${t}</b><small>${s}</small></div>`;d.onclick=()=>openLB('img/'+f,t);g.appendChild(d)});
 
 // inside strip
 const IN=[['sign.jpg','The sign over the boardwalk'],['mural.jpg','Welcome wall + Buddha fountain'],['floor.jpg','The full floor and dab bar'],['worldfamous.jpg','"World Famous" since 2025'],['counter.jpg','The glass case'],['bompton.jpg','Straight out of Bompton'],['glass.jpg','Glass on the red wall'],['merch.jpg','Merch cubbies'],['qr.jpg','Review us: Google + Yelp'],['thc.jpg','THC sold here →']];
-const st=$('#strip');IN.forEach(([f,c])=>{const fg=document.createElement('figure');fg.innerHTML=`<img src="img/${f}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption>`;fg.onclick=()=>openLB('img/'+f,c);st.appendChild(fg)});
+const st=$('#strip');IN.forEach(([f,c])=>{const fg=document.createElement('figure');fg.innerHTML=`<img src="img/${f}" alt="${c}" loading="lazy" decoding="async"><figcaption>${c}</figcaption>`;fg.onclick=()=>openLB('img/'+f,c);st.appendChild(fg)});
 const lb=$('#lb');function openLB(src,alt){lb.querySelector('img').src=src;lb.querySelector('img').alt=alt;lb.classList.add('open')}
 lb.onclick=()=>lb.classList.remove('open');addEventListener('keydown',e=>e.key==='Escape'&&lb.classList.remove('open'));
 
 // QR codes (decoded from the shop's own wall signs)
 function qr(id,url,color){if(window.QRCode)new QRCode($(id),{text:url,width:300,height:300,colorDark:color,colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}
-qr('#qr-ig','https://instagram.com/venicekush.brand','#7a1f5c');
+addEventListener('load',()=>{qr('#qr-ig','https://instagram.com/venicekush.brand','#7a1f5c');
 qr('#qr-g','https://g.page/r/CVgp_iOtDr-YEBM/review?utm_source=gbp&utm_medium=reviews&utm_campaign=qr','#0d1a10');
-qr('#qr-y','https://www.yelp.com/biz/venice-kush-los-angeles-3?osq=venice+kush','#000000');
+qr('#qr-y','https://www.yelp.com/biz/venice-kush-los-angeles-3?osq=venice+kush','#000000');});
 $('#stars').onclick=()=>window.open('https://g.page/r/CVgp_iOtDr-YEBM/review','_blank','noopener');
 
 // reveal + nav highlight
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-$$('.reveal').forEach(el=>io.observe(el));
+$$('.reveal').forEach(el=>io.observe(el));setTimeout(()=>$$('.reveal').forEach(el=>el.classList.add('in')),2500);
 const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 $$('section[id]').forEach(s=>nio.observe(s));
 // ---- 4hunnid tabs ----
@@ -563,33 +591,37 @@ function htab(id){$$('.htabs button').forEach(b=>b.classList.toggle('on',b.datas
 $$('.htabs button').forEach(b=>b.onclick=()=>htab(b.dataset.t));$$('.hbtn').forEach(b=>b.onclick=()=>htab(b.dataset.go));
 
 // ---- Catch the Kush ----
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
 (function(){
  const c=$('#gc'),g=c.getContext('2d'),W=420,H=680;
  const NI=['img/nug_n3.png','img/nug_n2.png','img/nug_n1.png'].map(s=>{const i=new Image();i.src=s;return i});
  const GOOD=[{img:0,pts:10,w:46},{img:1,pts:20,w:50},{img:2,pts:30,w:52}],
        BAD=[{e:'🦠',pts:-30},{e:'🚬',pts:-20},{e:'🗑️',pts:-15},{e:'🍾',pts:-25}];
  let jar={x:W/2,w:92},items=[],pops=[],score=0,combo=0,t0=0,left=60,run=false,keys={},spawnT=0,last=0;
+ NI.forEach((im,k)=>{const warm=()=>{GOOD.forEach(t=>t.img===k&&glowSprite(im,'#7dff3a',t.w));if(k===2)glowSprite(im,'#ffd23f',54,{gold:true})};im.complete&&im.naturalWidth?warm():im.addEventListener('load',warm)});BAD.forEach(b=>glowSprite(b.e,'#ff3b3b',40));
  let best=0;try{best=+localStorage.vkBest||0}catch(e){}
  const showBest=()=>$('#gBest').textContent=best?`Your best: ${best}`:'';showBest();
  function spawn(){const el=(60-left)/60, r=Math.random();let it;
   if(r<.04)it={gold:true,pts:100,w:54,img:2};else if(r<.26+el*.14){const b=BAD[Math.random()*4|0];it={...b,w:40}}else it={...GOOD[Math.random()<.5?0:Math.random()<.65?1:2]};
   it.x=30+Math.random()*(W-60);it.y=-40;it.vy=2.2+el*3.2+Math.random()*1.2;it.a=Math.random()*6;it.va=(Math.random()-.5)*.08;items.push(it)}
- function drawBg(){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0b0820');gr.addColorStop(.45,'#3a1650');gr.addColorStop(.62,'#ff7e5f');gr.addColorStop(.63,'#0b2e52');gr.addColorStop(1,'#05070f');g.fillStyle=gr;g.fillRect(0,0,W,H);
-  g.save();g.font='400 46px Yellowtail';g.textAlign='center';g.shadowColor='#7dff3a';g.shadowBlur=18;g.fillStyle='#eaffc8';g.globalAlpha=.25+.1*Math.sin(Date.now()/300);g.fillText('VeniceKush',W/2,H*.4);g.restore();
-  g.fillStyle='#e8d3a6';g.fillRect(0,H-46,W,46);g.fillStyle='#7dff3a';g.shadowColor='#7dff3a';g.shadowBlur=12;g.fillRect(0,H-48,W,3);g.shadowBlur=0}
+ let BG=null;
+ function drawBg(){if(!BG){BG=document.createElement('canvas');BG.width=W;BG.height=H;const b=BG.getContext('2d');
+  const gr=b.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0b0820');gr.addColorStop(.45,'#3a1650');gr.addColorStop(.62,'#ff7e5f');gr.addColorStop(.63,'#0b2e52');gr.addColorStop(1,'#05070f');b.fillStyle=gr;b.fillRect(0,0,W,H);
+  b.font='400 46px Yellowtail';b.textAlign='center';b.shadowColor='#7dff3a';b.shadowBlur=18;b.fillStyle='#eaffc8';b.globalAlpha=.3;b.fillText('VeniceKush',W/2,H*.4);b.globalAlpha=1;
+  b.fillStyle='#e8d3a6';b.shadowBlur=0;b.fillRect(0,H-46,W,46);b.fillStyle='#7dff3a';b.shadowBlur=12;b.fillRect(0,H-48,W,3)}
+  g.drawImage(BG,0,0)}
  function drawJar(){const x=jar.x,w=jar.w,h=96,y=H-46-h,fill=Math.min(1,score/1500);
-  g.save();g.fillStyle='#b8e04a';g.shadowColor='#b8e04a';g.shadowBlur=10;g.fillRect(x-w/2+6,y-14,w-12,16);g.shadowBlur=0;
+  g.save();g.fillStyle='#b8e04a';g.fillRect(x-w/2+6,y-14,w-12,16);
   g.fillStyle='rgba(180,240,255,.18)';g.strokeStyle='rgba(220,250,255,.85)';g.lineWidth=3;g.beginPath();g.roundRect(x-w/2,y,w,h,14);g.fill();g.stroke();
   g.save();g.beginPath();g.roundRect(x-w/2+3,y+3,w-6,h-6,12);g.clip();const fh=(h-6)*fill;g.fillStyle='#3e7a26';g.fillRect(x-w/2,y+h-fh,w,fh);
-  for(let i=0;i<fill*14;i++){const im=NI[i%3];if(im.complete)g.drawImage(im,x-w/2+((i*29)%(w-20)),y+h-14-(i/14)*fh*.9,20,20)}g.restore();
+  for(let i=0;i<fill*14;i++){const im=NI[i%3];if(im.complete&&im.naturalWidth)g.drawImage(im,x-w/2+((i*29)%(w-20)),y+h-14-(i/14)*fh*.9,20,20)}g.restore();
   g.fillStyle='#0d1a10';g.fillRect(x-w/2+12,y+34,w-24,24);g.fillStyle='#b8e04a';g.font='400 16px Yellowtail';g.textAlign='center';g.fillText('VeniceKush',x,y+51);
   g.fillStyle='rgba(255,255,255,.35)';g.fillRect(x-w/2+8,y+8,6,h-20);g.restore()}
- function drawItem(it){g.save();g.translate(it.x,it.y);g.rotate(it.a);
-  if(it.e){g.font='38px serif';g.textAlign='center';g.textBaseline='middle';g.shadowColor='#ff3b3b';g.shadowBlur=14;g.fillText(it.e,0,0)}
-  else{const im=NI[it.img];if(im.complete&&im.naturalWidth){const s=it.w/Math.max(im.naturalWidth,im.naturalHeight);g.shadowColor=it.gold?'#ffd23f':'#7dff3a';g.shadowBlur=it.gold?30:12;
-   if(it.gold){g.filter='sepia(1) saturate(4) brightness(1.3)'}g.drawImage(im,-im.naturalWidth*s/2,-im.naturalHeight*s/2,im.naturalWidth*s,im.naturalHeight*s);g.filter='none'}}
-  g.restore()}
- function frame(ts){const dt=Math.min(32,ts-(last||ts))/16.7;last=ts;
+ function drawItem(it){const sp=it.e?glowSprite(it.e,'#ff3b3b',40):glowSprite(NI[it.img],it.gold?'#ffd23f':'#7dff3a',it.w,{gold:it.gold});if(!sp)return;
+  const d=sp.width*(it.e?1:it.w/(sp.width/1.5));g.save();g.translate(it.x,it.y);g.rotate(it.a);g.drawImage(sp,-d/2,-d/2,d,d);g.restore()}
+ let onScreen=false,hudTxt='';new IntersectionObserver(es=>{onScreen=es[0].isIntersecting;if(onScreen&&!looping){looping=true;last=0;requestAnimationFrame(frame)}}).observe($('#gamebox'));
+ let looping=false;
+ function frame(ts){if(!run&&!onScreen){looping=false;return}const dt=Math.min(32,ts-(last||ts))/16.7;last=ts;
   if(run){left=Math.max(0,60-(ts-t0)/1000);if(left<=0)return end();
    const sp=9*dt;if(keys.ArrowLeft||keys.a)jar.x-=sp;if(keys.ArrowRight||keys.d)jar.x+=sp;jar.x=Math.max(jar.w/2,Math.min(W-jar.w/2,jar.x));
    spawnT-=dt;if(spawnT<=0){spawn();spawnT=Math.max(9,26-(60-left)/3)}}
@@ -601,16 +633,16 @@ $$('.htabs button').forEach(b=>b.onclick=()=>htab(b.dataset.t));$$('.hbtn').forE
     else{combo=0;score=Math.max(0,score+it.pts);pops.push({x:it.x,y:jy,t:`${it.pts}`,c:'#ff4d4d',l:40});shake=10;if(navigator.vibrate)navigator.vibrate([40,30,40])}}
    else if(it.y>H+40){items.splice(i,1);if(it.pts>0)combo=0}}
   drawJar();
-  pops=pops.filter(p=>{p.y-=1.4*dt;p.l-=dt;g.globalAlpha=Math.max(0,p.l/40);g.font='400 28px Anton';g.textAlign='center';g.fillStyle=p.c;g.shadowColor=p.c;g.shadowBlur=10;g.fillText(p.t,p.x,p.y);g.globalAlpha=1;g.shadowBlur=0;return p.l>0});
+  pops=pops.filter(p=>{p.y-=1.4*dt;p.l-=dt;g.globalAlpha=Math.max(0,p.l/40);g.font='400 28px Anton';g.textAlign='center';g.fillStyle=p.c;g.fillText(p.t,p.x,p.y);g.globalAlpha=1;return p.l>0});
   if(shake>0){c.style.transform=`translate(${(Math.random()-.5)*shake}px,0)`;shake--;if(!shake)c.style.transform=''}
-  $('#gScore').textContent=score;$('#gTime').textContent=Math.ceil(left);$('#gCombo').textContent=combo>=3?`🔥x${combo}`:'';
+  const ht=score+'|'+Math.ceil(left)+'|'+combo;if(ht!==hudTxt){hudTxt=ht;$('#gScore').textContent=score;$('#gTime').textContent=Math.ceil(left);$('#gCombo').textContent=combo>=3?`🔥x${combo}`:''}
   requestAnimationFrame(frame)}
  let shake=0;
- function start(){items=[];pops=[];score=0;combo=0;left=60;spawnT=0;t0=performance.now();run=true;$('#gOver').classList.add('hide')}
+ function start(){items=[];pops=[];score=0;combo=0;left=60;spawnT=0;t0=performance.now();run=true;$('#gOver').classList.add('hide');if(!looping){looping=true;last=0;requestAnimationFrame(frame)}}
  function end(){run=false;items=[];let msg=`You caught ${score} points!`;
   if(score>best){best=score;try{localStorage.vkBest=best}catch(e){}msg+=' New best!'}
   if(window.SSAI_GAMEPTS&&score>0){const r=SSAI_GAMEPTS.award(score,'Catch the Kush');if(r&&r.pts)msg+=` +${r.pts} rewards point${r.pts>1?'s':''}${r.saved?'':' (join Rewards to keep them)'}.`}
-  $('#gMsg').textContent=msg;$('#gPlay').textContent='↻ Play again';showBest();$('#gOver').classList.remove('hide');requestAnimationFrame(frame)}
+  $('#gMsg').textContent=msg;$('#gPlay').textContent='↻ Play again';showBest();$('#gOver').classList.remove('hide');looping=false;if(onScreen){looping=true;requestAnimationFrame(frame)}}
  $('#gPlay').onclick=start;
  const toX=e=>{const r=c.getBoundingClientRect();return (e.clientX-r.left)/r.width*W};
  c.addEventListener('pointerdown',e=>{jar.x=toX(e);c.setPointerCapture(e.pointerId)});
@@ -619,7 +651,7 @@ $$('.htabs button').forEach(b=>b.onclick=()=>htab(b.dataset.t));$$('.hbtn').forE
  addEventListener('keyup',e=>keys[e.key]=false);
  function isVisible(){const r=$('#gamebox').getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}
  window.__VK={start,get running(){return run}};
- requestAnimationFrame(frame);
+ // first frame starts from the IntersectionObserver when the game scrolls into view
 })();
 </script>
 <script>/* Venice Kush Rewards: same program as Melody/Nalu Vida (crm.js simple + interim + stamp card + rewards card).
@@ -634,6 +666,6 @@ window.SSAI_REWARDS={perDollar:10,join:100,birthday:250,referral:100,game:{perSc
   mode:"interim",interim:{passMinutes:10,codePrefix:"VK",logo:"img/nug_n1.png",claimCap:500,claimsPerDay:1,claimDaysBack:1,redeemsPerDay:1,photoMaxPx:900,api:""}};
 window.CRM_CFG={name:"Venice Kush",mount:"#rwhost",simple:window.SSAI_REWARDS,game:"Catch the Kush",customerOnly:true};window.SSAI_CUSTOMER_ONLY=true;
 window.GAME_FS={box:"#gamebox",bg:"#05070f"};</script>
-<script src="../crm.js?v=vk1"></script><script src="../interim.js?v=vk1"></script><script src="../stampcard.js?v=vk1"></script><script src="../loyaltycard.js?v=vk1"></script><script src="../fullscreen.js?v=vk1"></script>
+<script defer src="../crm.js?v=vk1"></script><script defer src="../interim.js?v=vk1"></script><script defer src="../stampcard.js?v=vk1"></script><script defer src="../loyaltycard.js?v=vk1"></script><script defer src="../fullscreen.js?v=vk1"></script>
 </body>
 </html>

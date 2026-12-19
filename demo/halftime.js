@@ -175,6 +175,14 @@
     hushed = []; wasRunning = [];
   }
 
+  var SILENT = "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==";
+  function unlock() {
+    if (S.active || !canPlay()) return;
+    build(); if (v.getAttribute("src")) return;
+    D.removeEventListener("touchend", unlock, true); D.removeEventListener("click", unlock, true);
+    try { v.muted = false; v.src = SILENT; var pu = v.play(); if (pu && pu.then) pu.then(function () { v.pause(); }, function () {}); } catch (e) {}
+  }
+  D.addEventListener("touchend", unlock, true); D.addEventListener("click", unlock, true);
   function show(resume) {
     build(); S.shown = true; S.active = true; hush();
     var done = false, ended = false, wantSound = true, timers = [], lastT = -1, stuck = 0, started = false, backT = null, blobs = [];
@@ -319,10 +327,12 @@
     var box = D.createElement("div"); box.className = "ht-yt"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Antidote's food review");
     box.innerHTML = (WB ? '<h3 class="ht-glow">⭐ +' + WB.pts + ' ' + esc(T("POINTS")) + '</h3><p>' + esc(T("Watch at least 1 minute to unlock them. Skipping ahead doesn't count.")) + '</p>'
         : '<h3 style="color:#ffd23f">' + esc(T("Antidote's review")) + '</h3>') +
-      '<div class="ht-ytf"><div></div></div>' + (WB ? '<div class="ht-bar"><i></i></div>' : '') + '<div class="ht-yts" aria-live="polite"></div>' +
+      '<div class="ht-ytf"><div></div></div><button type="button" class="ht-watch ht-snd" hidden>&#128266; ' + esc(T("TAP FOR SOUND")) + '</button>' + (WB ? '<div class="ht-bar"><i></i></div>' : '') + '<div class="ht-yts" aria-live="polite"></div>' +
       '<button type="button" class="ht-back">' + esc(T("Back to the game")) + '</button>';
     el.appendChild(box);
-    var bar = box.querySelector(".ht-bar i"), stx = box.querySelector(".ht-yts");
+    var bar = box.querySelector(".ht-bar i"), stx = box.querySelector(".ht-yts"), snd = box.querySelector(".ht-snd"), t0 = now(), tries = 0;
+    /* phones start the review muted (or not at all) when the play didn't come from a tap inside YouTube: a big button to fix it */
+    snd.onclick = function (e) { e.stopPropagation(); tries++; try { p.unMute(); p.setVolume(100); p.playVideo(); } catch (x) {} snd.hidden = true; t0 = now(); };
     function mmss(x) { x = Math.floor(x); return Math.floor(x / 60) + ":" + ("0" + x % 60).slice(-2); }
     function paint() {
       if (!WB || paid) return;
@@ -340,7 +350,10 @@
     var tk = sI(function () {
       if (!p || !p.getPlayerState || closed) return;
       var t = +p.getCurrentTime() || 0;
-      got += countStep(p.getPlayerState(), last, t, !D.hidden); last = t;
+      var st = p.getPlayerState(), m = false; try { m = p.isMuted(); } catch (x) {}
+      got += countStep(st, last, t, !D.hidden); last = t;
+      snd.hidden = !(st === 1 ? m : st !== 2 && st !== 3 && !got && now() - t0 > 3500);
+      if (!snd.hidden && tries) snd.innerHTML = "&#9654; " + esc(T("Tap the video to play it with sound"));
       if (WB && !paid && got >= need) unlock(); else paint();
     }, 500);
     function close() { if (closed) return; closed = true; cI(tk); try { p && p.destroy && p.destroy(); } catch (e) {} box.remove(); onClose && onClose(); }
@@ -349,7 +362,8 @@
     loadYT().then(function (YT) {
       if (closed) return;
       p = new YT.Player(box.querySelector(".ht-ytf>div"), { videoId: VID, playerVars: { playsinline: 1, rel: 0, autoplay: 1 },
-        events: { onReady: function (e) { try { e.target.playVideo(); } catch (x) {} } } });
+        events: { onReady: function (e) { try { e.target.unMute(); e.target.setVolume(100); e.target.playVideo(); } catch (x) {} },
+          onStateChange: function (e) { if (e.data === 1) try { if (e.target.isMuted()) { e.target.unMute(); e.target.setVolume(100); } } catch (x) {} } } });
     }, function () {   // no YouTube player: plain link, no points (nothing can count the minute)
       if (closed) return;
       box.querySelector(".ht-ytf").outerHTML = '<a class="ht-watch" target="_blank" rel="noopener" href="' + esc(URL_) + '">&#9654; ' + esc(T("Watch on YouTube")) + '</a>';

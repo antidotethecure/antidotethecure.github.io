@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-13T23:00:10-08:00",
-  "week": "2026-12-07",
+  "updated": "2026-12-20T23:00:10-08:00",
+  "week": "2026-12-14",
   "closes": "Sunday 11:00 PM (Los Angeles)",
   "games": {
     "melody": {
@@ -8,14 +8,21 @@
       "gameName": "Melody Flight",
       "restaurant": "Melody Bar & Grill",
       "slug": "melody-lax",
-      "week": "2026-12-07",
+      "week": "2026-12-14",
       "top3": [
+        {
+          "name": "Jordan",
+          "ig": "",
+          "score": 16806,
+          "rank": 1,
+          "prize": "Half off your meal"
+        },
         {
           "name": "Anthony",
           "ig": "",
-          "score": 5630,
-          "rank": 1,
-          "prize": "Half off your meal"
+          "score": 6387,
+          "rank": 2,
+          "prize": "Free signature item"
         }
       ],
       "prize": {
@@ -28,7 +35,7 @@
       "gameName": "Melody Survival (seconds survived)",
       "restaurant": "Melody Bar & Grill",
       "slug": "melody-lax",
-      "week": "2026-12-07",
+      "week": "2026-12-14",
       "top3": [],
       "prize": {
         "first": "Half off your meal",
@@ -40,7 +47,7 @@
       "gameName": "Ride the Nalu",
       "restaurant": "Nalu Vida",
       "slug": "nalu-vida",
-      "week": "2026-12-07",
+      "week": "2026-12-14",
       "top3": [],
       "prize": {
         "first": "Half off your meal",
@@ -52,7 +59,7 @@
       "gameName": "Storm Run",
       "restaurant": "StormBurger",
       "slug": "storm-burger",
-      "week": "2026-12-07",
+      "week": "2026-12-14",
       "top3": [],
       "prize": {
         "first": "Half off your meal",
@@ -64,7 +71,7 @@
       "gameName": "Order Up!",
       "restaurant": "Gritz N Wafflez",
       "slug": "gritz-n-wafflez",
-      "week": "2026-12-07",
+      "week": "2026-12-14",
       "top3": [],
       "prize": {
         "first": "Half off your meal",
@@ -76,7 +83,7 @@
       "gameName": "Loco Match",
       "restaurant": "Churrito Loco",
       "slug": "churrito-loco",
-      "week": "2026-12-07",
+      "week": "2026-12-14",
       "top3": [],
       "prize": {
         "first": "Half off your meal",
@@ -88,7 +95,7 @@
       "gameName": "Hibachi Catch",
       "restaurant": "Lucky Dragon Hibachi",
       "slug": "lucky-dragon",
-      "week": "2026-12-07",
+      "week": "2026-12-14",
       "top3": [],
       "prize": {
         "first": "Half off your meal",

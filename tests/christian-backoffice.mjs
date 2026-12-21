@@ -85,5 +85,20 @@ for (const [slug, file] of Object.entries(APPS)) {
   t("staff guide: has the ?print=1 handout", /print=1/.test(fs.readFileSync(path.join(ROOT, "staff/christian/index.html"), "utf8")) && hq.includes("staff/christian/?print=1"));
 }
 
+
+// 📣 $5/month texting offer: owner only, hidden once texting is on, remembers "asked" and "not now"
+{
+  const s = fs.readFileSync(path.join(ROOT, "backoffice/christian/index.html"), "utf8");
+  const box = { hidden: true, innerHTML: "" }, store = {};
+  const ctx = { ROLE: "owner", DATA: { shiftCfg: {} }, $: (id) => (id === "smsoffer" ? box : null), encodeURIComponent, Date,
+    localStorage: { getItem: (k) => store[k] || null, setItem: (k, v) => { store[k] = v; } }, setTimeout: () => {} };
+  vm.createContext(ctx);
+  vm.runInContext(s.slice(s.indexOf("var SMSK"), s.indexOf("function drawTodo(){")), ctx);
+  ctx.drawSmsOffer(); t("SMS offer: owner sees $155 total", !box.hidden && box.innerHTML.includes("$155"));
+  ctx.ROLE = "manager"; ctx.drawSmsOffer(); t("SMS offer: hidden for managers", box.hidden);
+  ctx.ROLE = "owner"; ctx.DATA.shiftCfg.sms = 1; ctx.drawSmsOffer(); t("SMS offer: hidden once texting is on", box.hidden);
+  ctx.DATA.shiftCfg.sms = 0; store.hq_sms_offer = "asked"; ctx.drawSmsOffer(); t("SMS offer: shows request sent", box.innerHTML.includes("Request sent"));
+  store.hq_sms_offer = "later:" + (Date.now() + 1e6); ctx.drawSmsOffer(); t("SMS offer: Not now hides it", box.hidden);
+}
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

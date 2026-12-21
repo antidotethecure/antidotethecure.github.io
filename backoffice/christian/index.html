@@ -127,6 +127,7 @@ tr.dev{cursor:pointer}tr.dev:hover td{background:#ffffff08}tr.dev.sel td{backgro
   <div class="seg" role="group" aria-label="Restaurant"><button data-r="all" aria-pressed="true">Both</button><button class="m" data-r="melody-bar-grill" aria-pressed="false">✈️ Melody</button><button class="n" data-r="nalu-vida" aria-pressed="false">🏄 Nalu Vida</button>
     <span style="flex:1"></span><button class="btn alt sm" id="refresh">↻ Refresh</button></div>
   <div id="hqalert" role="alert"></div>
+  <section class="card" id="smsoffer" aria-label="Add member texting" hidden></section>
   <section class="card todo" id="todo" aria-label="To-do list"></section>
   <section class="card" id="btboard" aria-label="Bartender board" hidden></section>
   <div class="tabs" role="tablist" id="tabs"></div>
@@ -226,7 +227,7 @@ $("sf").onsubmit=function(ev){ ev.preventDefault(); var e=$("suErr"), b=$("sGo")
     if(!r||!r.ok){ e.textContent=(r&&r.reason)||"Didn't send. Try again."; return; }
     $("sPw").value=""; $("sPw2").value=""; $("sf").hidden=true; $("sDone").hidden=false; $("ue").value=em; setMode(true); try{ localStorage.setItem("christian-hq-staff",em); }catch(x){} }); }); };
 $("out").onclick=function(){ if(TOKEN) api({type:"bo_logout",token:TOKEN}); signOut(""); };
-function signOut(msg){ ordersStop(); var onb=$("ordNew"); if(onb) onb.hidden=true; TOKEN=null; DATA=null; R="all"; TAB="overview"; document.querySelectorAll(".seg [data-r]").forEach(function(x){ x.hidden=false; x.setAttribute("aria-pressed",x.dataset.r==="all"?"true":"false"); }); if(window.SSAI_LISTEN) SSAI_LISTEN.stop(); $("todo").innerHTML=""; $("hqalert").innerHTML=""; try{ sessionStorage.removeItem(TKEY); }catch(e){} $("app").hidden=true; $("out").hidden=true; $("signup").hidden=true; $("login").hidden=false; $("pane").innerHTML=""; $("lerr").textContent=msg||""; }
+function signOut(msg){ ordersStop(); var onb=$("ordNew"); if(onb) onb.hidden=true; TOKEN=null; DATA=null; R="all"; TAB="overview"; document.querySelectorAll(".seg [data-r]").forEach(function(x){ x.hidden=false; x.setAttribute("aria-pressed",x.dataset.r==="all"?"true":"false"); }); if(window.SSAI_LISTEN) SSAI_LISTEN.stop(); $("todo").innerHTML=""; $("smsoffer").hidden=true; $("hqalert").innerHTML=""; try{ sessionStorage.removeItem(TKEY); }catch(e){} $("app").hidden=true; $("out").hidden=true; $("signup").hidden=true; $("login").hidden=false; $("pane").innerHTML=""; $("lerr").textContent=msg||""; }
 function load(){ loadMock(function(){ api({type:"bo_data",token:TOKEN}).then(function(r){
   stopTick(); var b=$("go"); b.disabled=false; b.textContent="Log in"; $("lerr").style.color="";
   if(!r||!r.ok){ signOut(r&&r.auth===false?"Signed out. Log in again.":(r&&r.reason)||"Couldn't load."); return; }
@@ -355,7 +356,7 @@ function blastCard(){ if(ROLE!=="owner") return ""; var one=R!=="all", N=one?bla
   return "<div class='card mf' style='margin:10px 0'><h2 style='margin:0 0 4px'>📣 Text your members</h2>"+
     (one?"<p class='note' style='margin:0'>Goes to the <b>"+n(N)+"</b> "+nm+" member"+(N===1?"":"s")+" who said yes to texts in the app (of "+n(F().mem.length)+" on the list). It starts with “"+nm+":” and ends with “Reply STOP to opt out.” One mass text per restaurant per day.</p>"
         :"<p class='note' style='margin:0'>Pick Melody or Nalu Vida at the top first. A mass text goes to one restaurant's members at a time.</p>")+
-    ((DATA.shiftCfg||{}).sms?"":"<p class='note' style='margin:6px 0 0;color:var(--warn)'>⏳ Texting isn't switched on yet. It's waiting on phone-carrier approval, so nothing will send until then.</p>")+
+    ((DATA.shiftCfg||{}).sms?"":"<p class='note' style='margin:6px 0 0;color:var(--warn)'>⏳ Texting isn't switched on yet. Add it for $5/month with the 📣 box at the top. Nothing sends until the phone carriers approve it.</p>")+
     (one?"<label for='blastT'>Your message</label><textarea id='blastT' maxlength='250' rows='3' style='min-height:84px' placeholder='Example: Taco Tuesday is on. $4 classic tacos all day.'>"+esc(BLAST)+"</textarea><div class='row' style='margin-top:8px;gap:10px'><button class='btn' id='blastGo'"+(N?"":" disabled")+">📣 Send to "+n(N)+" member"+(N===1?"":"s")+"</button><span class='note' id='blastC'>"+BLAST.length+"/250</span></div><p class='note' id='blastOut' role='status' style='margin:6px 0 0'></p>":"")+"</div>"; }
 function members(){ var f=F(), q=Q.toLowerCase(), list=f.mem.filter(function(m){ return !q||(m.name+" "+m.email+" "+m.phone+" "+m.ref+" "+(m.card||"")).toLowerCase().indexOf(q)>=0; });
   list.sort(function(a,b){ var x=a[SORT.k],y=b[SORT.k]; return (x>y?1:x<y?-1:0)*SORT.d; });
@@ -709,7 +710,22 @@ function drawBT(){ var box=$("btboard"); if(!box||!DATA) return; box.hidden=MYSL
   if(last[0][2]) h+="<p class='note' style='margin:8px 0 0'>"+esc(mname(pm))+" winner: <b>"+esc(last[0][1])+"</b> ("+last[0][2]+" new"+(last[1][2]===last[0][2]?", tied with "+esc(last[1][1]):"")+")</p>";
   h+="<p class='note' style='margin:8px 0 0'>Most new members by the end of the month wins the cash bonus. Only new members with their own phone or email count, once each. Christian checks the list before paying."+(mine?"":" Each bartender's QR: "+BT.map(function(b){ return "<a href='bt/"+b[0]+".jpg?v=1' download='"+b[1]+"-QR.jpg'>"+b[1]+"</a>"; }).join(" · "))+"</p>";
   box.innerHTML=h; var cp=$("btCopy"); if(cp) cp.onclick=function(){ try{ navigator.clipboard.writeText(cp.dataset.l); cp.textContent="Copied ✓"; }catch(x){} }; }
-function drawTodo(){ var box=$("todo"); if(!box||!DATA) return; box.hidden=!can("todo"); if(box.hidden){ box.innerHTML=""; return; } var L=allTodos(), shown=TODO_MORE?L:L.slice(0,3);
+// 📣 texting add-on offer, owner only, shown at the top until texting is switched on
+var SMSK="hq_sms_offer";
+function drawSmsOffer(){ var b=$("smsoffer"); if(!b) return; var st=""; try{ st=localStorage.getItem(SMSK)||""; }catch(e){}
+  var snooze=/^later:/.test(st)&&Date.now()<+st.slice(6);
+  b.hidden=!DATA||ROLE!=="owner"||!!(DATA.shiftCfg||{}).sms||snooze; if(b.hidden){ b.innerHTML=""; return; }
+  var msg="Hi Antidote, it's Christian. Yes, add member texting to Melody for $5/month ($155/month total).";
+  b.innerHTML="<h2 style='margin:0 0 6px'>📣 Text your members every week</h2>"+
+    (st==="asked"?"<p style='margin:0'>✅ <b>Request sent.</b> Antidote is setting up your texting. Phone-carrier approval takes a few days to 2 weeks. The 📣 button in Members starts working when it's approved.</p>":
+    "<p style='margin:0 0 6px'>Add member texting for <b>$5/month</b>. Your monthly goes from <b>$150</b> to <b>$155</b>.</p>"+
+    "<p class='note' style='margin:0 0 4px'>Antidote sets it all up for you: your own texting number, the phone-carrier approval, and the 📣 Text your members button in Members. You just type the message and send.</p>"+
+    "<p class='note' style='margin:0 0 10px'>Only members who said yes to texts in the app get them, and every text ends with “Reply STOP to opt out.”</p>"+
+    "<div class='row' style='gap:10px;flex-wrap:wrap'><a class='btn' id='smsYes' href='sms:+14243094068?&body="+encodeURIComponent(msg)+"'>✅ Yes, add texting ($5/mo)</a><button class='btn alt sm' id='smsLater' type='button'>Not now</button></div>");
+  var y=$("smsYes"), l=$("smsLater");
+  if(y) y.onclick=function(){ try{ localStorage.setItem(SMSK,"asked"); }catch(e){} setTimeout(drawSmsOffer,300); };
+  if(l) l.onclick=function(){ try{ localStorage.setItem(SMSK,"later:"+(Date.now()+7*864e5)); }catch(e){} drawSmsOffer(); }; }
+function drawTodo(){ drawSmsOffer(); var box=$("todo"); if(!box||!DATA) return; box.hidden=!can("todo"); if(box.hidden){ box.innerHTML=""; return; } var L=allTodos(), shown=TODO_MORE?L:L.slice(0,3);
   var h="<h2>✅ To-do <span class='badge"+(L.length?"":" z")+"' aria-label='"+L.length+" open'>"+L.length+"</span><span style='flex:1'></span><button class='btn alt sm big' id='tdAdd'>＋ Add</button></h2>";
   h+=L.length?shown.map(function(t,i){ return "<div class='ti'><button class='go' data-tgo='"+i+"'><span class='dot p"+t.pri+"' aria-hidden='true'></span><span><b>"+esc(t.text)+"</b><small>"+esc(t.sub||"")+(t.go?" · tap to open "+esc(TABNAME[t.go]||t.go):"")+"</small></span></button><button class='dn' data-tdone='"+i+"' aria-label='Mark done: "+esc(t.text)+"'>✓ Done</button></div>"; }).join("")
     :"<p style='margin:10px 0 0;font-size:16px'>🎉 <b>All caught up.</b> Nothing needs you right now.</p>";

@@ -1485,7 +1485,7 @@
       }
     });
     document.body.appendChild(ov); html.style.overflow = "hidden"; earnEl = ov; document.addEventListener("keydown", key);
-    if (focus === "review") { var rb = ov.querySelector('[data-e="review"]'); if (rb) setTimeout(function () { rb.click(); }, 60); }
+    if (focus) { var rb = ov.querySelector('[data-e="' + focus + '"]'); if (rb) setTimeout(function () { rb.click(); }, 60); }   // "review", "bday", …
     return true;
   }
   window.SSAI_EARN_MENU = openEarn;

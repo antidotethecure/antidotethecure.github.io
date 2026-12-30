@@ -104,28 +104,86 @@
       if (p < 1) requestAnimationFrame(step); else { box.remove(); planeBusy = 0; window.__mplaneActive = false; }
     })(t0);
   }
+  /* TABS, NOT ONE LONG SCROLL (Christian, 2026-12-30: guests got lost scrolling). Only the chosen section shows; Home has
+     the logo, a grid of big buttons for every section, the L.A. Times clip and Visit Melody. Links and scrollIntoView calls
+     that point inside a hidden tab (e.g. "Join" → #crm-join) open that tab first, so nothing in the other scripts changes. */
+  var secs = $$(".msec[data-tab]"), home = $("#sec-home");
+  if (home) { ["#press", "#visit", ".wrap > .info"].forEach(function (q) { var n = $(q); if (n) home.appendChild(n); }); }
+  var TILE = { members: "Your card, points & every way to earn", games: "Fly the Melody approach, win prizes", menu: "Food & drinks with photos",
+    referral: "Invite a friend, both get points", sports: "Today's games on the TVs", trivia: "Trivia & table games",
+    landed: "Just flew into LAX? Tap here", insta: "Melody on Instagram" };
+  var mh = $("#mhome");
+  if (mh) mh.innerHTML = '<div class="mh-grid">' + tabs.filter(function (a) { return a.getAttribute("data-tab") !== "home"; }).map(function (a) {
+    var k = a.getAttribute("data-tab"), t = a.textContent.trim(), sp = t.indexOf(" ");
+    return '<a class="mh-tile" href="' + a.getAttribute("href") + '" data-go="' + k + '"><i aria-hidden="true">' + esc(t.slice(0, sp)) + '</i><b>' + esc(t.slice(sp + 1)) + '</b><small>' + esc(TILE[k] || "") + '</small></a>';
+  }).join("") + '</div>';
+  css.textContent += ".mtabbed .msec:not(.act){display:none}.mtabbed .msec.act{animation:mtin .25s ease-out}@keyframes mtin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}" +
+    ".mh-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}" +
+    ".mh-tile{display:flex;flex-direction:column;gap:4px;min-height:104px;padding:14px 12px;border-radius:18px;border:1px solid var(--edge);background:linear-gradient(160deg,#1b2440,var(--panel) 65%);color:var(--ink);text-decoration:none;box-shadow:0 8px 22px #0005;transition:transform .15s}" +
+    ".mh-tile:active{transform:scale(.97)}.mh-tile:focus-visible{outline:2px solid var(--gold2)}.mh-tile i{font-style:normal;font-size:28px;line-height:1}.mh-tile b{font:900 18px/1.1 var(--display);color:var(--cream)}.mh-tile small{font:600 12.5px/1.3 var(--body);color:var(--dim)}" +
+    ".mh-tile[data-go=members]{grid-column:1/-1;border-color:var(--gold);background:linear-gradient(120deg,#3a2c08,var(--panel) 70%)}" +
+    "@media (prefers-reduced-motion:reduce){.mtabbed .msec.act{animation:none}.mh-tile{transition:none}}";
+  function secOf(el) { return el && el.closest ? el.closest(".msec[data-tab]") : null; }
+  function show(k, first) {
+    var t = $('.msec[data-tab="' + k + '"]'); if (!t) return false;
+    document.documentElement.classList.add("mtabbed");
+    secs.forEach(function (s) { s.classList.toggle("act", s === t); });
+    setActive(k, true);
+    if (!first) try { history.replaceState(null, "", "#" + t.id); } catch (e) {}   // not on open: #card / #games/… deep links are read by later scripts
+    try { window.dispatchEvent(new Event("resize")); } catch (e) {}   // the game / carousels measure themselves when shown
+    return true;
+  }
   function goTo(k) {
-    var target = k === "trivia" ? $("#sec-trivia") : $('.msec[data-tab="' + k + '"]');
-    if (!target) return;
-    var top = target.getBoundingClientRect().top + scrollY - navH() - 6;
-    setActive(k, true); lock = Date.now() + (REDUCE ? 200 : 1100);
-    planeFly();
-    try { window.scrollTo({ top: top, behavior: REDUCE ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, top); }
+    var same = k === cur;
+    if (!show(k)) return;
+    if (!same) planeFly();
+    window.scrollTo(0, 0);
   }
   tabs.forEach(function (a) { a.addEventListener("click", function (ev) { ev.preventDefault(); goTo(a.getAttribute("data-tab")); }); });
+  if (mh) mh.addEventListener("click", function (ev) { var a = ev.target.closest("[data-go]"); if (a) { ev.preventDefault(); goTo(a.getAttribute("data-go")); } });
   window.MelodyNav = { go: goTo };
-  // active tab follows the scroll: the topmost section crossing the band just under the tab bar wins
-  var secs = $$(".msec[data-tab]"), vis = {};
-  if (secs.length && "IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (ents) {
-      ents.forEach(function (en) { vis[en.target.getAttribute("data-tab")] = en.isIntersecting; });
-      if (Date.now() < lock) return;
-      var k = secs.map(function (s) { return s.getAttribute("data-tab"); }).filter(function (t) { return vis[t]; })[0];
-      if (k) setActive(k, true);
-    }, { rootMargin: "-" + Math.round(navH() + 8) + "px 0px -58% 0px", threshold: 0 });
-    secs.forEach(function (s) { io.observe(s); });
-  }
-  if (tabs[0]) setActive(tabs[0].getAttribute("data-tab"), false);
+  // in-page links (#crm-join, #points, #cat-…) open their tab before the browser jumps
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (!a || a.closest("#mtabs,#mhome")) return;
+    var id = a.getAttribute("href").slice(1), s = id && secOf(document.getElementById(id));
+    if (s && !s.classList.contains("act")) show(s.getAttribute("data-tab"));
+  }, true);
+  var siv = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function () { var s = secOf(this); if (s && !s.classList.contains("act")) show(s.getAttribute("data-tab")); return siv.apply(this, arguments); };
+  // start on the tab the link points at (#sec-menu, #crm-join, #games/…), else Home
+  (function () {
+    var h = location.hash.slice(1), s = /^games\//.test(h) ? $("#sec-trivia") : secOf(h && document.getElementById(h));
+    show(s ? s.getAttribute("data-tab") : "home", true);
+  })();
+  // Rewards tab: every way to earn, in one short list (numbers come from SSAI_REWARDS, the same config the points use)
+  (function () {
+    var host = $("#earnhost"), R = window.SSAI_REWARDS; if (!host || !R) return;
+    var L = R.locationBonus || {}, G = R.game || {}, S = R.stamps || {}, rows = [];
+    function r(ic, t, p, sub, act) { rows.push('<' + (act ? 'button type="button" data-earn="' + act + '"' : 'div') + ' class="ew-r"><i aria-hidden="true">' + ic + '</i><span><b>' + t + '</b><small>' + sub + '</small></span><em>' + p + '</em></' + (act ? 'button' : 'div') + '>'); }
+    if (R.join) r("👋", "Join free", "+" + R.join, "Once, when you sign up.");
+    if (R.perDollar) r("🧾", "Every visit", R.perDollar + " / $1", "After you pay, tap Add my visit and snap your receipt.");
+    if (L.on && L.pts) r("📍", "Turn on location", "+" + L.pts, "Allow location (GPS) and notifications, then open the app on " + (L.minDays || 3) + " different days over at least " + (L.spanDays || 7) + " days. Once.", "loc");
+    if (G.dailyCap) r("✈️", "Play the game", "up to " + G.dailyCap + "/day", "1 point per " + (G.perScore || 100) + " score. Weekly high-score prize too.", "game");
+    if (R.referralJoin || R.referral) r("🤝", "Refer a friend", "+" + ((+R.referralJoin || 0) + (+R.referral || 0)), "+" + (R.referralJoin || 0) + " when they join, +" + (R.referral || 0) + " when they first use it.", "ref");
+    if (R.birthday) r("🎂", "Your birthday", "+" + R.birthday, "Once a year, on your birthday.");
+    if (R.review && R.review.pts) r("⭐", "Tell us how we did", "+" + R.review.pts, "Any star rating earns the same. Once.");
+    if (R.watch && R.watch.pts) r("📺", "Watch Antidote's food review", "+" + R.watch.pts, "Watch " + Math.round((R.watch.secs || 60) / 60) + " minute of it in the app. Once.");
+    if (S.on && S.need) r("🎟️", "Stamp card", S.need + " stamps", "One stamp per visit of $" + (S.minSpend || 20) + "+. " + S.need + " stamps = " + esc(S.reward || "a reward") + ".");
+    host.innerHTML = '<div class="ew"><h3>💰 Ways to earn points</h3>' + rows.join("") +
+      (R.dailyCap ? '<p class="ew-f">Up to ' + R.dailyCap + ' points a day from visits and bonuses (the game, join, birthday and referrals are extra).</p>' : '') +
+      '<button type="button" class="ew-all" data-earn="all">See every way to earn ›</button></div>';
+    css.textContent += ".ew{margin:16px 0 4px;padding:14px;border-radius:18px;border:1px solid var(--edge);background:var(--panel)}.ew h3{margin:0 0 8px;font:900 20px var(--display);color:var(--cream)}" +
+      ".ew-r{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid #27324d88}button.ew-r{cursor:pointer}button.ew-r:focus-visible{outline:2px solid var(--gold2)}" +
+      ".ew-r i{font-style:normal;font-size:22px;width:30px;text-align:center}.ew-r span{flex:1;min-width:0}.ew-r b{display:block;font:800 15px var(--body);color:var(--ink)}.ew-r small{display:block;font:600 12.5px/1.35 var(--body);color:var(--dim)}" +
+      ".ew-r em{font-style:normal;flex:none;font:400 17px var(--punch);color:var(--gold2);white-space:nowrap}button.ew-r em::after{content:' ›';color:var(--dim)}" +
+      ".ew-f{margin:10px 0 0;font:600 12px var(--body);color:var(--dim)}.ew-all{margin-top:10px;width:100%;border:1px solid var(--gold);background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1405;border-radius:12px;padding:12px;font:800 15px var(--body);cursor:pointer}";
+    host.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-earn]"); if (!b) return; var a = b.getAttribute("data-earn");
+      if (a === "all") { if (window.SSAI_EARN_MENU) SSAI_EARN_MENU(); return; }
+      if (a === "game" || a === "ref") return goTo(a === "game" ? "games" : "referral");
+      if (a === "loc") { var c = $("#lbhost").firstElementChild || $("#lbhost"); c.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "center" }); }
+    });
+  })();
   // show that the tab bar swipes: fade the right edge until the end is reached, nudge it once on open,
   // and hide the "Swipe the tabs" hint after the first swipe or tap
   if (row) {

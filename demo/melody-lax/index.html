@@ -324,6 +324,11 @@ body .gm-mbtn.mute{background:rgba(14,17,30,.86);border-color:rgba(255,255,255,.
 /* flyover */
 #fly{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:30;overflow:hidden}
 #fly img{position:absolute;width:min(560px,120vw);height:auto;filter:drop-shadow(0 18px 18px #0006);will-change:transform}
+#tow .nyb{position:relative;display:block;flex:none;transform-origin:0 50%;animation:flut 1.1s ease-in-out infinite}#tow.rt .nyb{transform-origin:100% 50%}
+#tow .nyb .flag{background:linear-gradient(180deg,#2a1440,#12061f);border-color:#f5c451;color:#fff2fb;text-shadow:0 0 6px #ff4fd8}
+#tow .nyb .flag b{color:#ffd76a;text-shadow:0 0 6px #ffb300,0 0 14px #ff8a00;font-size:20px}
+.nysp{position:fixed;width:5px;height:5px;margin:-2px 0 0 -2px;border-radius:50%;pointer-events:none;z-index:31;box-shadow:0 0 6px 2px currentColor;animation:nysp .95s ease-out forwards}
+@keyframes nysp{from{opacity:1;transform:translate(0,0) scale(1.2)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
 #tow{position:fixed;left:0;top:0;z-index:31;display:flex;align-items:flex-start;will-change:transform;pointer-events:none}
 #tow.rt{flex-direction:row-reverse}
 #tow .rope{width:38px;height:2px;margin-top:22px;background:linear-gradient(90deg,#efe4c9cc,#efe4c977);flex:none}
@@ -358,7 +363,7 @@ a.btn[href="#seat"],h2#seat,h2#seat+p.sub,h2#seat+p.sub+.seat,#obar,#sheet,.add,
 <div class="wrap">
 
 <nav id="mtabs" aria-label="Sections"><div class="mt-row">
-  <a href="#sec-home" data-tab="home"><img src="img/tabs/home.webp" alt="" width="26" height="26">Home</a><a href="#sec-members" data-tab="members"><img src="img/tabs/rewards.webp" alt="" width="26" height="26">Rewards</a><a href="#sec-games" data-tab="games"><img src="img/tabs/game.webp" alt="" width="26" height="26">Game</a><a href="#sec-menu" data-tab="menu"><img src="img/tabs/menu.webp" alt="" width="26" height="26">Menu</a><a href="#sec-referral" data-tab="referral"><img src="img/tabs/referral.webp" alt="" width="26" height="26">Referral</a><a href="#sec-sports" data-tab="sports"><img src="img/tabs/sports.webp" alt="" width="26" height="26">Sports</a><a href="#sec-trivia" data-tab="trivia"><img src="img/tabs/trivia.webp" alt="" width="26" height="26">Trivia</a><a href="#sec-landed" data-tab="landed"><img src="img/tabs/landed.webp" alt="" width="26" height="26">Just Landed</a><a href="#sec-insta" data-tab="insta"><img src="img/tabs/insta.webp" alt="" width="26" height="26">Instagram</a><a href="#sec-settings" data-tab="settings"><img src="img/tabs/settings.webp" alt="" width="26" height="26">Settings</a>
+  <a href="#sec-home" data-tab="home"><img src="img/tabs/home.webp?v=2" alt="" width="26" height="26">Home</a><a href="#sec-members" data-tab="members"><img src="img/tabs/rewards.webp?v=2" alt="" width="26" height="26">Rewards</a><a href="#sec-games" data-tab="games"><img src="img/tabs/game.webp?v=2" alt="" width="26" height="26">Game</a><a href="#sec-menu" data-tab="menu"><img src="img/tabs/menu.webp?v=2" alt="" width="26" height="26">Menu</a><a href="#sec-referral" data-tab="referral"><img src="img/tabs/referral.webp?v=2" alt="" width="26" height="26">Referral</a><a href="#sec-sports" data-tab="sports"><img src="img/tabs/sports.webp?v=2" alt="" width="26" height="26">Sports</a><a href="#sec-trivia" data-tab="trivia"><img src="img/tabs/trivia.webp?v=2" alt="" width="26" height="26">Trivia</a><a href="#sec-landed" data-tab="landed"><img src="img/tabs/landed.webp?v=2" alt="" width="26" height="26">Just Landed</a><a href="#sec-insta" data-tab="insta"><img src="img/tabs/insta.webp?v=2" alt="" width="26" height="26">Instagram</a><a href="#sec-settings" data-tab="settings"><img src="img/tabs/settings.webp?v=2" alt="" width="26" height="26">Settings</a>
 </div><div class="mt-hint" aria-hidden="true">Swipe the tabs or tap one to open it ›</div></nav>
 
 <div class="msec" id="sec-home" data-tab="home">
@@ -683,23 +688,36 @@ function flyover(promo){
   var tow=null, tw=0, extra=0, dur=5200;
   if(promo){ // banner rides behind the tail; slower pass so it can be read and tapped
     tow=document.createElement("div"); tow.id="tow"; tow.className=(dir>0?"rt":"")+(promo==="lat"?" lat":"");
+    if(promo==="ny") tow.innerHTML='<i class="rope"></i><span class="nyb"><span class="flag">🎆 HAPPY NEW YEAR<b>'+NYY+' ✨</b></span></span>';
     if(promo==="lat") tow.innerHTML='<i class="rope"></i><a href="#press" aria-label="Melody was featured in the Los Angeles Times: see the story"><span class="flag">★ As seen in the<b>LOS ANGELES TIMES →</b></span></a>';
     document.body.appendChild(tow); tw=tow.offsetWidth; extra=tw+40; dur=10500;
   }
-  var t0=performance.now(), th=w*320/900;
+  var t0=performance.now(), th=w*320/900, lastSpk=0, lastBoom=0;
   (function step(now){ var p=Math.min(1,(now-t0)/dur), e=p, run=vw+w*1.4+extra, x=dir>0?-w-extra+run*e:vw+w*0.4-run*e, s=0.72+0.38*p, y=y0+vh*0.05*p;
     im.style.transform="translate("+x+"px,"+y+"px) scale("+(dir>0?-s:s)+","+s+") rotate(-3deg)";
     sh.style.transform="translate("+(x+w*0.12)+"px,"+(y+vh*0.55)+"px) scale("+s+")"; sh.style.opacity=(0.5*Math.sin(p*Math.PI)).toFixed(2);
     if(tow){ // tail cone sits ~47% of the width right of centre in the (left-facing) art, a little below centre
       var tx=x+w/2+(dir>0?-1:1)*w*0.47*s, ty=y+th/2+th*0.1*s-22;
-      tow.style.transform="translate("+(dir>0?tx-tw:tx)+"px,"+ty+"px)"; }
+      tow.style.transform="translate("+(dir>0?tx-tw:tx)+"px,"+ty+"px)";
+      if(promo==="ny"&&now-lastSpk>70){ lastSpk=now; nySpark(dir>0?tx-tw-6:tx+tw+6, ty+18, now-lastBoom>850?(lastBoom=now,1):0); } }
     if(p<1) requestAnimationFrame(step); else { im.remove(); sh.remove(); if(tow) tow.remove(); flying=0; try{ dispatchEvent(new CustomEvent("ssai-flyover-done",{detail:{dir:dir}})); }catch(e){} } })(t0);
   return true;
 }
+/* NEW YEAR (Antidote, 2026-12-30): Dec 30 – Jan 4 (LA dates) every regular pass tows a "HAPPY NEW YEAR <year>" banner with
+   fireworks trailing behind it. Skipped when the guest turned the holiday theme off. */
+var NYY=String(new Date().getMonth()===11?new Date().getFullYear()+1:new Date().getFullYear());
+function nyOn(){ var d=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",month:"2-digit",day:"2-digit"}).format(new Date()).replace("/","-");
+  var off=window.SSAISeason&&SSAISeason.status&&SSAISeason.status.blocked==="off"; return !off&&(d>="12-30"||d<="01-04"); }
+function nySpark(x,y,boom){ var box=$("fly"), col=["#ffd76a","#fff3c4","#ff6fd8","#7fd8ff","#e9edf2"], n=boom?14:2;
+  for(var i=0;i<n;i++){ var d=document.createElement("i"), a=boom?i/n*6.283:Math.random()*6.283, r=boom?40+Math.random()*30:8+Math.random()*14;
+    d.className="nysp"; d.style.left=x+"px"; d.style.top=y+"px"; d.style.color=d.style.background=col[(Math.random()*col.length)|0];
+    d.style.setProperty("--dx",(Math.cos(a)*r).toFixed(1)+"px"); d.style.setProperty("--dy",(Math.sin(a)*r+(boom?10:16)).toFixed(1)+"px");
+    box.appendChild(d); setTimeout(function(e){ return function(){ e.remove(); }; }(d),1000); } }
+function flyReg(){ return flyover(nyOn()?"ny":0); }
 /* first pass of each visit tows the LA Times banner (once per session), then the regular flyovers */
 var latDone=0; try{ latDone=+sessionStorage.getItem("melodyLATow")||0; }catch(e){}
-setTimeout(function first(){ if(latDone){ flyover(); return; } if(flyover("lat")){ try{ sessionStorage.setItem("melodyLATow",1); }catch(e){} } else setTimeout(first,1500); },4000);
-setInterval(flyover,20000);
+setTimeout(function first(){ if(latDone){ flyReg(); return; } if(flyover("lat")){ try{ sessionStorage.setItem("melodyLATow",1); }catch(e){} } else setTimeout(first,1500); },4000);
+setInterval(flyReg,20000);
 document.addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest('#tow.lat a'); if(!a) return; e.preventDefault(); var pr=$("press"); pr.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"}); pr.classList.remove("in"); void pr.offsetWidth; pr.classList.add("in"); });
 (function(){ var pr=$("press"); if(!pr||!("IntersectionObserver" in window)) return; var io=new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ pr.classList.add("in"); io.disconnect(); } }); },{threshold:.3}); io.observe(pr); })();
 

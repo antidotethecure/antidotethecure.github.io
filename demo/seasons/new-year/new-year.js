@@ -78,6 +78,61 @@
     return out;
   }
 
+
+  /* ---------------- neon sign: "Happy New Year" + the year in marquee light bulbs drops in on a wire, swings, flies back up.
+     A full-width gold confetti shower falls with it. Shown ~1.5 s after the app opens and again after idle (at most every
+     45 s). DOM, pointer-events:none, hidden whenever the theme layer is hidden (games, overlays, theme turned off). ---------------- */
+  var DIG = { "0": ["01110","10001","10011","10101","11001","10001","01110"], "1": ["00100","01100","00100","00100","00100","00100","01110"],
+    "2": ["01110","10001","00001","00010","00100","01000","11111"], "3": ["11110","00001","00001","01110","00001","00001","11110"],
+    "4": ["00010","00110","01010","10010","11111","00010","00010"], "5": ["11111","10000","11110","00001","00001","10001","01110"],
+    "6": ["00110","01000","10000","11110","10001","10001","01110"], "7": ["11111","00001","00010","00100","01000","01000","01000"],
+    "8": ["01110","10001","10001","01110","10001","10001","01110"], "9": ["01110","10001","10001","01111","00001","00010","01100"] };
+  function neonSign(ctx) {
+    var st = document.createElement("style");
+    st.textContent = ".ny-sign{position:fixed;left:50%;top:0;z-index:36;width:min(84vw,330px);margin-left:calc(min(84vw,330px)/-2);pointer-events:none;transform:translateY(-130%);transform-origin:50% 0}" +
+      ".ny-sign.drop{animation:ny-drop 1.1s cubic-bezier(.3,1.5,.5,1) forwards,ny-swing 2.6s ease-in-out 1.1s infinite}.ny-sign.up{animation:ny-up .8s ease-in forwards}" +
+      "@keyframes ny-drop{0%{transform:translateY(-130%)}100%{transform:translateY(64px)}}@keyframes ny-swing{0%,100%{transform:translateY(64px) rotate(-2.2deg)}50%{transform:translateY(64px) rotate(2.2deg)}}" +
+      "@keyframes ny-up{0%{transform:translateY(64px)}100%{transform:translateY(-140%)}}" +
+      ".ny-sign .w{position:absolute;top:-400px;width:2px;height:400px;background:linear-gradient(#c9a44c00,#c9a44c)}.ny-sign .w.l{left:18%}.ny-sign .w.r{right:18%}" +
+      ".ny-sign .bd{position:relative;padding:10px 12px 12px;border-radius:16px;background:radial-gradient(120% 90% at 50% 0,#2a1440,#10061c 70%);border:2px solid #f5c451;box-shadow:0 0 0 3px #10061c,0 0 22px #f5c45188,0 14px 30px #000a;text-align:center}" +
+      ".ny-sign .hny{font:italic 700 clamp(24px,8vw,34px)/1.05 'Snell Roundhand','Brush Script MT','Segoe Script',cursive;color:#fff2fb;text-shadow:0 0 4px #fff,0 0 10px #ff4fd8,0 0 20px #ff4fd8,0 0 38px #ff2fb0;animation:ny-flick 3.2s infinite}" +
+      "@keyframes ny-flick{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.55}}" +
+      ".ny-sign .yr{display:flex;justify-content:center;gap:clamp(6px,2.4vw,12px);margin-top:8px}.ny-sign .dg{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(2px,.8vw,4px)}" +
+      ".ny-sign .dg i{width:clamp(6px,2.1vw,10px);height:clamp(6px,2.1vw,10px);border-radius:50%;background:#ffffff0a}" +
+      ".ny-sign .dg i.on{background:radial-gradient(circle at 35% 35%,#fffbe6,#ffd76a 45%,#e0a020);box-shadow:0 0 6px 2px #ffcf5acc,0 0 14px #ffb30088;animation:ny-bulb 1.4s ease-in-out infinite}" +
+      "@keyframes ny-bulb{50%{filter:brightness(.55)}}" +
+      ".ny-cf{position:fixed;inset:0;z-index:35;pointer-events:none;overflow:hidden}.ny-cf i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:ny-fall linear forwards}" +
+      "@keyframes ny-fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}" +
+      "@media (prefers-reduced-motion:reduce){.ny-sign.drop{animation:none;transform:translateY(64px)}.ny-sign.up{animation:none;opacity:0}.ny-sign .hny,.ny-sign .dg i.on{animation:none}}";
+    document.head.appendChild(st);
+    var el = document.createElement("div"); el.className = "ny-sign"; el.setAttribute("aria-hidden", "true");
+    el.innerHTML = '<i class="w l"></i><i class="w r"></i><div class="bd"><div class="hny">Happy New Year</div><div class="yr">' + YEAR.split("").map(function (ch, k) {
+      var g = DIG[ch] || DIG["0"], h = "";
+      g.forEach(function (row, y) { for (var x = 0; x < 5; x++) h += '<i' + (row[x] === "1" ? ' class="on" style="animation-delay:' + (-((x + y + k * 3) % 7) * 0.2).toFixed(1) + 's"' : '') + '></i>'; });
+      return '<span class="dg">' + h + '</span>';
+    }).join("") + '</div></div>';
+    document.body.appendChild(el);
+    var hidden = false, busy = false, last = 0, t1 = 0;
+    function confetti() {
+      if (ctx.reduced) return;
+      var box = document.createElement("div"), h = "", col = ["#f5c451", "#ffe9a8", "#e9edf2", "#ff6fd8", "#7fd8ff", "#d9a233"];
+      for (var i = 0; i < (ctx.lowEnd ? 36 : 70); i++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;background:' + col[i % col.length] + ';--dx:' + ((Math.random() - 0.5) * 120).toFixed(0) + 'px;--r:' + (360 + Math.random() * 720).toFixed(0) + 'deg;animation-duration:' + (3.2 + Math.random() * 2.6).toFixed(2) + 's;animation-delay:' + (Math.random() * 1.4).toFixed(2) + 's;' + (i % 3 ? '' : 'width:6px;height:6px;border-radius:50%;') + '"></i>';
+      box.className = "ny-cf"; box.innerHTML = h; document.body.appendChild(box); setTimeout(function () { box.remove(); }, 8000);
+    }
+    function play() {
+      if (hidden || busy || Date.now() - last < 45000) return;
+      busy = true; last = Date.now();
+      el.classList.remove("up"); void el.offsetWidth; el.classList.add("drop"); confetti();
+      t1 = setTimeout(function () { el.classList.remove("drop"); el.classList.add("up"); setTimeout(function () { busy = false; }, 900); }, 8000);
+    }
+    function setHidden(h) { hidden = h; el.style.display = h ? "none" : ""; if (h) { clearTimeout(t1); el.classList.remove("drop", "up"); busy = false; } }
+    ctx.on("block", function (b) { setHidden(!!b); });
+    ctx.on("idle", function () { setTimeout(play, 1200); });   // after the sparks spell the year
+    setTimeout(play, 1500);
+    S.__nySign = function () { last = 0; busy = false; play(); };   // tests/checklist only
+    return { setVisible: function (v) { setHidden(!v); } };
+  }
+
   function setup(ctx) {
     var THREE = ctx.THREE, sz = ctx.size();
     var renderer = new THREE.WebGLRenderer({ canvas: ctx.canvas, alpha: true, antialias: sz.dpr < 1.5, powerPreference: "low-power", premultipliedAlpha: true });
@@ -304,6 +359,7 @@
       ctx.audio = saved;
       for (i = 0; i < 12; i++) stepSparks(0.04, 0);
     }
+    neonSign(ctx);
     S.__dbg = { sparks: P, rockets: rockets, flutes: flutes, confetti: C, streamers: streamers, launch: launch, spellYear: spellYear, scene: scene, renderer: renderer };   // tests/checklist only
     return { frame: frame, resize: resize, dispose: dispose, static: ctx.reduced };
   }
@@ -327,7 +383,8 @@
     }
     d.innerHTML = h;
     document.body.appendChild(d);
-    return { setVisible: function (v) { d.style.display = v ? "" : "none"; } };
+    var ns = neonSign(ctx);
+    return { setVisible: function (v) { d.style.display = v ? "" : "none"; ns.setVisible(v); } };
   }
 
   S.define({ id: "new-year", label: "New Year", icon: "🎆", three: true, shake: true, setup: setup, fallback: fallback });

@@ -22,6 +22,7 @@ demo/seasons/
   thanksgiving/     thanksgiving.js  (3D roast turkey, glazed ham, pumpkin pie + autumn leaves, all procedural)
   christmas/        christmas.js     (3D snow-dusted trees with lights, coloured jingle bells, snow; procedural)
                     santa.webp       (photoreal Santa + sleigh + reindeer fly-by, transparent, made in Higgsfield)
+  new-year/         new-year.js      (3D gold/silver fireworks, champagne flutes, foil confetti; idle spells the year; procedural)
   <next theme>/     <id>.js
 ```
 
@@ -42,6 +43,7 @@ goes first and the two are never on screen together.
 * **Easter moves every year.** Update its dates each spring (2027: Sun 03-28; 2028: Sun 04-16).
 * Thanksgiving runs the whole of November (11-01..11-30) rather than stopping the day after the holiday, so there is
   no bare gap before Christmas picks up. 2026-11-27: Antidote moved Christmas up to 11-27 ("Thanksgiving is over"); Thanksgiving now ends 11-26.
+* 2026-12-30: Antidote moved New Year up to 12-30 (runs to 01-04); Christmas ends 12-29.
 
 ## Switches
 

@@ -17,10 +17,10 @@
   css.textContent =
     "#mtabs{position:sticky;top:0;z-index:25;margin:0 -16px 0;padding:8px 16px;padding-top:max(8px,env(safe-area-inset-top));background:color-mix(in srgb,var(--sky) 86%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--edge)}#mtabs .mt-row{margin-right:84px}" +
     ".mt-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.mt-row::-webkit-scrollbar{display:none}" +
-    ".mt-row a{flex:none;padding:8px 13px;border-radius:999px;border:1px solid var(--edge);background:var(--panel);color:var(--ink);font:800 14px/1 var(--body);text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}" +
+    ".mt-row a{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 13px 5px 7px;border-radius:999px;border:1px solid var(--edge);background:var(--panel);color:var(--ink);font:800 14px/1 var(--body);text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}" +
     "#mtabs .mt-hint{margin:6px 84px 0 0;font:700 11.5px/1.2 var(--body);color:var(--dim);letter-spacing:.02em;transition:opacity .4s}#mtabs.seen .mt-hint{opacity:0;height:0;margin-top:0;overflow:hidden}" +
     "#mtabs .mt-row{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}#mtabs.end .mt-row{-webkit-mask-image:none;mask-image:none}" +
-    ".mt-row a.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1405;border-color:var(--gold)}" +
+    ".mt-row a img{width:26px;height:26px;object-fit:contain;flex:none}.mt-row a.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1405;border-color:var(--gold)}" +
     ".msec{scroll-margin-top:62px}.msec>h2:first-child{margin-top:28px}" +
     /* plane transition */
     "#mplane{position:fixed;left:0;top:0;z-index:60;pointer-events:none;will-change:transform}#mplane img{display:block;width:132px;height:auto;filter:drop-shadow(0 8px 10px #0007)}" +
@@ -111,16 +111,16 @@
   if (home) { ["#press", "#visit", ".wrap > .info"].forEach(function (q) { var n = $(q); if (n) home.appendChild(n); }); }
   var TILE = { members: "Your card, points & every way to earn", games: "Fly the Melody approach, win prizes", menu: "Food & drinks with photos",
     referral: "Invite a friend, both get points", sports: "Today's games on the TVs", trivia: "Trivia & table games",
-    landed: "Just flew into LAX? Tap here", insta: "Melody on Instagram" };
+    landed: "Just flew into LAX? Tap here", insta: "Melody on Instagram", settings: "Your info, card & sign-in" };
   var mh = $("#mhome");
   if (mh) mh.innerHTML = '<div class="mh-grid">' + tabs.filter(function (a) { return a.getAttribute("data-tab") !== "home"; }).map(function (a) {
-    var k = a.getAttribute("data-tab"), t = a.textContent.trim(), sp = t.indexOf(" ");
-    return '<a class="mh-tile" href="' + a.getAttribute("href") + '" data-go="' + k + '"><i aria-hidden="true">' + esc(t.slice(0, sp)) + '</i><b>' + esc(t.slice(sp + 1)) + '</b><small>' + esc(TILE[k] || "") + '</small></a>';
+    var k = a.getAttribute("data-tab"), im = $("img", a);
+    return '<a class="mh-tile" href="' + a.getAttribute("href") + '" data-go="' + k + '">' + (im ? '<img src="' + im.getAttribute("src") + '" alt="" width="64" height="64">' : '') + '<b>' + esc(a.textContent.trim()) + '</b><small>' + esc(TILE[k] || "") + '</small></a>';
   }).join("") + '</div>';
   css.textContent += ".mtabbed .msec:not(.act){display:none}.mtabbed .msec.act{animation:mtin .25s ease-out}@keyframes mtin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}" +
     ".mh-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}" +
     ".mh-tile{display:flex;flex-direction:column;gap:4px;min-height:104px;padding:14px 12px;border-radius:18px;border:1px solid var(--edge);background:linear-gradient(160deg,#1b2440,var(--panel) 65%);color:var(--ink);text-decoration:none;box-shadow:0 8px 22px #0005;transition:transform .15s}" +
-    ".mh-tile:active{transform:scale(.97)}.mh-tile:focus-visible{outline:2px solid var(--gold2)}.mh-tile i{font-style:normal;font-size:28px;line-height:1}.mh-tile b{font:900 18px/1.1 var(--display);color:var(--cream)}.mh-tile small{font:600 12.5px/1.3 var(--body);color:var(--dim)}" +
+    ".mh-tile:active{transform:scale(.97)}.mh-tile:focus-visible{outline:2px solid var(--gold2)}.mh-tile img{width:64px;height:64px;object-fit:contain;margin:-4px 0 2px -4px}.mh-tile b{font:900 18px/1.1 var(--display);color:var(--cream)}.mh-tile small{font:600 12.5px/1.3 var(--body);color:var(--dim)}" +
     ".mh-tile[data-go=members]{grid-column:1/-1;border-color:var(--gold);background:linear-gradient(120deg,#3a2c08,var(--panel) 70%)}" +
     "@media (prefers-reduced-motion:reduce){.mtabbed .msec.act{animation:none}.mh-tile{transition:none}}";
   function secOf(el) { return el && el.closest ? el.closest(".msec[data-tab]") : null; }
@@ -155,49 +155,108 @@
     var h = location.hash.slice(1), s = /^games\//.test(h) ? $("#sec-trivia") : secOf(h && document.getElementById(h));
     show(s ? s.getAttribute("data-tab") : "home", true);
   })();
-  // Rewards tab: every way to earn, in one short list (numbers come from SSAI_REWARDS, the same config the points use)
-  (function () {
-    var host = $("#earnhost"), R = window.SSAI_REWARDS; if (!host || !R) return;
-    var L = R.locationBonus || {}, G = R.game || {}, S = R.stamps || {}, rows = [];
-    function r(ic, t, p, sub, act) { rows.push('<' + (act ? 'button type="button" data-earn="' + act + '"' : 'div') + ' class="ew-r"><i aria-hidden="true">' + ic + '</i><span><b>' + t + '</b><small>' + sub + '</small></span><em>' + p + '</em></' + (act ? 'button' : 'div') + '>'); }
-    if (R.join) r("👋", "Join free", "+" + R.join, "Once, when you sign up.");
-    if (R.perDollar) r("🧾", "Every visit", R.perDollar + " / $1", "After you pay, tap Add my visit and snap your receipt.");
-    if (L.on && L.pts) r("📍", "Turn on location", "+" + L.pts, "Allow location (GPS) and notifications, then open the app on " + (L.minDays || 3) + " different days over at least " + (L.spanDays || 7) + " days. Once.", "loc");
+  // Rewards tab: every way to earn; each row takes you straight to it (numbers come from SSAI_REWARDS, the same config the points use)
+  var R = window.SSAI_REWARDS || {};
+  function CRM() { return window.SSAI_CRM; }
+  function me() { var c = CRM(); return c && c.member ? c.member() : null; }
+  function toJoin() { goTo("members"); setTimeout(function () { var j = $("#crm-join"); if (j) j.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" }); var f = j && $("form", j); if (f && f.elements.name) try { f.elements.name.focus({ preventScroll: true }); } catch (e) {} }, 60); }
+  function seeEl(q) { var c = typeof q === "string" ? $(q) : q; if (c) c.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "center" }); return !!c; }
+  function earnDo(a) {
+    var m = me();
+    if (a === "all") { if (window.SSAI_EARN_MENU) SSAI_EARN_MENU(); return; }
+    if (a === "game") return goTo("games");
+    if (a === "ref") return goTo("referral");
+    if (a === "loc") { goTo("members"); return seeEl($("#lbhost").firstElementChild || "#lbhost"); }
+    if (a === "stamps") { goTo("members"); return seeEl("#stampcard") || seeEl("#rwhost"); }
+    if (a === "watch") { if (window.Halftime && Halftime.watchReview) Halftime.watchReview(); return; }
+    if (!m || a === "join") return toJoin();   // everything below needs a member
+    if (a === "visit") { if (window.SSAI_INTERIM && SSAI_INTERIM.claim) SSAI_INTERIM.claim(); else seeEl("#rwhost"); return; }
+    if (a === "bday" || a === "review") { if (window.SSAI_EARN_MENU) SSAI_EARN_MENU(a); return; }
+  }
+  function drawEarn() {
+    var host = $("#earnhost"); if (!host || !R) return;
+    var m = me(), L = R.locationBonus || {}, G = R.game || {}, S = R.stamps || {}, rows = [];
+    function r(ic, t, p, sub, act, done) { rows.push('<button type="button" data-earn="' + act + '" class="ew-r' + (done ? ' done' : '') + '"><i aria-hidden="true">' + ic + '</i><span><b>' + t + '</b><small>' + sub + '</small></span><em>' + (done ? '✓' : p) + '</em></button>'); }
+    if (R.join) r("👋", m ? "Joined" : "Join free", "+" + R.join, m ? "Welcome points are in. Thanks for joining!" : "Once, when you sign up. Tap to join in 10 seconds.", "join", !!m);
+    if (R.perDollar) r("🧾", "Every visit", R.perDollar + " / $1", (m ? "You've visited " + (m.visits || 0) + " time" + ((m.visits || 0) === 1 ? "" : "s") + ". " : "") + "After you pay, tap here and snap your receipt (or type the check number).", "visit");
+    if (S.on && S.need) r("🎟️", "Stamp card", S.need + " stamps", "One stamp per visit of $" + (S.minSpend || 20) + "+. " + S.need + " stamps = " + esc(S.reward || "a reward") + ". Tap to see your stamps.", "stamps");
+    if (L.on && L.pts) r("📍", "Turn on location", "+" + L.pts, "Allow location (GPS) and notifications, then open the app on " + (L.minDays || 3) + " different days over at least " + (L.spanDays || 7) + " days. Tap to turn it on.", "loc", m && m.locBuddy);
     if (G.dailyCap) r("✈️", "Play the game", "up to " + G.dailyCap + "/day", "1 point per " + (G.perScore || 100) + " score. Weekly high-score prize too.", "game");
     if (R.referralJoin || R.referral) r("🤝", "Refer a friend", "+" + ((+R.referralJoin || 0) + (+R.referral || 0)), "+" + (R.referralJoin || 0) + " when they join, +" + (R.referral || 0) + " when they first use it.", "ref");
-    if (R.birthday) r("🎂", "Your birthday", "+" + R.birthday, "Once a year, on your birthday.");
-    if (R.review && R.review.pts) r("⭐", "Tell us how we did", "+" + R.review.pts, "Any star rating earns the same. Once.");
-    if (R.watch && R.watch.pts) r("📺", "Watch Antidote's food review", "+" + R.watch.pts, "Watch " + Math.round((R.watch.secs || 60) / 60) + " minute of it in the app. Once.");
-    if (S.on && S.need) r("🎟️", "Stamp card", S.need + " stamps", "One stamp per visit of $" + (S.minSpend || 20) + "+. " + S.need + " stamps = " + esc(S.reward || "a reward") + ".");
+    if (R.birthday) r("🎂", "Your birthday", "+" + R.birthday, m && m.bday >= 0 ? "Saved. Your points land on your birthday." : "Once a year. Tap to add your birthday.", "bday");
+    if (R.review && R.review.pts) r("⭐", "Tell us how we did", "+" + R.review.pts, "Any star rating earns the same. Tap to leave feedback. Once.", "review");
+    if (R.watch && R.watch.pts) r("📺", "Watch Antidote's food review", "+" + R.watch.pts, "Watch " + Math.round((R.watch.secs || 60) / 60) + " minute of it right here. Once.", "watch");
     host.innerHTML = '<div class="ew"><h3>💰 Ways to earn points</h3>' + rows.join("") +
       (R.dailyCap ? '<p class="ew-f">Up to ' + R.dailyCap + ' points a day from visits and bonuses (the game, join, birthday and referrals are extra).</p>' : '') +
       '<button type="button" class="ew-all" data-earn="all">See every way to earn ›</button></div>';
-    css.textContent += ".ew{margin:16px 0 4px;padding:14px;border-radius:18px;border:1px solid var(--edge);background:var(--panel)}.ew h3{margin:0 0 8px;font:900 20px var(--display);color:var(--cream)}" +
-      ".ew-r{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid #27324d88}button.ew-r{cursor:pointer}button.ew-r:focus-visible{outline:2px solid var(--gold2)}" +
-      ".ew-r i{font-style:normal;font-size:22px;width:30px;text-align:center}.ew-r span{flex:1;min-width:0}.ew-r b{display:block;font:800 15px var(--body);color:var(--ink)}.ew-r small{display:block;font:600 12.5px/1.35 var(--body);color:var(--dim)}" +
-      ".ew-r em{font-style:normal;flex:none;font:400 17px var(--punch);color:var(--gold2);white-space:nowrap}button.ew-r em::after{content:' ›';color:var(--dim)}" +
-      ".ew-f{margin:10px 0 0;font:600 12px var(--body);color:var(--dim)}.ew-all{margin-top:10px;width:100%;border:1px solid var(--gold);background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1405;border-radius:12px;padding:12px;font:800 15px var(--body);cursor:pointer}";
-    host.addEventListener("click", function (ev) {
-      var b = ev.target.closest("[data-earn]"); if (!b) return; var a = b.getAttribute("data-earn");
-      if (a === "all") { if (window.SSAI_EARN_MENU) SSAI_EARN_MENU(); return; }
-      if (a === "game" || a === "ref") return goTo(a === "game" ? "games" : "referral");
-      if (a === "loc") { var c = $("#lbhost").firstElementChild || $("#lbhost"); c.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "center" }); }
-    });
-  })();
-  // show that the tab bar swipes: fade the right edge until the end is reached, nudge it once on open,
-  // and hide the "Swipe the tabs" hint after the first swipe or tap
-  if (row) {
-    var edge = function () { nav.classList.toggle("end", row.scrollLeft + row.clientWidth >= row.scrollWidth - 4); };
-    var nudging = 0, seen = function () { nav.classList.add("seen"); };
-    row.addEventListener("scroll", function () { edge(); if (row.scrollLeft > 20 && !nudging) seen(); }, { passive: true });
-    tabs.forEach(function (a) { a.addEventListener("click", seen); });
-    edge();
-    if (!REDUCE && row.scrollWidth > row.clientWidth + 20) setTimeout(function () {
-      if (row.scrollLeft > 0) return;
-      nudging = 1; setTimeout(function () { nudging = 0; }, 1500);
-      try { row.scrollTo({ left: 70, behavior: "smooth" }); setTimeout(function () { row.scrollTo({ left: 0, behavior: "smooth" }); }, 650); } catch (e) {}
-    }, 1400);
   }
+  css.textContent += ".ew{margin:16px 0 4px;padding:14px;border-radius:18px;border:1px solid var(--edge);background:var(--panel)}.ew h3{margin:0 0 8px;font:900 20px var(--display);color:var(--cream)}" +
+    ".ew-r{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid #27324d88;cursor:pointer}.ew-r:focus-visible{outline:2px solid var(--gold2)}.ew-r:active{background:#ffffff0a}" +
+    ".ew-r i{font-style:normal;font-size:22px;width:30px;text-align:center}.ew-r span{flex:1;min-width:0}.ew-r b{display:block;font:800 15px var(--body);color:var(--ink)}.ew-r small{display:block;font:600 12.5px/1.35 var(--body);color:var(--dim)}" +
+    ".ew-r em{font-style:normal;flex:none;font:400 17px var(--punch);color:var(--gold2);white-space:nowrap}.ew-r em::after{content:' ›';color:var(--dim)}.ew-r.done em{color:var(--go)}" +
+    ".ew-f{margin:10px 0 0;font:600 12px var(--body);color:var(--dim)}.ew-all{margin-top:10px;width:100%;border:1px solid var(--gold);background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1405;border-radius:12px;padding:12px;font:800 15px var(--body);cursor:pointer}";
+  document.addEventListener("click", function (ev) { var b = ev.target.closest && ev.target.closest("[data-earn]"); if (b) earnDo(b.getAttribute("data-earn")); });
+
+  // Settings tab: the member's own info, kept on this phone (crm.js member record)
+  function drawSettings() {
+    var host = $("#sethost"); if (!host) return;
+    var m = me(), MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    function row(k, v) { return '<div class="ms-row"><span>' + k + '</span><b>' + esc(v) + '</b></div>'; }
+    function btn(a, t, hot) { return '<button type="button" class="st-b' + (hot ? ' hot' : '') + '" data-set="' + a + '">' + t + '</button>'; }
+    host.innerHTML = m ? '<div class="ms-card">' + row("Name", m.name || "—") + (m.phone ? row("Phone", m.phone) : "") + (m.email ? row("Email", m.email) : "") +
+        row("Birthday", m.bday >= 0 ? MON[m.bday] + (m.bdd ? " " + m.bdd : "") : "Not added yet") + row("Points", (m.stars || 0).toLocaleString()) + row("Visits", String(m.visits || 0)) +
+        (m.card ? row("Card ID", m.card) : "") + (m.ref ? row("Referral code", m.ref) : "") + (m.joined ? row("Member since", new Date(m.joined).toLocaleDateString()) : "") + '</div>' +
+        '<div class="st-g">' + btn("card", "💳 Show my rewards card & code", 1) + (m.bday >= 0 ? "" : btn("bday", "🎂 Add my birthday")) + btn("loc", "📍 Location & notifications") +
+        btn("rules", "📜 Rewards & game rules") + btn("signout", "🚪 Sign out of this phone") + '</div>' +
+        (m.ledger && m.ledger.length ? '<h3 class="st-h">🧾 Latest points</h3><div class="ms-card">' + m.ledger.slice(0, 6).map(function (l) { return '<div class="ms-row"><span>' + esc(l.t || "") + '</span><b>' + (l.pts > 0 ? "+" : "") + (l.pts || 0) + '</b></div>'; }).join("") + '</div>' : '') +
+        '<p class="ms-fine">Your info stays with Melody Rewards. To change your name, phone or email, ask your server or tell us in the app feedback.</p>'
+      : '<div class="ms-card"><p style="margin:0 0 10px">You\'re not signed in. Join Melody Rewards (free) to save your points, birthday and rewards card here.</p>' + btn("join", "🎁 Join free", 1) + btn("restore", "🔐 I already joined (new phone)") + '</div>' +
+        '<div class="st-g">' + btn("loc", "📍 Location & notifications") + btn("rules", "📜 Rewards & game rules") + '</div>';
+  }
+  css.textContent += ".st-h{margin:16px 0 8px;font:900 18px var(--display);color:var(--cream)}.st-g{display:grid;gap:8px;margin-top:12px}.st-b{width:100%;text-align:left;border:1px solid var(--edge);background:var(--panel);color:var(--ink);border-radius:14px;padding:13px 14px;font:800 15px var(--body);cursor:pointer;margin-top:8px}.st-g .st-b{margin-top:0}" +
+    ".st-b.hot{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1405;border-color:var(--gold);text-align:center}.st-b:focus-visible{outline:2px solid var(--gold2)}";
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("[data-set]"); if (!b) return; var a = b.getAttribute("data-set");
+    if (a === "rules") { location.href = "rules.html"; return; }
+    if (a === "loc" || a === "bday" || a === "join") return earnDo(a);
+    if (a === "card") { if (window.SSAI_CARD) SSAI_CARD.open(); else { goTo("members"); seeEl("#rwhost"); } return; }
+    // sign out / restore live on the rewards card (crm.js): open the Rewards tab and press its own button
+    goTo("members");
+    var cb = $('#rwhost [data-a="' + a + '"]');
+    if (cb) cb.click(); else seeEl("#rwhost");
+  });
+
+  // Points: always in the top-right corner; counts up from 0 when the app opens, then +N whenever points land
+  var pill = document.createElement("button"); pill.type = "button"; pill.id = "mpts"; pill.setAttribute("aria-live", "polite");
+  if (nav) nav.appendChild(pill);
+  css.textContent += "#mtabs.haspts{padding-top:calc(54px + env(safe-area-inset-top))}#mtabs.haspts .mt-row{margin-right:0}#mtabs.haspts .mt-hint{margin-right:0}#mpts{position:absolute;right:96px;top:calc(8px + env(safe-area-inset-top));height:38px;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:999px;border:1px solid var(--gold);background:linear-gradient(180deg,#3a2c08,#1a1405);color:var(--gold2);font:400 18px/1 var(--punch);letter-spacing:.03em;cursor:pointer;box-shadow:0 4px 14px #0007;z-index:2}" +
+    "#mpts small{font:800 10px var(--body);letter-spacing:.1em;color:var(--cream)}#mpts.join{font:800 13px var(--body);color:#1a1405;background:linear-gradient(180deg,var(--gold2),var(--gold))}" +
+    "#mpts.bump{animation:mpbump .5s ease-out}@keyframes mpbump{40%{transform:scale(1.18)}}.mp-plus{position:fixed;z-index:70;pointer-events:none;font:400 20px var(--punch);color:var(--go);text-shadow:0 2px 6px #000;animation:mpplus 1.3s ease-out forwards}" +
+    "@keyframes mpplus{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(34px)}}@media (prefers-reduced-motion:reduce){#mpts.bump,.mp-plus{animation:none}}";
+  var shown = null, anim = 0;
+  function ptsPaint(n) { pill.innerHTML = "⭐ " + Math.round(n).toLocaleString() + " <small>PTS</small>"; }
+  function countTo(to, from) {
+    cancelAnimationFrame(anim); if (REDUCE || from === to) { ptsPaint(to); return; }
+    var t0 = performance.now(), dur = Math.min(1800, 500 + Math.abs(to - from) / 4);
+    (function step(t) { var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); ptsPaint(from + (to - from) * e); if (p < 1) anim = requestAnimationFrame(step); })(t0);
+  }
+  function syncPts() {
+    var m = me();
+    if (!m) { if (shown !== -1) { shown = -1; pill.className = "join"; pill.textContent = "🎁 Join free"; pill.setAttribute("aria-label", "Join Melody Rewards"); } return; }
+    var n = +m.stars || 0; pill.className = ""; pill.setAttribute("aria-label", n + " points");
+    if (shown == null || shown === -1) { countTo(n, 0); }   // app open (or just joined): count up from 0
+    else if (n !== shown) {
+      countTo(n, shown);
+      if (n > shown && !REDUCE) { pill.classList.remove("bump"); void pill.offsetWidth; pill.classList.add("bump"); var r = pill.getBoundingClientRect(), d = document.createElement("div"); d.className = "mp-plus"; d.textContent = "+" + (n - shown); d.style.left = r.left + 10 + "px"; d.style.top = r.bottom + 2 + "px"; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1400); }
+    }
+    shown = n;
+  }
+  pill.addEventListener("click", function () { if (me()) goTo("members"); else toJoin(); });
+  // shortcut: polls the member record (one localStorage read) every 1.5 s; switch to an event if crm.js ever fires one on every points change
+  var lastSig = "";
+  function tick() { syncPts(); var m = me(), sig = m ? [m.stars, m.visits, m.bday, m.bdd, m.name, m.card, m.locBuddy].join("|") : "-"; if (sig !== lastSig) { lastSig = sig; drawEarn(); drawSettings(); } }
+  tick(); setInterval(tick, 1500); window.addEventListener("storage", tick); window.addEventListener("ssai:restored", tick);
+  if (nav) nav.classList.add("haspts");   // points sit on their own top line, left of the fixed language button (dl-pill, top-right)
 
   /* ---------------- bottom sheet with a back stack ---------------- */
   var sh = null, stack = [], prevOv = "";

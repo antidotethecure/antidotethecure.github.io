@@ -4,29 +4,24 @@
  "facts": [
   "Churrito Loco is at 2801 Firestone Blvd, South Gate, CA.",
   "Open Mon–Thu 12:00p–10:00p, Fri–Sat 12:00p–11:00p, Sun 12:00p–10:00p.",
-  "Loco Match is a free 90-second match-3 game. You don't need an account to play.",
-  "Match 3+ snacks for +10 each. 4 in a row is +40 and 5 in a row is +100.",
-  "Clearing the Churrito Man is +150. Swiping the Serrano is −25.",
-  "Score 4,150+ in one run for 15% off your next order and a spot on the weekly board.",
-  "Weekly board: 1st place wins 50% off your next order and 2nd place wins 20% off.",
-  "The weekly board runs Monday through Sunday close and resets every Monday.",
-  "Free daily spin: one spin per member per day, and every slice wins.",
-  "Reward ladder: 200 pts Free churro, 400 pts Free horchata, 700 pts Free loaded churro, 1,100 pts Churros for the table.",
-  "Join offer: a free churro with your next order.",
-  "Food prizes from the spin are good for 3 days at the South Gate location, one reward per visit.",
-  "Accounts need a name, phone and email. One account per person and phone.",
-  "Players must be 13+. Under 18 need a parent's or guardian's permission.",
-  "Menu has churros, street corn and fries, dogs and drinks.",
-  "No alcohol is given as a prize.",
-  "Follow @churritoloco on Instagram."
+  "Loco Match is a free 90-second match-3 game.",
+  "The weekly board resets every Monday.",
+  "Weekly 1st place wins 50% off their next order; 2nd place wins 20% off.",
+  "A single run of 4,150+ points earns 15% off your next order.",
+  "The free Daily Spin gives one spin per member per day.",
+  "Rewards ladder: 200 pts free churro, 400 pts free horchata, 700 pts free loaded churro, 1,100 pts churros for the table.",
+  "Joining the club offers a free churro with your next order.",
+  "Food prizes from the spin are good for 3 days at the South Gate location, one per visit.",
+  "Accounts are for ages 13+, and players under 18 need a parent's or guardian's permission.",
+  "Your info is used only for your rewards account and is never sold."
  ],
  "suggested": [
   "What are your hours?",
   "Where are you located?",
-  "How do I play Loco Match?",
-  "What do I win from the game?",
-  "How does the daily spin work?",
-  "What do points get me?"
+  "How does Loco Match work?",
+  "What rewards can I get with points?",
+  "How does the Daily Spin work?",
+  "What's on the menu?"
  ],
  "qa": [
   {
@@ -41,24 +36,14 @@
    ]
   },
   {
-   "q": "What time do you open?",
-   "a": "We open at 12:00p every day.",
-   "tags": [
-    "open",
-    "opening",
-    "time",
-    "hours"
-   ]
-  },
-  {
-   "q": "What time do you close?",
-   "a": "We close at 10:00p Sunday through Thursday and 11:00p on Friday and Saturday.",
+   "q": "What time do you close on Friday and Saturday?",
+   "a": "Fri and Sat we close at 11:00p. We open at 12:00p.",
    "tags": [
     "close",
-    "closing",
+    "friday",
+    "saturday",
     "late",
-    "hours",
-    "time"
+    "hours"
    ]
   },
   {
@@ -67,64 +52,65 @@
    "tags": [
     "sunday",
     "open",
-    "hours",
-    "weekend"
-   ]
-  },
-  {
-   "q": "Are you open late on weekends?",
-   "a": "Yes. Friday and Saturday we stay open until 11:00p.",
-   "tags": [
-    "late",
-    "weekend",
-    "friday",
-    "saturday",
     "hours"
    ]
   },
   {
+   "q": "What time do you open?",
+   "a": "We open at 12:00p (noon) every day.",
+   "tags": [
+    "open",
+    "opening",
+    "noon",
+    "hours",
+    "time"
+   ]
+  },
+  {
    "q": "Where are you located?",
-   "a": "We're at 2801 Firestone Blvd, South Gate, CA.",
+   "a": "We're at 2801 Firestone Blvd, South Gate, CA. Tap Directions in the app to open Google Maps.",
    "tags": [
     "address",
     "location",
     "where",
-    "find us"
+    "directions",
+    "map"
    ]
   },
   {
    "q": "How do I get directions?",
-   "a": "Tap the Directions button in the app. It opens Google Maps to our address.",
+   "a": "Tap the Directions button in the app and it opens Google Maps to our South Gate spot.",
    "tags": [
     "directions",
     "map",
     "google maps",
-    "navigate"
+    "navigate",
+    "find"
    ]
   },
   {
-   "q": "What's your phone number?",
-   "a": "I don't have a phone number to show here. Please ask staff at the counter.",
+   "q": "What is the phone number?",
+   "a": "I don't have a phone number to show yet. Ask staff, or check the Call to order button in the app once it's live.",
    "tags": [
     "phone",
-    "number",
     "call",
+    "number",
     "contact"
    ]
   },
   {
-   "q": "Can I call in an order?",
-   "a": "I don't have a number to share in the app. Please ask staff at the counter about ordering ahead.",
+   "q": "Can I call to order?",
+   "a": "The app has a Call to order button, but I don't have a number to give you yet. Please ask staff in store.",
    "tags": [
     "call",
     "order",
     "phone",
-    "pickup"
+    "takeout"
    ]
   },
   {
    "q": "Is there parking?",
-   "a": "I don't have parking details. Please ask staff when you arrive.",
+   "a": "I don't have parking details. Please ask staff.",
    "tags": [
     "parking",
     "park",
@@ -133,13 +119,14 @@
    ]
   },
   {
-   "q": "Do you have a menu in the app?",
-   "a": "Yes. Scroll to the menu to see churros, street corn and fries, dogs, and drinks, with prices.",
+   "q": "What's on the menu?",
+   "a": "We have Churros, Street Corn & Fries, Dogs and Drinks. Scroll the menu in the app to see each item.",
    "tags": [
     "menu",
     "food",
+    "eat",
     "items",
-    "prices"
+    "what"
    ]
   },
   {
@@ -149,47 +136,47 @@
     "churros",
     "churro",
     "menu",
-    "sweet",
-    "dessert",
-    "price"
+    "price",
+    "sweet"
    ]
   },
   {
    "q": "What fillings can I get in the filled churros?",
-   "a": "Strawberry, lechera, Nutella, guava, cheesecake, dulce de leche, raspberry, or chocolate.",
+   "a": "Strawberry, lechera, Nutella, guava, cheesecake, dulce de leche, raspberry or chocolate. You choose.",
    "tags": [
     "filled",
-    "filling",
-    "churro",
-    "flavors",
-    "nutella"
+    "fillings",
+    "nutella",
+    "strawberry",
+    "guava",
+    "churro"
    ]
   },
   {
    "q": "What are the plain churros like?",
-   "a": "The Plain Signature Churros (4pc) are rolled in cinnamon sugar. They're $7.99.",
+   "a": "Plain Signature Churros come 4 to an order, rolled in cinnamon sugar, for $7.99.",
    "tags": [
     "plain",
     "signature",
     "cinnamon",
-    "churro",
+    "churros",
     "price"
    ]
   },
   {
    "q": "What are Churro Bites?",
-   "a": "Mini filled churros, 10 pieces, with your choice of fillings. $9.49.",
+   "a": "Churro Bites Filled are 10 mini filled churros with your choice of fillings, $9.49.",
    "tags": [
     "bites",
     "mini",
     "churro",
-    "10pc",
-    "price"
+    "filled",
+    "10pc"
    ]
   },
   {
-   "q": "What is the Churro Ice Cream Cone?",
-   "a": "A cone made out of churro with ice cream, drizzle and topping. It's $9.49.",
+   "q": "What's the Churro Ice Cream Cone?",
+   "a": "A cone made out of churro, with ice cream, drizzle and topping. It's $9.49.",
    "tags": [
     "ice cream",
     "cone",
@@ -200,29 +187,29 @@
   },
   {
    "q": "What street corn do you have?",
-   "a": "Original Corn $7.49 (whole corn, mayo, cheese, butter, chili powder) and Hot Cheetos Corn $7.49 (whole corn, mayo, butter, hot Cheeto crumbs).",
+   "a": "Original Corn ($7.49) has mayo, cheese, butter and chili powder. Hot Cheetos Corn ($7.49) has mayo, butter and hot Cheeto crumbs.",
    "tags": [
     "corn",
     "elote",
     "street corn",
-    "hot cheetos",
+    "cheetos",
     "price"
    ]
   },
   {
    "q": "What fries do you have?",
-   "a": "Original Elote Fries $11.49 (fries topped with corn mixed in mayo, cheese and butter) and XL Chili Cheese Fries $16.49 (fries, chili, cheese, grilled onions).",
+   "a": "Original Elote Fries ($11.49) are fries topped with corn mixed in mayo, cheese and butter. XL Chili Cheese Fries ($16.49) have savory chili, cheese and grilled onions.",
    "tags": [
     "fries",
     "elote fries",
     "chili cheese",
-    "menu",
-    "price"
+    "price",
+    "menu"
    ]
   },
   {
-   "q": "Do you have hot dogs?",
-   "a": "Yes. The Flamin Dog is an all-beef dog with bacon, nacho cheese and hot Cheeto crumbs, $9.49. The Churro Dog is an all-beef dog wrapped in a churro with nacho cheese, $9.49.",
+   "q": "What hot dogs do you have?",
+   "a": "The Flamin Dog ($9.49) is an all-beef dog with bacon, nacho cheese and hot Cheeto crumbs. The Churro Dog ($9.49) is an all-beef dog wrapped in a churro with nacho cheese.",
    "tags": [
     "dog",
     "hot dog",
@@ -236,7 +223,6 @@
    "a": "Abuelita Chocolate Horchata Iced Coffee $6.49, Watermelon Paleta Energy $7.99, Jamaica Agua Fresca $5.49, and Pumpkin Spice Horchata $8.49.",
    "tags": [
     "drinks",
-    "beverage",
     "horchata",
     "coffee",
     "agua fresca",
@@ -244,8 +230,8 @@
    ]
   },
   {
-   "q": "What is the Watermelon Paleta Energy?",
-   "a": "A watermelon, chamoy and tajín mix with Red Bull. It's $7.99.",
+   "q": "What's in the Watermelon Paleta Energy?",
+   "a": "A mix of watermelon, chamoy and tajín with Red Bull. It's $7.99.",
    "tags": [
     "watermelon",
     "paleta",
@@ -255,7 +241,7 @@
    ]
   },
   {
-   "q": "What is Jamaica agua fresca?",
+   "q": "What's the Jamaica Agua Fresca?",
    "a": "A hibiscus-flavored drink, $5.49.",
    "tags": [
     "jamaica",
@@ -265,350 +251,331 @@
    ]
   },
   {
-   "q": "What's in the Abuelita iced coffee?",
+   "q": "What's the Abuelita Chocolate Horchata Iced Coffee?",
    "a": "Fresh brewed coffee, chilled, with Abuelita chocolate. It's $6.49.",
    "tags": [
     "abuelita",
     "chocolate",
     "coffee",
     "horchata",
+    "iced"
+   ]
+  },
+  {
+   "q": "What's the Pumpkin Spice Horchata?",
+   "a": "A drizzled horchata with whipped cream, $8.49.",
+   "tags": [
+    "pumpkin spice",
+    "horchata",
+    "whipped cream",
     "drink"
    ]
   },
   {
    "q": "Are menu prices final?",
-   "a": "Prices in the app can change, so please confirm in store.",
+   "a": "Prices in the app come from our public menu and may change, so confirm in store.",
    "tags": [
     "price",
-    "prices",
     "cost",
-    "change"
+    "menu",
+    "change",
+    "confirm"
    ]
   },
   {
-   "q": "Do you have vegetarian options?",
-   "a": "The corn, plain churros and filled churros contain no meat in their listed ingredients. For allergies or diet needs, please ask staff.",
+   "q": "Do you have vegetarian, vegan or allergen info?",
+   "a": "I don't have that detail. Please ask staff before you order.",
    "tags": [
     "vegetarian",
-    "meat",
-    "diet",
-    "allergy"
-   ]
-  },
-  {
-   "q": "Do you have allergy information?",
-   "a": "I don't have allergy details. Please ask staff before ordering.",
-   "tags": [
+    "vegan",
     "allergy",
-    "allergies",
-    "nuts",
+    "allergen",
     "gluten",
-    "dairy"
+    "dietary"
    ]
   },
   {
-   "q": "Can I order from my table or by QR code?",
-   "a": "I don't have table-ordering or QR details. Please ask staff how to order.",
+   "q": "Do you have specials?",
+   "a": "Seasonal specials show up in the app when they're running. If you don't see one, ask staff what's on today.",
    "tags": [
-    "qr",
-    "table",
-    "order",
-    "scan"
+    "specials",
+    "special",
+    "deal",
+    "holiday",
+    "seasonal"
    ]
   },
   {
-   "q": "Can I pay in the app?",
-   "a": "I don't see payment in the app. Please pay at the counter and ask staff about payment options.",
+   "q": "Do you have happy hour?",
+   "a": "I don't have any happy hour info. Ask staff.",
+   "tags": [
+    "happy hour",
+    "deal",
+    "discount",
+    "time"
+   ]
+  },
+  {
+   "q": "Can I order from my table or with a QR code?",
+   "a": "I don't have details on table ordering or QR codes. Please ask staff.",
+   "tags": [
+    "table",
+    "qr",
+    "order",
+    "scan",
+    "ordering"
+   ]
+  },
+  {
+   "q": "How do I pay?",
+   "a": "I don't have payment details. Please ask staff at the counter.",
    "tags": [
     "pay",
     "payment",
     "card",
-    "cash"
+    "cash",
+    "apple pay"
    ]
   },
   {
-   "q": "What is Loco Match?",
-   "a": "It's our free 90-second match-3 puzzle game with snacks from our menu. Score high to climb the weekly board and win a discount.",
+   "q": "Is there delivery?",
+   "a": "I don't have delivery info. Ask staff or call the number in the app when it's live.",
    "tags": [
-    "loco match",
-    "game",
-    "play",
-    "puzzle",
-    "match 3"
+    "delivery",
+    "deliver",
+    "takeout",
+    "pickup"
    ]
   },
   {
-   "q": "How do I play Loco Match?",
-   "a": "Tap a snack, then tap the one next to it to swap. You can also swipe a snack toward its neighbor. Line up 3 or more of the same snack before 90 seconds run out.",
+   "q": "How do I join the rewards club?",
+   "a": "Sign up free with your name, phone number and email. The live app confirms your phone with a text code.",
    "tags": [
-    "how to play",
-    "controls",
-    "game",
-    "loco match",
-    "swipe",
-    "tap"
-   ]
-  },
-  {
-   "q": "Do I need an account to play?",
-   "a": "No. Loco Match is free for anyone, as often as you like. You only need a free member account to save a score or claim a prize.",
-   "tags": [
-    "account",
+    "join",
     "sign up",
-    "free",
-    "play",
-    "login"
+    "signup",
+    "register",
+    "account",
+    "rewards"
    ]
   },
   {
-   "q": "Does playing cost anything?",
-   "a": "No. It's free to play and no purchase is needed.",
+   "q": "Is signing up free?",
+   "a": "Yes, a member account is free, and no purchase is needed.",
    "tags": [
     "free",
+    "sign up",
+    "join",
     "cost",
-    "price",
-    "purchase",
-    "tokens"
+    "account"
    ]
   },
   {
-   "q": "How long is a game?",
-   "a": "90 seconds.",
+   "q": "What do I get for joining?",
+   "a": "The club offer is a free churro with your next order.",
    "tags": [
-    "time",
-    "timer",
-    "90 seconds",
-    "game",
-    "length"
-   ]
-  },
-  {
-   "q": "How often can I play?",
-   "a": "As often as you like. There's no limit on Loco Match.",
-   "tags": [
-    "how often",
-    "limit",
-    "replay",
-    "play again"
-   ]
-  },
-  {
-   "q": "How does scoring work?",
-   "a": "Each snack in a match of 3+ is +10. 4 in a row adds +40, 5 in a row adds +100, clearing the Churrito Man is +150, and chain reactions add +15, +30, +45 and so on.",
-   "tags": [
-    "score",
-    "points",
-    "scoring",
-    "bonus",
-    "chain"
-   ]
-  },
-  {
-   "q": "What is the Churrito Man?",
-   "a": "He's our churro mascot tile. Make a match right next to him to clear him for +150.",
-   "tags": [
-    "churrito man",
-    "mascot",
-    "wild",
-    "bonus",
-    "150"
-   ]
-  },
-  {
-   "q": "What is the Serrano?",
-   "a": "A grilled serrano pepper tile. Don't swipe it, because it costs you 25 points. It burns out on its own.",
-   "tags": [
-    "serrano",
-    "pepper",
-    "hazard",
-    "minus",
-    "penalty"
-   ]
-  },
-  {
-   "q": "Do bad swaps cost me?",
-   "a": "No. A swap only sticks if it makes a match. The only penalty is touching the Serrano (−25).",
-   "tags": [
-    "swap",
-    "mistake",
-    "penalty",
-    "rules"
-   ]
-  },
-  {
-   "q": "What is a chain reaction?",
-   "a": "When falling snacks make a new match, you get a chain bonus: +15, +30, +45 and so on for each step.",
-   "tags": [
-    "chain",
-    "combo",
-    "reaction",
+    "join",
+    "welcome",
+    "free churro",
+    "offer",
     "bonus"
    ]
   },
   {
-   "q": "What score do I need for a prize?",
-   "a": "4,150 points or more in one run gets you 15% off your next order and a spot on the weekly board. Test players averaged 3,913.",
+   "q": "Who can join?",
+   "a": "US residents age 13 or older. Players under 18 need a parent's or guardian's permission.",
    "tags": [
-    "4150",
+    "age",
+    "eligible",
+    "kids",
+    "who",
+    "13",
+    "minor"
+   ]
+  },
+  {
+   "q": "Can I have more than one account?",
+   "a": "No. It's one free account per person and per phone, and it's tied to the phone you made it on.",
+   "tags": [
+    "account",
+    "multiple",
+    "phone",
+    "one per",
+    "duplicate"
+   ]
+  },
+  {
+   "q": "Do I need an account to play Loco Match?",
+   "a": "No. Anyone can play as often as they like. You only need a free account to save your score or claim a prize.",
+   "tags": [
+    "account",
+    "play",
+    "free",
+    "sign up",
+    "loco match",
+    "score"
+   ]
+  },
+  {
+   "q": "How do points work?",
+   "a": "Points from purchases and from the Daily Spin go into your Churrito Loco Rewards account. You trade them for rewards in the app. Points have no cash value.",
+   "tags": [
+    "points",
+    "pts",
+    "stars",
+    "rewards",
+    "earn"
+   ]
+  },
+  {
+   "q": "How many points do I get per dollar?",
+   "a": "I don't have the points-per-dollar rate. Ask staff.",
+   "tags": [
+    "ratio",
+    "per dollar",
+    "how many points",
+    "points",
+    "earn"
+   ]
+  },
+  {
+   "q": "How many points do I get per visit?",
+   "a": "I don't have a per-visit number. The Daily Spin can give you bonus points, and staff can explain the rest.",
+   "tags": [
+    "visit",
+    "points",
+    "per visit",
+    "earn",
+    "check in"
+   ]
+  },
+  {
+   "q": "What rewards can I get?",
+   "a": "200 pts = Free churro, 400 pts = Free horchata, 700 pts = Free loaded churro, and 1,100 pts = Churros for the table.",
+   "tags": [
+    "rewards",
+    "reward",
     "prize",
-    "score",
-    "15%",
-    "discount"
+    "free",
+    "points cost",
+    "tiers"
    ]
   },
   {
-   "q": "How does the weekly leaderboard work?",
-   "a": "The highest scores from Monday through Sunday close make the weekly board. It resets every Monday.",
+   "q": "How many points for a free churro?",
+   "a": "A free churro costs 200 points.",
    "tags": [
-    "leaderboard",
-    "weekly",
-    "board",
-    "champion",
-    "reset"
+    "free churro",
+    "200",
+    "points",
+    "reward",
+    "cost"
    ]
   },
   {
-   "q": "What does the weekly champion win?",
-   "a": "1st place wins 50% off their next order. 2nd place wins 20% off.",
+   "q": "How many points for a free horchata?",
+   "a": "A free horchata costs 400 points.",
    "tags": [
-    "champion",
-    "winner",
-    "1st",
-    "50%",
-    "prize",
-    "weekly"
+    "free horchata",
+    "400",
+    "points",
+    "reward",
+    "cost"
    ]
   },
   {
-   "q": "When does the weekly board reset?",
-   "a": "Every Monday, so there are new winners every week.",
+   "q": "What does the 700 point reward get me?",
+   "a": "A free loaded churro for 700 points.",
    "tags": [
-    "reset",
-    "monday",
-    "weekly",
-    "board",
-    "when"
+    "loaded churro",
+    "700",
+    "reward",
+    "points",
+    "free"
    ]
   },
   {
-   "q": "What happens if there's a tie?",
-   "a": "The score that was posted first wins.",
+   "q": "What is Churros for the table?",
+   "a": "It's our biggest reward, 1,100 points. I don't have the exact amount, so ask staff.",
    "tags": [
-    "tie",
-    "tied",
-    "same score",
-    "rules"
+    "table",
+    "1100",
+    "churros",
+    "reward",
+    "share"
    ]
   },
   {
-   "q": "How do I claim my game prize?",
-   "a": "After a run, join with a free account to save your score and claim your prize. Winners may be asked to show the code on their phone and a matching account at the counter.",
+   "q": "How do I redeem a reward?",
+   "a": "Pick it in the app, then show the code on your phone and your matching account at the counter.",
    "tags": [
-    "claim",
-    "prize",
     "redeem",
+    "use",
+    "claim",
+    "reward",
     "counter",
     "code"
    ]
   },
   {
-   "q": "When are weekly prizes picked?",
-   "a": "The board runs Monday through Sunday close and resets Monday. For exact pickup timing, ask staff.",
+   "q": "Do points expire?",
+   "a": "I don't have an expiration policy. Ask staff.",
    "tags": [
-    "when",
-    "pick up",
-    "prize",
-    "weekly",
-    "winner"
+    "expire",
+    "expiration",
+    "points",
+    "how long"
    ]
   },
   {
-   "q": "Can I cheat or use multiple accounts?",
-   "a": "No. Scores made with cheats, scripts, bots or multiple accounts are disqualified.",
+   "q": "Do you have levels or tiers?",
+   "a": "I don't have any member level details for Churrito Loco. Ask staff.",
    "tags": [
-    "cheat",
-    "bot",
-    "rules",
-    "multiple accounts",
-    "disqualified"
+    "levels",
+    "tiers",
+    "vip",
+    "status",
+    "member"
    ]
   },
   {
-   "q": "Does the game give me luck-based prizes?",
-   "a": "No. Game prizes depend only on your score and where it ranks on the weekly board.",
+   "q": "Is there a birthday club?",
+   "a": "I don't have birthday reward details. Ask staff.",
    "tags": [
-    "skill",
-    "luck",
-    "chance",
-    "rules"
+    "birthday",
+    "bday",
+    "club",
+    "free",
+    "reward"
    ]
   },
   {
-   "q": "Does buying food help me win?",
-   "a": "No. No purchase is needed to play or win, and a purchase doesn't improve your chances.",
+   "q": "Can I refer a friend?",
+   "a": "Yes, the referral gift is a Free churro. Ask staff or check the app for how to share your code.",
    "tags": [
-    "purchase",
-    "buy",
-    "chance",
-    "no purchase necessary"
+    "referral",
+    "refer",
+    "friend",
+    "share",
+    "invite",
+    "free churro"
    ]
   },
   {
-   "q": "What is the golden Antidote tile?",
-   "a": "Once per run, a golden Antidote tile appears about 20–40 seconds in. Make a match right next to it for a +300 bonus.",
+   "q": "Is there a bonus for showing the app at the counter?",
+   "a": "Yes, show the app's nearby offer at the counter for double stars on today's churros.",
    "tags": [
-    "antidote",
-    "golden tile",
+    "double",
+    "stars",
+    "counter",
+    "nearby",
     "bonus",
-    "300",
-    "easter egg"
+    "churros"
    ]
   },
   {
-   "q": "Who is Antidote?",
-   "a": "Antidote The Foodie reviewed Churrito Loco. After your run you get a link to watch the review.",
-   "tags": [
-    "antidote",
-    "review",
-    "video",
-    "youtube"
-   ]
-  },
-  {
-   "q": "Why did a video play during the game?",
-   "a": "After about 80–90 seconds of total play, the next run opens with a short halftime clip of Antidote's review. You can skip it or go back to the game.",
-   "tags": [
-    "halftime",
-    "video",
-    "review",
-    "skip",
-    "break"
-   ]
-  },
-  {
-   "q": "Does the game work with a controller?",
-   "a": "Yes. You can pair a game controller and press any button to play. Touch controls work too.",
-   "tags": [
-    "controller",
-    "gamepad",
-    "xbox",
-    "playstation",
-    "tesla"
-   ]
-  },
-  {
-   "q": "Can I play full screen or lock the screen?",
-   "a": "Yes. Use the full screen button, and the lock button so the page doesn't scroll while you play.",
-   "tags": [
-    "full screen",
-    "lock",
-    "scroll",
-    "game"
-   ]
-  },
-  {
-   "q": "What is the daily spin?",
-   "a": "A free wheel you can spin once a day as a member. Every slice wins something.",
+   "q": "What is the Daily Spin?",
+   "a": "A free wheel you can spin once a day. Every slice wins something: points, a discount or free food.",
    "tags": [
     "spin",
     "wheel",
@@ -619,28 +586,18 @@
   },
   {
    "q": "How often can I spin?",
-   "a": "One spin per member per day, based on Los Angeles time.",
+   "a": "One spin per member per day, by Los Angeles time. It's always free and never costs tokens.",
    "tags": [
     "spin",
     "daily",
     "once",
     "how often",
-    "limit"
-   ]
-  },
-  {
-   "q": "Does the spin cost anything?",
-   "a": "No. It's always free and can't be bought or earned by buying food.",
-   "tags": [
-    "spin",
-    "free",
-    "cost",
-    "purchase"
+    "wheel"
    ]
   },
   {
    "q": "What can I win on the spin?",
-   "a": "+50 points, +100 points, +75 points, $1 off any churro, a free churro, a free horchata (non-alcoholic), or 10% off your order.",
+   "a": "+50 points, +100 points, +75 points, $1 off any churro, a free churro, a free horchata, or 10% off your order.",
    "tags": [
     "spin",
     "prizes",
@@ -655,344 +612,345 @@
    "tags": [
     "odds",
     "chance",
-    "percent",
     "spin",
-    "probability"
+    "percent",
+    "wheel"
    ]
   },
   {
-   "q": "How long are spin food prizes good for?",
-   "a": "3 days, at the South Gate location. One reward per visit, and they can't be combined with other rewards.",
+   "q": "How long are spin prizes good for?",
+   "a": "Food prizes and discounts are good for 3 days at the South Gate location. Use one reward per visit, and you can't combine it with other rewards.",
    "tags": [
-    "expire",
-    "3 days",
     "spin",
     "prize",
-    "valid",
+    "expire",
+    "3 days",
+    "use",
     "redeem"
    ]
   },
   {
-   "q": "Can I trade or cash out prizes?",
-   "a": "No. Prizes and points have no cash value and can't be transferred.",
+   "q": "Do I have to buy something to spin?",
+   "a": "No. The spin is free and can't be bought or earned by buying.",
    "tags": [
-    "cash",
-    "transfer",
-    "value",
-    "points",
-    "prize"
-   ]
-  },
-  {
-   "q": "How do I sign up?",
-   "a": "Join the rewards club in the app with your name, phone number and email. It's free.",
-   "tags": [
-    "sign up",
-    "join",
-    "register",
-    "account",
-    "member"
-   ]
-  },
-  {
-   "q": "Is there a welcome offer for joining?",
-   "a": "Yes: a free churro with your next order.",
-   "tags": [
-    "welcome",
-    "join",
-    "free churro",
-    "offer",
-    "new member"
-   ]
-  },
-  {
-   "q": "Who can join?",
-   "a": "US residents age 13 or older. Players under 18 need a parent's or guardian's permission.",
-   "tags": [
-    "age",
-    "eligible",
-    "kids",
-    "13",
-    "parent",
-    "minimum"
-   ]
-  },
-  {
-   "q": "Can I have more than one account?",
-   "a": "No. It's one free account per person and per phone.",
-   "tags": [
-    "one account",
-    "multiple",
-    "phone",
-    "duplicate"
-   ]
-  },
-  {
-   "q": "Do employees get prizes?",
-   "a": "Employees and their household members can play but can't win prizes.",
-   "tags": [
-    "employee",
-    "staff",
-    "eligible",
-    "prizes"
-   ]
-  },
-  {
-   "q": "How do I earn points?",
-   "a": "You earn points from the daily spin and from purchases. I don't have the points-per-dollar ratio, so please ask staff.",
-   "tags": [
-    "points",
-    "earn",
-    "stars",
-    "pts",
-    "ratio",
-    "per dollar",
-    "how many points"
-   ]
-  },
-  {
-   "q": "How many points do I get per dollar?",
-   "a": "I don't have that ratio. Please ask staff at the counter.",
-   "tags": [
-    "ratio",
-    "per dollar",
-    "points",
-    "how many points",
-    "stars"
-   ]
-  },
-  {
-   "q": "How many points do I get per visit or game?",
-   "a": "I don't have a per-visit or per-game points number. Game scores go on the weekly board and win discounts.",
-   "tags": [
-    "points",
-    "per visit",
-    "per game",
-    "scan",
-    "stars"
-   ]
-  },
-  {
-   "q": "What rewards can I get with points?",
-   "a": "200 pts: Free churro. 400 pts: Free horchata. 700 pts: Free loaded churro. 1,100 pts: Churros for the table.",
-   "tags": [
-    "rewards",
-    "reward",
+    "spin",
+    "purchase",
     "free",
-    "points cost",
+    "no purchase",
+    "necessary"
+   ]
+  },
+  {
+   "q": "What is Loco Match?",
+   "a": "A 90-second match-3 game with our snacks. Line up 3 or more of the same kind to score.",
+   "tags": [
+    "loco match",
+    "game",
+    "play",
+    "match",
+    "how to play"
+   ]
+  },
+  {
+   "q": "How do I play Loco Match?",
+   "a": "Tap a snack, then tap the one next to it to swap. You can also swipe it toward its neighbor. A swap only sticks if it makes a match.",
+   "tags": [
+    "controls",
+    "play",
+    "swap",
+    "swipe",
+    "tap",
+    "game"
+   ]
+  },
+  {
+   "q": "How does scoring work in Loco Match?",
+   "a": "Each snack in a match is +10. A 4-in-a-row adds +40 and a 5-in-a-row adds +100. Clearing the Churrito Man is +150. Chain reactions add +15, +30, +45 and so on.",
+   "tags": [
+    "score",
+    "points",
+    "scoring",
+    "bonus",
+    "game",
+    "loco match"
+   ]
+  },
+  {
+   "q": "What is the Churrito Man?",
+   "a": "Our churro mascot in a sombrero. Make a match right next to him to clear him for +150.",
+   "tags": [
+    "churrito man",
+    "mascot",
+    "150",
+    "bonus",
+    "wild"
+   ]
+  },
+  {
+   "q": "What is the Serrano in the game?",
+   "a": "A grilled serrano pepper. Swiping it costs you 25 points. Leave it alone and it burns out by itself.",
+   "tags": [
+    "serrano",
+    "pepper",
+    "minus",
+    "25",
+    "hazard",
+    "penalty"
+   ]
+  },
+  {
+   "q": "How long is a game?",
+   "a": "90 seconds on the clock.",
+   "tags": [
+    "time",
+    "90",
+    "seconds",
+    "timer",
+    "game length"
+   ]
+  },
+  {
+   "q": "How often can I play Loco Match?",
+   "a": "As often as you like. It's free, with no account needed.",
+   "tags": [
+    "how often",
+    "limit",
+    "play",
+    "free",
+    "unlimited"
+   ]
+  },
+  {
+   "q": "Does Loco Match cost anything or use tokens?",
+   "a": "No. It's free to play. Tokens aren't needed right now.",
+   "tags": [
+    "tokens",
+    "cost",
+    "free",
+    "play",
+    "pay"
+   ]
+  },
+  {
+   "q": "What do I win in Loco Match?",
+   "a": "A single run of 4,150+ points earns 15% off your next order and a spot on the weekly board. Top scores on the board win bigger discounts.",
+   "tags": [
     "prize",
-    "ladder"
+    "win",
+    "4150",
+    "15%",
+    "game",
+    "discount"
    ]
   },
   {
-   "q": "How many points for a free churro?",
-   "a": "200 points.",
+   "q": "How does the weekly leaderboard work?",
+   "a": "The highest score from Monday through Sunday wins 50% off their next order, and 2nd place wins 20% off. Ties go to the score posted first.",
    "tags": [
-    "free churro",
-    "200",
-    "points",
-    "reward"
+    "leaderboard",
+    "weekly",
+    "champion",
+    "board",
+    "winner",
+    "top score"
    ]
   },
   {
-   "q": "How many points for a free horchata?",
-   "a": "400 points.",
+   "q": "When does the weekly board reset?",
+   "a": "Every Monday, with new winners each week.",
    "tags": [
-    "horchata",
-    "400",
-    "points",
-    "reward",
-    "free drink"
+    "reset",
+    "monday",
+    "weekly",
+    "board",
+    "when"
    ]
   },
   {
-   "q": "How many points for a free loaded churro?",
-   "a": "700 points.",
+   "q": "When are prizes picked?",
+   "a": "Winners come from the board at the end of each Monday-to-Sunday week. I don't have a pickup time, so ask staff.",
    "tags": [
-    "loaded churro",
-    "700",
-    "points",
-    "reward"
-   ]
-  },
-  {
-   "q": "How many points for churros for the table?",
-   "a": "1,100 points.",
-   "tags": [
-    "table",
-    "1100",
-    "churros",
-    "points",
-    "reward",
-    "share"
-   ]
-  },
-  {
-   "q": "How do I redeem a reward?",
-   "a": "Open your rewards in the app and show it at the counter. Ask staff if you need help.",
-   "tags": [
-    "redeem",
-    "use reward",
-    "counter",
-    "free",
+    "prize",
+    "pick up",
+    "winner",
+    "when",
+    "weekly",
     "claim"
    ]
   },
   {
-   "q": "Do points expire?",
-   "a": "I don't have expiry details for points. Please ask staff. Spin food prizes are good for 3 days.",
+   "q": "How do I claim a game prize?",
+   "a": "After a run, join with a free member account to save your score or claim a prize. Winners may be asked to show the code on their phone and a matching account at the counter.",
    "tags": [
-    "expire",
-    "points",
-    "expiration",
-    "valid"
+    "claim",
+    "prize",
+    "score",
+    "save",
+    "account",
+    "counter"
    ]
   },
   {
-   "q": "Do you have levels or tiers?",
-   "a": "I don't have level details for Churrito Loco. Please ask staff.",
+   "q": "What score do I need for the prize?",
+   "a": "4,150 points in one run. Test players averaged 3,913.",
    "tags": [
-    "levels",
-    "tiers",
-    "vip",
-    "status"
+    "4150",
+    "score",
+    "prize",
+    "target",
+    "average"
    ]
   },
   {
-   "q": "Is there a birthday club?",
-   "a": "I don't have birthday reward details. Please ask staff.",
+   "q": "What's the golden Antidote tile?",
+   "a": "A golden tile that shows up once per run, about 20 to 40 seconds in. Make a match right next to it for a +300 bonus.",
    "tags": [
-    "birthday",
-    "bday",
-    "club",
-    "free"
-   ]
-  },
-  {
-   "q": "Is there a referral program?",
-   "a": "Yes. The referral gift is a free churro. Ask staff for how to share your code.",
-   "tags": [
-    "referral",
-    "refer",
-    "friend",
-    "share",
-    "free churro",
-    "invite"
-   ]
-  },
-  {
-   "q": "Is there a bonus for being nearby?",
-   "a": "If you turn on location, the app shows how far you are, and within 2 miles it can give you a heads-up. The offer shown is to show it at the counter for double stars on today's churros.",
-   "tags": [
-    "nearby",
-    "location",
+    "antidote",
+    "golden",
+    "tile",
+    "300",
     "bonus",
-    "double stars",
-    "close",
-    "early bird"
+    "review"
    ]
   },
   {
-   "q": "Do you have happy hour or daily specials?",
-   "a": "I don't have happy hour details. Ask staff about specials.",
+   "q": "What is the review video in the game?",
+   "a": "It's a YouTube food review of Churrito Loco. After about 80–90 seconds of total play it can play between runs, and you can watch the full review.",
    "tags": [
-    "happy hour",
-    "specials",
-    "deal",
-    "daily special"
+    "halftime",
+    "review",
+    "video",
+    "youtube",
+    "antidote"
    ]
   },
   {
-   "q": "Do you have a kids mode?",
-   "a": "I don't see a kids mode in the app. Players under 18 need a parent's or guardian's permission.",
+   "q": "Can I cheat or use bots?",
+   "a": "No. Scores from cheats, scripts, bots or multiple accounts are disqualified.",
+   "tags": [
+    "cheat",
+    "bot",
+    "rules",
+    "disqualified",
+    "fair"
+   ]
+  },
+  {
+   "q": "Is Loco Match a game of skill or luck?",
+   "a": "Skill. Prizes depend only on your score and where it ranks on the weekly board.",
+   "tags": [
+    "skill",
+    "luck",
+    "chance",
+    "fair",
+    "rules"
+   ]
+  },
+  {
+   "q": "Do I have to buy food to win?",
+   "a": "No. No purchase is needed to play, spin or win, and buying doesn't improve your chances.",
+   "tags": [
+    "purchase",
+    "buy",
+    "necessary",
+    "win",
+    "free",
+    "chances"
+   ]
+  },
+  {
+   "q": "Can employees win prizes?",
+   "a": "Employees and their household members can play but can't win prizes.",
+   "tags": [
+    "employees",
+    "staff",
+    "win",
+    "eligible",
+    "rules"
+   ]
+  },
+  {
+   "q": "Can I use a game controller?",
+   "a": "Yes, the game supports controllers on browsers that allow it. You can also just use the touchscreen.",
+   "tags": [
+    "controller",
+    "gamepad",
+    "xbox",
+    "playstation",
+    "tesla"
+   ]
+  },
+  {
+   "q": "Can I play in full screen?",
+   "a": "Yes, the game menu has a full screen option.",
+   "tags": [
+    "full screen",
+    "fullscreen",
+    "lock",
+    "play"
+   ]
+  },
+  {
+   "q": "Where can I read the official rules?",
+   "a": "Tap the official rules link in the app. The rules say they're a draft and not in effect until the sponsor approves them, so ask staff if you're unsure.",
+   "tags": [
+    "rules",
+    "official",
+    "terms",
+    "legal",
+    "draft"
+   ]
+  },
+  {
+   "q": "Is there a kid mode?",
+   "a": "I don't have any kid mode info. Players under 18 need a parent's or guardian's permission to have an account.",
    "tags": [
     "kid",
     "kids",
     "child",
+    "children",
     "parent",
-    "minor"
-   ]
-  },
-  {
-   "q": "Do you have trivia or sports features?",
-   "a": "No, the app has the Loco Match game and the daily spin.",
-   "tags": [
-    "trivia",
-    "sports",
-    "halftime",
-    "games"
+    "age"
    ]
   },
   {
    "q": "What languages does the app support?",
-   "a": "Tap the 🌐 button for English, Spanish, Chinese (simplified and traditional), Korean, Tagalog, Vietnamese, Armenian, Persian, Japanese, Thai and Russian. Restaurant and game names stay in English.",
+   "a": "Use the 🌐 button to pick English, Español, 简体中文, 繁體中文, 한국어, Tagalog, Tiếng Việt, Հայերեն, فارسی, 日本語, ไทย or Русский. Restaurant and game names stay in English.",
    "tags": [
     "language",
     "spanish",
-    "español",
     "translate",
-    "english",
-    "korean"
+    "español",
+    "korean",
+    "chinese"
    ]
   },
   {
-   "q": "How do I add the app to my phone?",
-   "a": "Use Add to Home Screen. On iPhone, tap Share then Add to Home Screen. On Android, use the Install button or the ⋮ menu.",
+   "q": "Can I add the app to my phone's home screen?",
+   "a": "Yes. Use Add to Home Screen. On iPhone tap Share, then Add to Home Screen. On Android tap the ⋮ menu or Install.",
    "tags": [
     "install",
     "home screen",
-    "add",
     "app",
+    "add",
     "wallet",
-    "iphone",
-    "android"
+    "download"
    ]
   },
   {
-   "q": "Is there a wallet card?",
-   "a": "I don't see a wallet card. You can add the app to your Home Screen.",
+   "q": "Do you have a wallet card?",
+   "a": "I don't have wallet card info. You can add the app to your home screen instead.",
    "tags": [
     "wallet",
     "card",
     "apple wallet",
-    "pass"
-   ]
-  },
-  {
-   "q": "Is my information safe?",
-   "a": "Your info is used only for your rewards account and is never sold. Location stays on your phone.",
-   "tags": [
-    "privacy",
-    "data",
-    "safe",
-    "sold",
-    "location"
-   ]
-  },
-  {
-   "q": "Will you text me?",
-   "a": "Only if you opt in. You can stop texts or emails any time by replying STOP or unsubscribing.",
-   "tags": [
-    "text",
-    "sms",
-    "stop",
-    "unsubscribe",
-    "marketing"
-   ]
-  },
-  {
-   "q": "Is alcohol ever a prize?",
-   "a": "No. No prize includes alcohol.",
-   "tags": [
-    "alcohol",
-    "beer",
-    "prize",
-    "free drink"
+    "pass",
+    "install"
    ]
   },
   {
    "q": "Do you have Instagram?",
-   "a": "Yes, @churritoloco. Posts and reels show in the app.",
+   "a": "Yes, @churritoloco. Recent posts and reels show right in the app.",
    "tags": [
     "instagram",
     "social",
@@ -1002,39 +960,54 @@
    ]
   },
   {
-   "q": "Can I leave a Google review?",
-   "a": "Yes, there's a button for it in the app. Reviews are never rewarded with points or prizes.",
+   "q": "Can I write a review?",
+   "a": "Yes, the app has a Google review button. Google doesn't allow points for reviews, so none are given.",
    "tags": [
     "review",
     "google",
-    "rate",
-    "stars"
+    "stars",
+    "feedback",
+    "rate"
    ]
   },
   {
    "q": "How do I get help from staff?",
-   "a": "Ask at the counter. Staff can help with rewards, prizes and questions.",
+   "a": "Ask at the counter. For anything I don't have, staff can help.",
    "tags": [
     "staff",
     "help",
+    "ask",
     "counter",
-    "support",
-    "contact"
+    "contact",
+    "support"
    ]
   },
   {
-   "q": "Can the game or prizes change?",
-   "a": "Yes. Churrito Loco may change or end the game, spin, prizes or rules at any time, with notice in the app.",
+   "q": "Will you text me?",
+   "a": "Only if you opt in. You can stop opt-in texts or emails anytime by replying STOP or unsubscribing.",
    "tags": [
-    "change",
-    "rules",
-    "end",
-    "terms",
-    "official rules"
+    "text",
+    "sms",
+    "stop",
+    "unsubscribe",
+    "email",
+    "marketing"
+   ]
+  },
+  {
+   "q": "Is my information private?",
+   "a": "Your info is used only for your rewards account and is never sold. If you turn on location, it stays on your phone.",
+   "tags": [
+    "privacy",
+    "data",
+    "info",
+    "safe",
+    "sold",
+    "location"
    ]
   }
  ],
- "updated": "2026-11-11T04:53:04+00:00",
- "source_commit": "cb32805",
+ "updated": "2026-12-31T00:09:38+00:00",
+ "source_commit": "67ed907",
  "app": "churrito-loco"
 }
